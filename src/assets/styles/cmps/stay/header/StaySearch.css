@@ -2,7 +2,7 @@
     grid-area: search;
     position: relative;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, .75fr) 4.125rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: center;
     justify-self: center;
 
@@ -12,23 +12,33 @@
     border-radius: 4rem;
     background: var(--clr-bg);
     box-shadow: 0 .5rem 1.5rem var(--header-shadow);
-    transition: grid-template-columns .2s ease-in-out, background-color .2s ease-in-out;
+    transition: background-color .2s ease-in-out;
 
-    &::before {
-        position: absolute;
-        grid-area: 1 / 3 / 2 / 5;
-        inset: 0;
+    & .guest-search {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 4.125rem;
+        align-items: center;
 
+        height: 100%;
         border-radius: 4rem;
-        background: var(--clr-bg--3);
-        opacity: 0;
-
-        content: '';
-        cursor: pointer;
+        transition: grid-template-columns .2s ease-in-out;
     }
 
-    &:has(.guests:hover, .btn-search:hover)::before {
-        opacity: 1;
+    & .guest-search:has(.guests:hover, .btn-search:hover) {
+        background: var(--clr-bg--3);
+    }
+
+    & .guest-search:has(.stay-guest-field.active) {
+        position: relative;
+        z-index: 1;
+
+        background: var(--clr-bg);
+        box-shadow: 0 .25rem 1rem var(--header-shadow);
+
+        & .stay-guest-field.active {
+            background: transparent;
+            box-shadow: none;
+        }
     }
 
     & .destination,
@@ -76,12 +86,12 @@
         content: '';
     }
 
-    &:has(:is(.destination, .dates, .guests):hover) {
+    &:has(.destination:hover, .dates:hover) .destination::after {
+        display: none;
+    }
 
-        & .destination::after,
-        & .dates::after {
-            display: none;
-        }
+    &:has(.dates:hover, .guest-search:hover) .dates::after {
+        display: none;
     }
 
     & input {
@@ -139,13 +149,39 @@
     }
 
     &.open {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, .5833fr) 7.5rem;
+        --hover-bg: color-mix(in srgb, var(--clr-bg--3) 92%, var(--clr-text));
 
         background: var(--clr-bg--3);
 
-        & .destination::after {
-            display: none;
+        & .guest-search {
+            grid-template-columns: minmax(0, 1fr) 7.5rem;
         }
+
+        & .stay-destination-field:not(.active) .destination:hover,
+        & .date-field:not(.active) .dates:hover,
+        & .guest-search:not(:has(.stay-guest-field.active)):hover,
+        & .stay-guest-field:not(.active) .guests:hover {
+            background: var(--hover-bg);
+        }
+    }
+
+    &.open:has(.date-field.active) .stay-date-field {
+        position: relative;
+        z-index: 1;
+    }
+
+    &.open:has(.stay-guest-field.active) .dates:hover,
+    &.open:has(.date-field.active) .destination:hover {
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
+        box-shadow: 2.125rem 0 0 var(--hover-bg);
+    }
+
+    &.open:has(.stay-destination-field.active) .dates:hover,
+    &.open:has(.date-field.active) .guest-search:hover {
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
+        box-shadow: -2.125rem 0 0 var(--hover-bg);
     }
 
     &.open .btn-search {
@@ -171,10 +207,6 @@
         height: max-content;
         width: max-content;
         box-shadow: 0 .125rem .5rem var(--header-shadow);
-
-        &::before {
-            display: none;
-        }
 
         &>img {
             width: 3rem;
@@ -213,28 +245,4 @@
         }
     }
 
-    /* 744px and up at a 16px browser font size */
-    @media (min-width: 46.5rem) {
-        &:has(.stay-guest-field.active)::after {
-            position: absolute;
-            grid-area: 1 / 3 / 2 / 5;
-            inset: 0;
-
-            border-radius: 4rem;
-            background: var(--clr-bg);
-            box-shadow: 0 .25rem 1rem var(--header-shadow);
-
-            content: '';
-            pointer-events: none;
-        }
-
-        & .stay-guest-field.active,
-        &.open .btn-search {
-            z-index: 1;
-        }
-
-        & .stay-guest-field.active {
-            box-shadow: none;
-        }
-    }
 }

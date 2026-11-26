@@ -172,11 +172,13 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
         <form className={`stay-search${activeField ? ' open' : ''}`} role="search" aria-label="Find a stay" onSubmit={onSubmitSearch} onKeyDown={onEscapeSearch}>
             {destinationField}
             {dateField}
-            {guestField}
-            <button type="submit" className="btn-search" aria-label="Search">
-                <img src="/icons/search-white.svg" alt="" />
-                <span>Search</span>
-            </button>
+            <div className="guest-search">
+                {guestField}
+                <button type="submit" className="btn-search" aria-label="Search">
+                    <img src="/icons/search-white.svg" alt="" />
+                    <span>Search</span>
+                </button>
+            </div>
         </form>
     )
 }
