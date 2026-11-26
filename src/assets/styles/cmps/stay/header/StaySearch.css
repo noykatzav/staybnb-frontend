@@ -103,14 +103,19 @@
 
     & .btn-search {
         position: relative;
-        display: grid;
-        place-items: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         justify-self: center;
+        gap: 0;
 
         width: 3rem;
         height: 3rem;
         border-radius: 50%;
         background: var(--search-clr);
+
+        color: var(--clr-bg);
+        transition: width .2s ease-in-out, border-radius .2s ease-in-out, gap .2s ease-in-out;
 
         &:hover {
             background: color-mix(in srgb, var(--search-clr) 90%, var(--clr-text));
@@ -120,26 +125,6 @@
             width: 1rem;
             height: 1rem;
         }
-    }
-
-    &.open {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, .5833fr) 7.5rem;
-
-        background: var(--clr-bg--3);
-
-        & .destination::after {
-            display: none;
-        }
-    }
-
-    & .btn-search {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0;
-
-        color: var(--clr-bg);
-        transition: width .2s ease-in-out, border-radius .2s ease-in-out, gap .2s ease-in-out;
 
         & span {
             max-width: 0;
@@ -150,6 +135,16 @@
             font-weight: 500;
             white-space: nowrap;
             transition: max-width .2s ease-in-out, opacity .15s ease-in-out;
+        }
+    }
+
+    &.open {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) minmax(0, .5833fr) 7.5rem;
+
+        background: var(--clr-bg--3);
+
+        & .destination::after {
+            display: none;
         }
     }
 
@@ -171,9 +166,7 @@
     }
 
     &.compact {
-        display: grid;
         grid-template-columns: repeat(5, max-content);
-        align-items: center;
 
         height: max-content;
         width: max-content;
@@ -242,15 +235,6 @@
 
         & .stay-guest-field.active {
             box-shadow: none;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-
-        &,
-        & .btn-search,
-        & .btn-search span {
-            transition: none;
         }
     }
 }
