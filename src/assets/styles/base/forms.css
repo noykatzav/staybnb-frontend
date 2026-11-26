@@ -12,17 +12,3 @@ select:focus-visible {
     outline: 2px solid var(--clr-text);
     outline-offset: 2px;
 }
-
-/* Legacy starter buttons — replace when component styles are introduced */
-button {
-    padding: .5em .8em;
-    border: 0;
-    margin: .5em;
-    cursor: pointer;
-    background-color: var(--clr1);
-    color: whitesmoke;
-}
-
-button:hover {
-    background-color: var(--clr1-light);
-}

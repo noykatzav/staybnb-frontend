@@ -6,11 +6,9 @@
     gap: .75rem;
 
     &>.btn-host {
-        padding: .75rem;
-        border-radius: 2rem;
-
+        padding: .5rem .9rem;
         font-size: .875rem;
-        font-weight: 600;
+        font-weight: 500;
         white-space: nowrap;
         inline-size: auto;
         block-size: auto;
@@ -20,6 +18,7 @@
         text-decoration: none;
 
         &:hover {
+            border-radius: 2rem;
             background: var(--clr-bg--3);
         }
     }

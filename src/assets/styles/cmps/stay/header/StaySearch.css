@@ -24,7 +24,7 @@
         opacity: 0;
 
         content: '';
-        pointer-events: none;
+        cursor: pointer;
     }
 
     &:has(.guests:hover, .btn-search:hover)::before {
@@ -37,26 +37,23 @@
         position: relative;
         display: grid;
         align-content: center;
-        gap: .125rem;
 
         min-width: 0;
         height: 100%;
         padding-inline: 2rem;
         border-radius: 4rem;
 
-        cursor: pointer;
-
         &:hover {
             background: var(--clr-bg--3);
         }
 
-        & > span:first-child {
+        &>span:first-child {
             font-size: .75rem;
-            font-weight: 600;
+            font-weight: 500;
             line-height: 1rem;
         }
 
-        & > span:last-child {
+        &>span:last-child {
             overflow: hidden;
 
             color: var(--clr-text-secondary);
@@ -80,6 +77,7 @@
     }
 
     &:has(:is(.destination, .dates, .guests):hover) {
+
         & .destination::after,
         & .dates::after {
             display: none;
@@ -173,54 +171,52 @@
     }
 
     &.compact {
-        display: flex;
-        gap: .125rem;
+        display: grid;
+        grid-template-columns: repeat(5, max-content);
+        align-items: center;
 
-        width: min(100%, 25rem);
-        height: 3rem;
-        padding: .25rem;
+        height: max-content;
+        width: max-content;
         box-shadow: 0 .125rem .5rem var(--header-shadow);
 
         &::before {
             display: none;
         }
 
-        & > img {
-            flex: none;
-
-            width: 1.75rem;
-            height: 1.75rem;
-            object-fit: contain;
+        &>img {
+            width: 3rem;
+            height: 3rem;
+            margin-inline-start: 8px;
         }
 
-        & > button:not(.btn-search) {
-            flex: 1;
-            overflow: hidden;
-
-            min-width: 0;
-            height: 2rem;
-            padding-inline: .5rem;
+        &>button:not(.btn-search) {
+            padding-inline: 16px;
             border-inline-end: 1px solid var(--clr-border);
 
             font-size: .875rem;
-            font-weight: 600;
-            text-overflow: ellipsis;
             white-space: nowrap;
         }
 
-        & > button[data-field='destination'] {
-            flex: 1.25;
+        &>button:nth-child(2) {
+            padding-inline-start: 0px;
         }
 
-        & > button[data-field='guests'] {
+        &>button:nth-child(4) {
             border-inline-end: 0;
         }
 
         & .btn-search {
-            flex: none;
+            justify-self: end;
+            align-self: center;
 
-            width: 2.25rem;
-            height: 2.25rem;
+            margin: 7px;
+            margin-inline-start: 0;
+            width: 32px;
+            height: 32px;
+        }
+
+        & .btn-search>img {
+            height: 12px;
         }
     }
 
@@ -250,6 +246,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
+
         &,
         & .btn-search,
         & .btn-search span {
