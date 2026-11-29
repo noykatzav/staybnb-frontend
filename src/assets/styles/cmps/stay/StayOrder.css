@@ -13,8 +13,6 @@
 }
 
 .stay-order button {
-    margin: 0;
-    border: 0;
     background: transparent;
     color: inherit;
     font: inherit;
@@ -83,7 +81,6 @@
     grid-column: 1 / -1;
     position: relative;
     display: block;
-    padding: 0;
     border-block-start: 0.0625rem solid var(--clr-input-border);
 }
 
@@ -195,7 +192,6 @@
 }
 
 .stay-order .order-calendar-heading h2 {
-    margin: 0;
     font-size: 1.375rem;
     font-weight: 600;
     line-height: 1.625rem;
@@ -229,7 +225,6 @@
     inline-size: 0.0625rem;
     block-size: 0.0625rem;
     overflow: hidden;
-    margin: 0;
     clip-path: inset(50%);
 }
 
@@ -243,7 +238,6 @@
 
 .stay-order .calendar-actions .btn-clear {
     padding-block: 0.5rem;
-    padding-inline: 0;
     font-size: 0.75rem;
     font-weight: 600;
     line-height: 1rem;
@@ -337,7 +331,6 @@
 .stay-order .stay-order-guests .counter button {
     display: grid;
     place-items: center;
-    padding: 0;
     font-family: Arial, sans-serif;
     font-size: 1.25rem;
     line-height: 1;

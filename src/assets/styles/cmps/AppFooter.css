@@ -9,9 +9,6 @@
     padding: .8rem 1rem;
     background-color: --var(clr4);
 
-    & p {
-        margin: 0;
-    }
     
     > span {
         font-size: .8em;

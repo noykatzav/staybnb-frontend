@@ -48,17 +48,11 @@
 
         inline-size: 1.5rem;
         block-size: 1.5rem;
-        padding: 0;
-        border: 0;
         border-radius: 50%;
         background: transparent;
         color: inherit;
         cursor: pointer;
 
-    }
-
-    &.user-msg p {
-        margin: 0;
     }
 
     &.user-msg button:hover {
