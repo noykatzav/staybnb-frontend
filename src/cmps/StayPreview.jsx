@@ -15,7 +15,7 @@ export function StayPreview({ stay }) {
                     { reviewsCnt > 0 && (
                         <span>
                             <img className="stay-rating-icon" src="/icons/star.svg" alt="" />
-                            {`${avgRating.toFixed(1)} (${reviewsCnt})`}
+                            {`${+avgRating.toFixed(2)} (${reviewsCnt})`}
                             </span>
                     )}
                 </p>
