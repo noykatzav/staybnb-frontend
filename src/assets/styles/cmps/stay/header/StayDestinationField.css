@@ -25,11 +25,8 @@
     }
 
     &.active .destination {
-        background: var(--clr-bg);
-        box-shadow: 0 .25rem 1rem var(--header-shadow);
-
         &:hover {
-            background: var(--clr-bg);
+            background: transparent;
         }
 
         &::after {

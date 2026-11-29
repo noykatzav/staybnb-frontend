@@ -14,6 +14,35 @@
     box-shadow: 0 .5rem 1.5rem var(--header-shadow);
     transition: background-color .2s ease-in-out;
 
+    & .search-pill {
+        position: absolute;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: 1;
+
+        width: var(--pill-width, 0);
+        border-radius: 4rem;
+        background: var(--clr-bg);
+        box-shadow: 0 .25rem 1rem var(--header-shadow);
+        opacity: 0;
+        transform: translateX(var(--pill-x, 0));
+        pointer-events: none;
+
+        &.visible {
+            opacity: 1;
+        }
+
+        &.ready {
+            transition: transform .5s ease, width .5s ease;
+        }
+    }
+
+    & > .stay-destination-field,
+    & > .stay-date-field,
+    & > .guest-search {
+        position: relative;
+    }
+
     & .guest-search {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 4.125rem;
@@ -29,16 +58,7 @@
     }
 
     & .guest-search:has(.stay-guest-field.active) {
-        position: relative;
-        z-index: 1;
-
-        background: var(--clr-bg);
-        box-shadow: 0 .25rem 1rem var(--header-shadow);
-
-        & .stay-guest-field.active {
-            background: transparent;
-            box-shadow: none;
-        }
+        background: transparent;
     }
 
     & .destination,
@@ -57,13 +77,13 @@
             background: var(--clr-bg--3);
         }
 
-        &>span:first-child {
+        & > span:first-child {
             font-size: .75rem;
             font-weight: 500;
             line-height: 1rem;
         }
 
-        &>span:last-child {
+        & > span:last-child {
             overflow: hidden;
 
             color: var(--clr-text-secondary);
@@ -72,6 +92,20 @@
             text-overflow: ellipsis;
             white-space: nowrap;
         }
+    }
+
+    & .destination > span,
+    & .dates > span,
+    & .guests > span,
+    & .destination input {
+        position: relative;
+        z-index: 2;
+    }
+
+    & .btn-clear-destination,
+    & .btn-clear-dates,
+    & .btn-clear-guests {
+        z-index: 2;
     }
 
     & .destination::after,
@@ -113,6 +147,7 @@
 
     & .btn-search {
         position: relative;
+        z-index: 2;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -163,11 +198,33 @@
         & .stay-guest-field:not(.active) .guests:hover {
             background: var(--hover-bg);
         }
+
+        & .btn-search {
+            gap: .25rem;
+
+            width: 6.25rem;
+            border-radius: 2rem;
+            background: linear-gradient(to right, var(--clr-search-start), var(--clr-search-middle) 50%, var(--clr-search-end));
+
+            & span {
+                max-width: 4rem;
+                opacity: 1;
+            }
+
+            &:hover {
+                filter: brightness(.96);
+            }
+        }
     }
 
     &.open:has(.date-field.active) .stay-date-field {
         position: relative;
-        z-index: 1;
+        z-index: 2;
+    }
+
+    &.open:has(.date-field.active) .destination::after,
+    &.open:has(.stay-guest-field.active) .dates::after {
+        display: none;
     }
 
     &.open:has(.stay-guest-field.active) .dates:hover,
@@ -184,23 +241,6 @@
         box-shadow: -2.125rem 0 0 var(--hover-bg);
     }
 
-    &.open .btn-search {
-        gap: .25rem;
-
-        width: 6.25rem;
-        border-radius: 2rem;
-        background: linear-gradient(to right, var(--clr-search-start), var(--clr-search-middle) 50%, var(--clr-search-end));
-
-        & span {
-            max-width: 4rem;
-            opacity: 1;
-        }
-
-        &:hover {
-            filter: brightness(.96);
-        }
-    }
-
     &.compact {
         grid-template-columns: repeat(5, max-content);
 
@@ -208,13 +248,13 @@
         width: max-content;
         box-shadow: 0 .125rem .5rem var(--header-shadow);
 
-        &>img {
+        & > img {
             width: 3rem;
             height: 3rem;
             margin-inline-start: 8px;
         }
 
-        &>button:not(.btn-search) {
+        & > button:not(.btn-search) {
             padding-inline: 16px;
             border-inline-end: 1px solid var(--clr-border);
 
@@ -222,11 +262,11 @@
             white-space: nowrap;
         }
 
-        &>button:nth-child(2) {
+        & > button:nth-child(2) {
             padding-inline-start: 0px;
         }
 
-        &>button:nth-child(4) {
+        & > button:nth-child(4) {
             border-inline-end: 0;
         }
 
@@ -240,9 +280,14 @@
             height: 32px;
         }
 
-        & .btn-search>img {
+        & .btn-search > img {
             height: 12px;
         }
     }
 
+    @media (prefers-reduced-motion: reduce) {
+        & .search-pill.ready {
+            transition: none;
+        }
+    }
 }

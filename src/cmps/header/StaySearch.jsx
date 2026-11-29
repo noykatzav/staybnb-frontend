@@ -1,5 +1,5 @@
 import PropTypes from 'prop-types'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { getFilterFromSearchParams, getStaySearchLabels, getSearchParamsFromFilter } from '../../services/stay/stay-search.service'
 import { StayDateField } from './StayDateField'
 import { StayDestinationField } from './StayDestinationField'
@@ -12,6 +12,8 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
     const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false)
 
     const compactRef = useRef(null)
+    const searchFormRef = useRef(null)
+    const pillRef = useRef(null)
     const mobileTriggerRef = useRef(null)
     const mobileDialogRef = useRef(null)
     const restoreFocusFieldRef = useRef('')
@@ -50,6 +52,43 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
         })
         return () => cancelAnimationFrame(frame)
     }, [displayedMode])
+
+    useLayoutEffect(() => {
+        const form = searchFormRef.current
+        const pill = pillRef.current
+        if (!form || !pill) return
+
+        if (!activeField) {
+            pill.classList.remove('visible', 'ready')
+            return
+        }
+
+        const targets = {
+            destination: '.stay-destination-field',
+            dates: '.stay-date-field',
+            guests: '.guest-search',
+        }
+        const target = form.querySelector(targets[activeField])
+        if (!target) return
+
+        function positionPill() {
+            const formBounds = form.getBoundingClientRect()
+            const targetBounds = target.getBoundingClientRect()
+            pill.style.setProperty('--pill-x', `${targetBounds.left - formBounds.left}px`)
+            pill.style.setProperty('--pill-width', `${targetBounds.width}px`)
+            pill.classList.add('visible')
+        }
+
+        positionPill()
+        const frame = requestAnimationFrame(() => pill.classList.add('ready'))
+        const observer = new ResizeObserver(positionPill)
+        observer.observe(form)
+        observer.observe(target)
+        return () => {
+            cancelAnimationFrame(frame)
+            observer.disconnect()
+        }
+    }, [activeField, isMobile, displayedMode])
 
     function onOpenField(field) {
         restoreFocusFieldRef.current = ''
@@ -164,7 +203,8 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
         onDialogKeyDown={onMobileDialogKeyDown}
     />
 
-    const searchForm = <form className={`stay-search${activeField ? ' open' : ''}`} role="search" aria-label="Find a stay" onSubmit={onSubmitSearch} onKeyDown={onEscapeSearch}>
+    const searchForm = <form ref={searchFormRef} className={`stay-search${activeField ? ' open' : ''}`} role="search" aria-label="Find a stay" onSubmit={onSubmitSearch} onKeyDown={onEscapeSearch}>
+        <div ref={pillRef} className="search-pill" aria-hidden="true" />
         {destinationField}
         {dateField}
         <div className="guest-search">

@@ -9,11 +9,6 @@
         height: 100%;
         border-radius: 4rem;
 
-        &.active {
-            background: var(--clr-bg);
-            box-shadow: 0 .25rem 1rem var(--header-shadow);
-        }
-
         &.active .dates:hover {
             background: transparent;
         }
