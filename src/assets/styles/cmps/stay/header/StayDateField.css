@@ -54,22 +54,8 @@
         }
     }
 
-    & .calendar-panel {
-        position: absolute;
-        inset-block-start: calc(100% + .75rem);
-        inset-inline-start: 50%;
-        z-index: 20;
-
-        width: min(53.125rem, calc(100vw - 2rem));
-        transform: translateX(-50%);
-    }
-
     /* Below 744px at a 16px browser font size */
     @media (width < 46.5rem) {
-        & .calendar-panel {
-            transform: none;
-        }
-
         & .date-field.active.selected .dates {
             padding-inline-end: 1.75rem;
         }

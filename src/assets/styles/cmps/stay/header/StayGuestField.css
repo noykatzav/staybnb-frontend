@@ -46,17 +46,9 @@
     }
 
     & .guest-panel {
-        position: absolute;
-        inset-block-start: calc(100% + .75rem);
-        inset-inline-end: -7.5rem;
-        z-index: 20;
         display: grid;
 
-        width: min(26.5rem, calc(100vw - 2rem));
         padding: 1rem 2.5rem 1.5rem;
-        border-radius: 1.5rem;
-        background: var(--clr-bg);
-        box-shadow: 0 .25rem 1.5rem var(--header-shadow);
     }
 
     & .guest-row {
@@ -126,12 +118,6 @@
 
     /* Below 744px at a 16px browser font size */
     @media (width < 46.5rem) {
-        & .guest-panel {
-            inset-inline-end: -3rem;
-
-            padding-inline: 1.5rem;
-        }
-
         &.active.selected .guests {
             padding-inline-end: 1.75rem;
         }

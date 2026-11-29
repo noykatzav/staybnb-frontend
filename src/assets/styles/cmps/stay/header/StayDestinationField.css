@@ -57,17 +57,9 @@
     }
 
     & .destination-panel {
-        position: absolute;
-        inset-block-start: calc(100% + .75rem);
-        inset-inline-start: 0;
-
-        width: min(26.5rem, calc(100vw - 2rem));
         max-height: min(30rem, calc(100vh - 12rem));
         overflow-y: auto;
         padding: 1.5rem;
-        border-radius: 1.5rem;
-        background: var(--clr-bg);
-        box-shadow: 0 .25rem 1.5rem var(--header-shadow);
 
         & h3 {
             margin-block-end: .75rem;

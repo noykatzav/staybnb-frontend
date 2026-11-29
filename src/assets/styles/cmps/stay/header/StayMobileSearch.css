@@ -228,14 +228,8 @@
         }
 
         & .destination-panel {
-            position: static;
-
-            width: 100%;
             max-height: none;
             padding: 1rem 0 0;
-            border-radius: 0;
-            background: transparent;
-            box-shadow: none;
         }
     }
 
@@ -246,12 +240,6 @@
             display: none;
         }
 
-        & .calendar-panel {
-            position: static;
-            z-index: auto;
-
-            width: 100%;
-        }
     }
 
     & .stay-guest-field {
@@ -266,14 +254,7 @@
         }
 
         & .guest-panel {
-            position: static;
-            z-index: auto;
-
-            width: 100%;
             padding: 0;
-            border-radius: 0;
-            background: transparent;
-            box-shadow: none;
         }
     }
 

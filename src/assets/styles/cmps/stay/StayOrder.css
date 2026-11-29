@@ -314,6 +314,7 @@
 }
 
 .stay-order .stay-order-guests .guest-panel {
+    position: absolute;
     inset-block-start: 100%;
     inset-inline-end: 0;
     z-index: 30;
@@ -322,6 +323,7 @@
     padding: 0.25rem 1rem;
     border: 0.0625rem solid var(--clr-border);
     border-radius: 0.25rem;
+    background: var(--clr-bg);
     box-shadow: 0 0.25rem 0.75rem
         color-mix(in srgb, var(--clr-text) 15%, transparent);
 }
