@@ -14,6 +14,7 @@
     box-shadow: 0 .5rem 1.5rem var(--header-shadow);
     transition: background-color .2s ease-in-out;
 
+    /* Sliding pill */
     & .search-pill {
         position: absolute;
         inset-block: 0;
@@ -43,6 +44,7 @@
         position: relative;
     }
 
+    /* Guest layout */
     & .guest-search {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 4.125rem;
@@ -94,6 +96,7 @@
         }
     }
 
+    /* Keep labels above the pill */
     & .destination > span,
     & .dates > span,
     & .guests > span,
@@ -108,6 +111,7 @@
         z-index: 2;
     }
 
+    /* Field dividers */
     & .destination::after,
     & .dates::after {
         position: absolute;
@@ -183,6 +187,7 @@
         }
     }
 
+    /* Expanded search */
     &.open {
         --hover-bg: color-mix(in srgb, var(--clr-bg--3) 92%, var(--clr-text));
 
@@ -217,6 +222,7 @@
         }
     }
 
+    /* Keep calendar on top */
     &.open:has(.date-field.active) .stay-date-field {
         position: relative;
         z-index: 2;
@@ -227,6 +233,7 @@
         display: none;
     }
 
+    /* Extend hover under the pill */
     &.open:has(.stay-guest-field.active) .dates:hover,
     &.open:has(.date-field.active) .destination:hover {
         border-start-end-radius: 0;
@@ -241,6 +248,7 @@
         box-shadow: -2.125rem 0 0 var(--hover-bg);
     }
 
+    /* Compact search */
     &.compact {
         grid-template-columns: repeat(5, max-content);
 
