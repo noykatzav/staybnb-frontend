@@ -107,7 +107,7 @@
             {
                 "id": "r101",
                 "txt": "We had a wonderful stay in Lisbon! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -192,7 +192,7 @@
             {
                 "id": "r102",
                 "txt": "We had a wonderful stay in Mallorca! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.9,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -275,7 +275,7 @@
             {
                 "id": "r103",
                 "txt": "We had a wonderful stay in Grindelwald! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.9,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -363,7 +363,7 @@
             {
                 "id": "r104",
                 "txt": "We had a wonderful stay in Mykonos! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.9,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -457,7 +457,7 @@
             {
                 "id": "r105",
                 "txt": "We had a wonderful stay in New York! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.9,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -542,7 +542,7 @@
             {
                 "id": "r106",
                 "txt": "We had a wonderful stay in Bali! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -633,7 +633,7 @@
             {
                 "id": "r107",
                 "txt": "We had a wonderful stay in Paris! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.9,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -716,7 +716,7 @@
             {
                 "id": "r108",
                 "txt": "We had a wonderful stay in Como! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.9,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -825,7 +825,7 @@
             {
                 "id": "r109",
                 "txt": "We had a wonderful stay in Marrakech! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.9,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -919,7 +919,7 @@
             {
                 "id": "r110",
                 "txt": "We had a wonderful stay in Oslo! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.9,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -1034,7 +1034,7 @@
             {
                 "id": "r111",
                 "txt": "We had a wonderful stay in Santorini! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.3,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -1116,7 +1116,7 @@
             {
                 "id": "r112",
                 "txt": "We had a wonderful stay in Tokyo! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.9,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -1208,7 +1208,7 @@
             {
                 "id": "r113",
                 "txt": "We had a wonderful stay in Amalfi! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -1314,7 +1314,7 @@
             {
                 "id": "r114",
                 "txt": "We had a wonderful stay in Zermatt! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -1409,7 +1409,7 @@
             {
                 "id": "r115",
                 "txt": "We had a wonderful stay in Copenhagen! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -1508,7 +1508,7 @@
             {
                 "id": "r116",
                 "txt": "We had a wonderful stay in Phuket! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.3,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -1608,7 +1608,7 @@
             {
                 "id": "r117",
                 "txt": "We had a wonderful stay in London! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -1688,7 +1688,7 @@
             {
                 "id": "r118",
                 "txt": "We had a wonderful stay in Ubud! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -1785,7 +1785,7 @@
             {
                 "id": "r119",
                 "txt": "We had a wonderful stay in Tuscany! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -1872,7 +1872,7 @@
             {
                 "id": "r120",
                 "txt": "We had a wonderful stay in Dubai! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -1994,7 +1994,7 @@
             {
                 "id": "r121",
                 "txt": "We had a wonderful stay in Amsterdam! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.3,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -2087,7 +2087,7 @@
             {
                 "id": "r122",
                 "txt": "We had a wonderful stay in Cornwall! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -2184,7 +2184,7 @@
             {
                 "id": "r123",
                 "txt": "We had a wonderful stay in Sydney! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -2274,7 +2274,7 @@
             {
                 "id": "r124",
                 "txt": "We had a wonderful stay in La Fortuna! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -2382,7 +2382,7 @@
             {
                 "id": "r125",
                 "txt": "We had a wonderful stay in Lake Tahoe! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -2465,7 +2465,7 @@
             {
                 "id": "r126",
                 "txt": "We had a wonderful stay in Prague! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.3,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -2549,7 +2549,7 @@
             {
                 "id": "r127",
                 "txt": "We had a wonderful stay in Ibiza! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -2644,7 +2644,7 @@
             {
                 "id": "r128",
                 "txt": "We had a wonderful stay in Joshua Tree! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -2746,7 +2746,7 @@
             {
                 "id": "r129",
                 "txt": "We had a wonderful stay in Kyoto! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -2831,7 +2831,7 @@
             {
                 "id": "r130",
                 "txt": "We had a wonderful stay in Tulum! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -2946,7 +2946,7 @@
             {
                 "id": "r131",
                 "txt": "We had a wonderful stay in Reykjavik! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.1,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -3036,7 +3036,7 @@
             {
                 "id": "r132",
                 "txt": "We had a wonderful stay in Vienna! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -3125,7 +3125,7 @@
             {
                 "id": "r133",
                 "txt": "We had a wonderful stay in Malé! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -3218,7 +3218,7 @@
             {
                 "id": "r134",
                 "txt": "We had a wonderful stay in Porto! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -3304,7 +3304,7 @@
             {
                 "id": "r135",
                 "txt": "We had a wonderful stay in Cape Town! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -3387,7 +3387,7 @@
             {
                 "id": "r136",
                 "txt": "We had a wonderful stay in Aix-en-Provence! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.1,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -3487,7 +3487,7 @@
             {
                 "id": "r137",
                 "txt": "We had a wonderful stay in Barcelona! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -3582,7 +3582,7 @@
             {
                 "id": "r138",
                 "txt": "We had a wonderful stay in Oia! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -3668,7 +3668,7 @@
             {
                 "id": "r139",
                 "txt": "We had a wonderful stay in Portland! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -3764,7 +3764,7 @@
             {
                 "id": "r140",
                 "txt": "We had a wonderful stay in Milan! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -3873,7 +3873,7 @@
             {
                 "id": "r141",
                 "txt": "We had a wonderful stay in Marrakech! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.1,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -3954,7 +3954,7 @@
             {
                 "id": "r142",
                 "txt": "We had a wonderful stay in Stockholm! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -4045,7 +4045,7 @@
             {
                 "id": "r143",
                 "txt": "We had a wonderful stay in Tel Aviv! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -4130,7 +4130,7 @@
             {
                 "id": "r144",
                 "txt": "We had a wonderful stay in Rosh Pina! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -4226,7 +4226,7 @@
             {
                 "id": "r145",
                 "txt": "We had a wonderful stay in Mitzpe Ramon! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -4333,7 +4333,7 @@
             {
                 "id": "r146",
                 "txt": "We had a wonderful stay in Rio de Janeiro! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.1,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -4434,7 +4434,7 @@
             {
                 "id": "r147",
                 "txt": "We had a wonderful stay in Cusco! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -4514,7 +4514,7 @@
             {
                 "id": "r148",
                 "txt": "We had a wonderful stay in Budapest! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -4623,7 +4623,7 @@
             {
                 "id": "r149",
                 "txt": "We had a wonderful stay in Dublin! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -4722,7 +4722,7 @@
             {
                 "id": "r150",
                 "txt": "We had a wonderful stay in Vancouver! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -4829,7 +4829,7 @@
             {
                 "id": "r151",
                 "txt": "We had a wonderful stay in Whistler! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.1,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -4925,7 +4925,7 @@
             {
                 "id": "r152",
                 "txt": "We had a wonderful stay in Palm Springs! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -5034,7 +5034,7 @@
             {
                 "id": "r153",
                 "txt": "We had a wonderful stay in Naxos! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -5126,7 +5126,7 @@
             {
                 "id": "r154",
                 "txt": "We had a wonderful stay in Seoul! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -5210,7 +5210,7 @@
             {
                 "id": "r155",
                 "txt": "We had a wonderful stay in Koh Samui! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -5292,7 +5292,7 @@
             {
                 "id": "r156",
                 "txt": "We had a wonderful stay in Edinburgh! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.1,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -5409,7 +5409,7 @@
             {
                 "id": "r157",
                 "txt": "We had a wonderful stay in Singapore! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -5506,7 +5506,7 @@
             {
                 "id": "r158",
                 "txt": "We had a wonderful stay in Bruges! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -5593,7 +5593,7 @@
             {
                 "id": "r159",
                 "txt": "We had a wonderful stay in Ericeira! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -5679,7 +5679,7 @@
             {
                 "id": "r160",
                 "txt": "We had a wonderful stay in Queenstown! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -5794,7 +5794,7 @@
             {
                 "id": "r161",
                 "txt": "We had a wonderful stay in Dubrovnik! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.1,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -5886,7 +5886,7 @@
             {
                 "id": "seed-review-1-1",
                 "txt": "We had a wonderful stay in Lisbon! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.1,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -5969,7 +5969,7 @@
             {
                 "id": "seed-review-2-1",
                 "txt": "We had a wonderful stay in Mallorca! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -6056,7 +6056,7 @@
             {
                 "id": "seed-review-3-1",
                 "txt": "We had a wonderful stay in Grindelwald! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -6152,7 +6152,7 @@
             {
                 "id": "seed-review-4-1",
                 "txt": "We had a wonderful stay in Mykonos! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -6232,7 +6232,7 @@
             {
                 "id": "seed-review-5-1",
                 "txt": "We had a wonderful stay in New York! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -6321,7 +6321,7 @@
             {
                 "id": "seed-review-6-1",
                 "txt": "We had a wonderful stay in Bali! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.1,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -6408,7 +6408,7 @@
             {
                 "id": "seed-review-7-1",
                 "txt": "We had a wonderful stay in Paris! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -6501,7 +6501,7 @@
             {
                 "id": "seed-review-8-1",
                 "txt": "We had a wonderful stay in Como! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -6602,7 +6602,7 @@
             {
                 "id": "seed-review-9-1",
                 "txt": "We had a wonderful stay in Marrakech! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -6720,7 +6720,7 @@
             {
                 "id": "seed-review-10-1",
                 "txt": "We had a wonderful stay in Oslo! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -6805,7 +6805,7 @@
             {
                 "id": "seed-review-11-1",
                 "txt": "We had a wonderful stay in Santorini! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -6899,7 +6899,7 @@
             {
                 "id": "seed-review-12-1",
                 "txt": "We had a wonderful stay in Tokyo! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -6979,7 +6979,7 @@
             {
                 "id": "seed-review-13-1",
                 "txt": "We had a wonderful stay in Amalfi! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -7083,7 +7083,7 @@
             {
                 "id": "seed-review-14-1",
                 "txt": "We had a wonderful stay in Zermatt! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -7182,7 +7182,7 @@
             {
                 "id": "seed-review-15-1",
                 "txt": "We had a wonderful stay in Copenhagen! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -7289,7 +7289,7 @@
             {
                 "id": "seed-review-16-1",
                 "txt": "We had a wonderful stay in Phuket! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -7375,7 +7375,7 @@
             {
                 "id": "seed-review-17-1",
                 "txt": "We had a wonderful stay in London! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -7459,7 +7459,7 @@
             {
                 "id": "seed-review-18-1",
                 "txt": "We had a wonderful stay in Ubud! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -7552,7 +7552,7 @@
             {
                 "id": "seed-review-19-1",
                 "txt": "We had a wonderful stay in Tuscany! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -7665,7 +7665,7 @@
             {
                 "id": "seed-review-20-1",
                 "txt": "We had a wonderful stay in Dubai! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -7763,7 +7763,7 @@
             {
                 "id": "seed-review-21-1",
                 "txt": "We had a wonderful stay in Amsterdam! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -7852,7 +7852,7 @@
             {
                 "id": "seed-review-22-1",
                 "txt": "We had a wonderful stay in Cornwall! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -7947,7 +7947,7 @@
             {
                 "id": "seed-review-23-1",
                 "txt": "We had a wonderful stay in Sydney! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -8049,7 +8049,7 @@
             {
                 "id": "seed-review-24-1",
                 "txt": "We had a wonderful stay in La Fortuna! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -8145,7 +8145,7 @@
             {
                 "id": "seed-review-25-1",
                 "txt": "We had a wonderful stay in Lake Tahoe! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -8226,7 +8226,7 @@
             {
                 "id": "seed-review-26-1",
                 "txt": "We had a wonderful stay in Prague! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.8,
                 "by": {
                     "_id": "g102",
                     "fullname": "Michael Brown",
@@ -8314,7 +8314,7 @@
             {
                 "id": "seed-review-27-1",
                 "txt": "We had a wonderful stay in Ibiza! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 5,
+                "rate": 4.7,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
@@ -8705,7 +8705,7 @@
             {
                 "id": "seed-review-31-1",
                 "txt": "We had a wonderful stay in Reykjavik! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.8,
                 "by": {
                     "_id": "g101",
                     "fullname": "Anna Wilson",
@@ -9154,7 +9154,7 @@
             {
                 "id": "seed-review-36-1",
                 "txt": "We had a wonderful stay in Aix-en-Provence! The place was beautiful, comfortable and exactly as described. Highly recommended!",
-                "rate": 4,
+                "rate": 4.8,
                 "by": {
                     "_id": "g103",
                     "fullname": "Jessica Lee",
