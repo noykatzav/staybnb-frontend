@@ -1,8 +1,6 @@
 .stay-calendar-month {
-    min-width: 0;
 
     & h3 {
-        margin: 0 2rem 1.25rem;
 
         font-size: 1rem;
         font-weight: 500;
@@ -10,15 +8,7 @@
         text-align: center;
     }
 
-    & table {
-        width: 100%;
-        border-collapse: separate;
-        border-spacing: 0 .125rem;
-        table-layout: fixed;
-    }
-
     & th {
-        padding-block-end: .75rem;
 
         color: var(--clr-text-secondary);
         font-size: .75rem;
@@ -26,13 +16,8 @@
     }
 
     & td {
-        position: relative;
-
-        padding: 0;
 
         &::before {
-            position: absolute;
-            inset: 0;
 
             background: var(--clr-bg--2);
             opacity: 0;
@@ -44,14 +29,6 @@
 
         &.range::before {
             opacity: 1;
-        }
-
-        &.start::before {
-            inset-inline-start: 50%;
-        }
-
-        &.end::before {
-            inset-inline-end: 50%;
         }
 
         &.fade-in::before {
@@ -74,16 +51,7 @@
     }
 
     & td button {
-        position: relative;
-        display: grid;
-        place-items: center;
-
-        width: 100%;
-        aspect-ratio: 1;
-        padding: 0;
-        border: 0;
         border-radius: 50%;
-        margin: 0;
         background: transparent;
 
         color: var(--clr-text);
@@ -96,7 +64,6 @@
         }
 
         &:focus-visible {
-            z-index: 1;
             outline: 1px solid var(--clr-text);
             outline-offset: 2px;
         }
@@ -114,13 +81,6 @@
 
         &:hover {
             background: var(--clr-text);
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        & td::before,
-        & td button {
-            transition: none;
         }
     }
 }

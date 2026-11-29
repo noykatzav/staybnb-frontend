@@ -5,7 +5,14 @@
 /* Base */
 @import url('./base/basics.css');
 @import url('./base/helpers.css');
-@import url('./base/layout.css');
+
+/* Layouts */
+@import url('./layouts/layout.css');
+@import url('./layouts/header-layout.css');
+@import url('./layouts/search-layout.css');
+@import url('./layouts/calendar-layout.css');
+
+/* Forms */
 @import url('./base/forms.css');
 
 /* Swiper */
@@ -42,10 +49,10 @@
 
 /* Stay header and calendar */
 @import "cmps/stay/header/StayHeader";
-@import "cmps/stay/header/StayMobileNav";
 @import "cmps/stay/header/StayCategories";
 @import "cmps/stay/header/StayProfile";
 @import "cmps/stay/header/StaySearch";
+@import "cmps/stay/header/StayClearButton";
 @import "cmps/stay/header/StayMobileSearch";
 @import "cmps/stay/header/StayDestinationField";
 @import "cmps/stay/header/StayGuestField";

@@ -1,0 +1,7 @@
+.stay-clear-button {
+    border-radius: 50%;
+
+    &:hover {
+        background: var(--clr-border);
+    }
+}

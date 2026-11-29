@@ -1,0 +1,122 @@
+/* StayCalendar */
+.stay-calendar {
+    position: relative;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 1.5rem;
+
+    max-height: min(46rem, calc(100dvh - 11.25rem));
+    padding: 2rem;
+
+    & .calendar-heading {
+        display: grid;
+        align-items: center;
+    }
+
+    & .calendar-body {
+        display: grid;
+        grid-template-rows: auto auto;
+        align-content: start;
+        row-gap: 1.25rem;
+
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    & .month-navigation button {
+        display: grid;
+        place-items: center;
+
+        width: 2rem;
+        height: 2rem;
+
+        & img {
+            width: .75rem;
+            height: .75rem;
+        }
+    }
+
+    & .month-navigation {
+        grid-row: 1;
+        grid-column: 1;
+        align-self: start;
+        z-index: 2;
+        display: grid;
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+    }
+
+    & .months {
+        grid-row: 1;
+        grid-column: 1;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 3.375rem;
+
+        max-width: 48.4375rem;
+    }
+
+    & .selection-hint {
+        grid-row: 2;
+        grid-column: 1;
+    }
+
+    & .announcement {
+        position: absolute;
+
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+    }
+}
+
+/* StayCalendarMonth */
+.stay-calendar-month {
+    display: grid;
+    row-gap: 1.25rem;
+
+    min-width: 0;
+
+    & table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 .125rem;
+        table-layout: fixed;
+    }
+
+    & th {
+        padding-block-end: .75rem;
+    }
+
+    & td {
+        position: relative;
+
+        &::before {
+            position: absolute;
+            inset: 0;
+
+        }
+
+        &.start::before {
+            inset-inline-start: 50%;
+        }
+
+        &.end::before {
+            inset-inline-end: 50%;
+        }
+    }
+
+    & td button {
+        position: relative;
+        display: grid;
+        place-items: center;
+
+        width: 100%;
+        aspect-ratio: 1;
+
+        &:focus-visible {
+            z-index: 1;
+        }
+    }
+}

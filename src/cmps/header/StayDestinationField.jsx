@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types'
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
+import { StayClearButton } from './StayClearButton'
 
 const DESTINATIONS = [
     { city: 'Copenhagen', country: 'Denmark', image: 'copenhagen.avif' },
@@ -119,9 +120,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
                 />
             </label>
             {destination && isDestinationOpen && (
-                <button type="button" className="btn-clear-destination" onClick={onClearDestination} aria-label="Clear destination">
-                    <img src="/icons/close.svg" alt="" />
-                </button>
+                <StayClearButton label="Clear destination" onClick={onClearDestination} />
             )}
             {isMobile && isDestinationOpen && panel}
             {!isMobile && popoverTarget && createPortal(

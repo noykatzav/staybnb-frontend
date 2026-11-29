@@ -1,13 +1,4 @@
 .stay-search {
-    grid-area: search;
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: center;
-    justify-self: center;
-
-    width: min(100%, 53.125rem);
-    height: 4.125rem;
     border: 1px solid var(--clr-border);
     border-radius: 4rem;
     background: var(--clr-bg);
@@ -16,12 +7,6 @@
 
     /* Sliding pill */
     & .search-pill {
-        position: absolute;
-        inset-block: 0;
-        inset-inline-start: 0;
-        z-index: 1;
-
-        width: var(--pill-width, 0);
         border-radius: 4rem;
         background: var(--clr-bg);
         box-shadow: 0 .25rem 1rem var(--header-shadow);
@@ -38,13 +23,7 @@
         }
     }
 
-    /* Guest layout */
     & .guest-search {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) 4.125rem;
-        align-items: center;
-
-        height: 100%;
         border-radius: 4rem;
         transition: grid-template-columns .2s ease-in-out;
     }
@@ -60,13 +39,6 @@
     & .destination,
     & .dates,
     & .guests {
-        position: relative;
-        display: grid;
-        align-content: center;
-
-        min-width: 0;
-        height: 100%;
-        padding-inline: 2rem;
         border-radius: 4rem;
 
         &:hover {
@@ -80,7 +52,6 @@
         }
 
         & > span:last-child {
-            overflow: hidden;
 
             color: var(--clr-text-secondary);
             font-size: .875rem;
@@ -90,46 +61,16 @@
         }
     }
 
-    /* Keep labels above the pill */
-    & .destination > span,
-    & .dates > span,
-    & .guests > span,
-    & .destination input {
-        position: relative;
-        z-index: 2;
-    }
-
-    & .btn-clear-destination,
-    & .btn-clear-dates,
-    & .btn-clear-guests {
-        z-index: 2;
-    }
 
     /* Field dividers */
     & .destination::after,
     & .dates::after {
-        position: absolute;
-        inset-inline-end: 0;
-        inset-block: 1rem;
-
-        width: 1px;
         background: var(--clr-border);
 
         content: '';
     }
 
-    &:has(.destination:hover, .dates:hover) .destination::after {
-        display: none;
-    }
-
-    &:has(.dates:hover, .guest-search:hover) .dates::after {
-        display: none;
-    }
-
     & input {
-        width: 100%;
-        min-width: 0;
-        padding: 0;
         border: 0;
         background: transparent;
 
@@ -144,16 +85,6 @@
     }
 
     & .btn-search {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        justify-self: center;
-        gap: 0;
-
-        width: 3rem;
-        height: 3rem;
         border-radius: 50%;
         background: var(--search-clr);
 
@@ -164,14 +95,7 @@
             background: color-mix(in srgb, var(--search-clr) 90%, var(--clr-text));
         }
 
-        & img {
-            width: 1rem;
-            height: 1rem;
-        }
-
         & span {
-            max-width: 0;
-            overflow: hidden;
             opacity: 0;
 
             font-size: .875rem;
@@ -187,10 +111,6 @@
 
         background: var(--clr-bg--3);
 
-        & .guest-search {
-            grid-template-columns: minmax(0, 1fr) 7.5rem;
-        }
-
         & .stay-destination-field:not(.active) .destination:hover,
         & .date-field:not(.active) .dates:hover,
         & .guest-search:not(:has(.stay-guest-field.active)):hover,
@@ -199,14 +119,10 @@
         }
 
         & .btn-search {
-            gap: .25rem;
-
-            width: 6.25rem;
             border-radius: 2rem;
             background: linear-gradient(to right, var(--clr-search-start), var(--clr-search-middle) 50%, var(--clr-search-end));
 
             & span {
-                max-width: 4rem;
                 opacity: 1;
             }
 
@@ -216,16 +132,6 @@
         }
     }
 
-    /* Keep calendar on top */
-    &.open:has(.date-field.active) .stay-date-field {
-        position: relative;
-        z-index: 2;
-    }
-
-    &.open:has(.date-field.active) .destination::after,
-    &.open:has(.stay-guest-field.active) .dates::after {
-        display: none;
-    }
 
     /* Extend hover under the pill */
     &.open:has(.stay-guest-field.active) .dates:hover,
@@ -244,14 +150,6 @@
 
     /* Shared desktop popover */
     & .search-popover {
-        position: absolute;
-        inset-block-start: calc(100% + .75rem);
-        inset-inline-start: 0;
-        z-index: 30;
-
-        width: var(--popover-width, 0);
-        height: var(--popover-height, 0);
-        overflow: hidden;
         border-radius: 2rem;
         background: var(--clr-bg);
         box-shadow: 0 .25rem 1.5rem var(--header-shadow);
@@ -270,17 +168,7 @@
             pointer-events: auto;
         }
 
-        & .content {
-            position: relative;
-            height: 100%;
-        }
-
         & .popover-panel {
-            position: absolute;
-            inset-block-start: 0;
-            inset-inline-start: 0;
-
-            height: auto;
             opacity: 0;
             pointer-events: none;
             transition: opacity .2s ease;
@@ -289,15 +177,6 @@
                 opacity: 1;
                 pointer-events: auto;
                 transition-delay: .12s;
-            }
-
-            &[data-panel="destination"],
-            &[data-panel="guests"] {
-                width: min(26.5rem, calc(100vw - 2rem));
-            }
-
-            &[data-panel="dates"] {
-                width: var(--search-width);
             }
         }
 
@@ -311,54 +190,17 @@
 
     /* Compact search */
     &.compact {
-        grid-template-columns: repeat(5, max-content);
-
-        height: max-content;
-        width: max-content;
         box-shadow: 0 .125rem .5rem var(--header-shadow);
 
-        & > img {
-            width: 3rem;
-            height: 3rem;
-            margin-inline-start: 8px;
-        }
-
         & > button:not(.btn-search) {
-            padding-inline: 16px;
             border-inline-end: 1px solid var(--clr-border);
 
             font-size: .875rem;
             white-space: nowrap;
         }
 
-        & > button:nth-child(2) {
-            padding-inline-start: 0px;
-        }
-
         & > button:nth-child(4) {
             border-inline-end: 0;
-        }
-
-        & .btn-search {
-            justify-self: end;
-            align-self: center;
-
-            margin: 7px;
-            margin-inline-start: 0;
-            width: 32px;
-            height: 32px;
-        }
-
-        & .btn-search > img {
-            height: 12px;
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        & .search-pill.ready,
-        & .search-popover.ready,
-        & .search-popover .popover-panel {
-            transition: none;
         }
     }
 }

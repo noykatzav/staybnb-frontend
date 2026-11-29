@@ -2,6 +2,7 @@ import PropTypes from 'prop-types'
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { changeGuestCount, getStayGuestLabel } from '../../services/stay/stay-search.service'
+import { StayClearButton } from './StayClearButton'
 
 const GUEST_ROWS = [
     { key: 'adults', label: 'Adults', hint: 'Ages 13 or above' },
@@ -88,14 +89,10 @@ export function StayGuestField({ guests, setGuests, isGuestsOpen, onCloseGuests,
                 <span>{summary}</span>
             </button>
             {hasGuests && isGuestsOpen && (
-                <button
-                    type="button"
-                    className="btn-clear-guests"
-                    aria-label="Clear guests"
+                <StayClearButton
+                    label="Clear guests"
                     onClick={() => setGuests({ adults: 0, children: 0, infants: 0, pets: 0 })}
-                >
-                    <img src="/icons/close.svg" alt="" />
-                </button>
+                />
             )}
             {isMobile && isGuestsOpen && panel}
             {!isMobile && popoverTarget && createPortal(

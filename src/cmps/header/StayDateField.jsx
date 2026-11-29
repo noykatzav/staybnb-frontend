@@ -3,6 +3,7 @@ import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import { getStayDateLabel } from '../../services/stay/stay-search.service'
 import { StayCalendar } from './StayCalendar'
+import { StayClearButton } from './StayClearButton'
 
 export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenCalendar, onCloseCalendar, onToggleCalendar, isMobile = false, popoverTarget = null }) {
     const datesRef = useRef(null)
@@ -65,9 +66,7 @@ export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenC
                     <span>{dateLabel}</span>
                 </button>
                 {dateRange.checkIn && isCalendarOpen && (
-                    <button type="button" className="btn-clear-dates" onClick={onClearDateRange} aria-label="Clear dates">
-                        <img src="/icons/close.svg" alt="" />
-                    </button>
+                    <StayClearButton label="Clear dates" onClick={onClearDateRange} />
                 )}
             </div>
             {isMobile && isCalendarOpen && panel}
