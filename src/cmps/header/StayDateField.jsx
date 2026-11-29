@@ -1,9 +1,10 @@
 import PropTypes from 'prop-types'
 import { useEffect, useId, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { getStayDateLabel } from '../../services/stay/stay-search.service'
 import { StayCalendar } from './StayCalendar'
 
-export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenCalendar, onCloseCalendar, onToggleCalendar }) {
+export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenCalendar, onCloseCalendar, onToggleCalendar, isMobile = false, popoverTarget = null }) {
     const datesRef = useRef(null)
     const calendarRef = useRef(null)
     const triggerRef = useRef(null)
@@ -35,6 +36,9 @@ export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenC
     }
 
     const dateLabel = getStayDateLabel(dateRange)
+    const panel = <div ref={calendarRef} id={calendarId} className="calendar-panel">
+        <StayCalendar dateRange={dateRange} onSelectDateRange={setDateRange} onCloseCalendar={onCloseWithFocus} isActive={isCalendarOpen} />
+    </div>
 
     return (
         <div className="stay-date-field">
@@ -66,10 +70,11 @@ export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenC
                     </button>
                 )}
             </div>
-            {isCalendarOpen && (
-                <div ref={calendarRef} id={calendarId} className="calendar-panel">
-                    <StayCalendar dateRange={dateRange} onSelectDateRange={setDateRange} onCloseCalendar={onCloseWithFocus} />
-                </div>
+            {isMobile && isCalendarOpen && panel}
+            {!isMobile && popoverTarget && createPortal(
+                <div className={`stay-date-field popover-panel${isCalendarOpen ? ' active' : ''}`} data-panel="dates" aria-hidden={!isCalendarOpen} inert={isCalendarOpen ? undefined : ''}>
+                    {panel}
+                </div>, popoverTarget
             )}
         </div>
     )
@@ -82,4 +87,6 @@ StayDateField.propTypes = {
     onOpenCalendar: PropTypes.func.isRequired,
     onCloseCalendar: PropTypes.func.isRequired,
     onToggleCalendar: PropTypes.func.isRequired,
+    isMobile: PropTypes.bool,
+    popoverTarget: PropTypes.object,
 }

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { dateService } from '../../services/date.service'
 import { StayCalendarMonth } from './StayCalendarMonth'
 
-export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, activeDateField }) {
+export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, activeDateField, isActive = true }) {
     const { getDateKey, getDate, addDays, addMonths, getMonthStart } = dateService
     const todayKey = getDateKey(new Date())
     const initialDate = dateRange.checkIn && dateRange.checkIn >= todayKey ? dateRange.checkIn : todayKey
@@ -32,13 +32,18 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
     }, [])
 
     useEffect(() => {
+        if (isActive) shouldFocusDate.current = true
+    }, [isActive])
+
+    useEffect(() => {
+        if (!isActive) return
         if (!shouldFocusDate.current) return
         const dateBtn = calendarRef.current?.querySelector(`[data-date="${focusedDate}"]`)
         dateBtn?.focus({ preventScroll: true })
         if (shouldScrollDate.current) dateBtn?.scrollIntoView({ block: 'nearest' })
         shouldFocusDate.current = false
         shouldScrollDate.current = false
-    }, [focusedDate, month, isCompact])
+    }, [focusedDate, month, isCompact, isActive])
 
     useEffect(() => {
         const focusedMonth = getMonthStart(getDate(focusedDate))
@@ -180,4 +185,5 @@ StayCalendar.propTypes = {
     onSelectDateRange: PropTypes.func.isRequired,
     onCloseCalendar: PropTypes.func.isRequired,
     activeDateField: PropTypes.oneOf(['checkIn', 'checkOut']),
+    isActive: PropTypes.bool,
 }

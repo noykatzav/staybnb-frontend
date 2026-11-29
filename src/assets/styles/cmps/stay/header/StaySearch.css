@@ -248,6 +248,85 @@
         box-shadow: -2.125rem 0 0 var(--hover-bg);
     }
 
+    /* Shared desktop popover */
+    & .search-popover {
+        position: absolute;
+        inset-block-start: calc(100% + .75rem);
+        inset-inline-start: 0;
+        z-index: 30;
+
+        width: var(--popover-width, 0);
+        height: var(--popover-height, 0);
+        overflow: hidden;
+        border-radius: 2rem;
+        background: var(--clr-bg);
+        box-shadow: 0 .25rem 1.5rem var(--header-shadow);
+        opacity: 0;
+        transform: translateX(var(--popover-x, 0)) scale(.96);
+        transform-origin: top center;
+        pointer-events: none;
+
+        &.ready {
+            transition: width .5s ease, height .5s ease, transform .5s ease, opacity .2s ease;
+        }
+
+        &.visible {
+            opacity: 1;
+            transform: translateX(var(--popover-x, 0)) scale(1);
+            pointer-events: auto;
+        }
+
+        & .content {
+            position: relative;
+            height: 100%;
+        }
+
+        & .popover-panel {
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline-start: 0;
+
+            height: auto;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .2s ease;
+
+            &.active {
+                opacity: 1;
+                pointer-events: auto;
+                transition-delay: .12s;
+            }
+
+            &[data-panel="destination"],
+            &[data-panel="guests"] {
+                width: min(26.5rem, calc(100vw - 2rem));
+            }
+
+            &[data-panel="dates"] {
+                width: var(--search-width);
+            }
+        }
+
+        & .destination-panel,
+        & .calendar-panel,
+        & .guest-panel {
+            position: static;
+
+            width: 100%;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            transform: none;
+        }
+
+        & .stay-calendar {
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            animation: none;
+        }
+    }
+
     /* Compact search */
     &.compact {
         grid-template-columns: repeat(5, max-content);
@@ -294,7 +373,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        & .search-pill.ready {
+        & .search-pill.ready,
+        & .search-popover.ready,
+        & .search-popover .popover-panel {
             transition: none;
         }
     }

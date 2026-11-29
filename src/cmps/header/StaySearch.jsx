@@ -10,10 +10,12 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
     const [filterToEdit, setFilterToEdit] = useState(() => structuredClone(filterBy))
     const [activeField, setActiveField] = useState(null)
     const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false)
+    const [popoverTarget, setPopoverTarget] = useState(null)
 
     const compactRef = useRef(null)
     const searchFormRef = useRef(null)
     const pillRef = useRef(null)
+    const popoverRef = useRef(null)
     const mobileTriggerRef = useRef(null)
     const mobileDialogRef = useRef(null)
     const restoreFocusFieldRef = useRef('')
@@ -90,6 +92,49 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
         }
     }, [activeField, isMobile, displayedMode])
 
+    useLayoutEffect(() => {
+        const form = searchFormRef.current
+        const popover = popoverRef.current
+        if (!form || !popover || !popoverTarget) return
+
+        if (!activeField) {
+            popover.classList.remove('visible')
+            const timeout = setTimeout(() => popover.classList.remove('ready'), 200)
+            return () => clearTimeout(timeout)
+        }
+
+        const panel = popoverTarget.querySelector(`[data-panel="${activeField}"]`)
+        if (!panel) return
+
+        function positionPopover() {
+            const formWidth = form.clientWidth
+            popover.style.setProperty('--search-width', `${formWidth}px`)
+            const width = panel.offsetWidth
+            const height = panel.offsetHeight
+            popover.style.setProperty('--popover-x', `${activeField === 'guests' ? formWidth - width : 0}px`)
+            popover.style.setProperty('--popover-width', `${width}px`)
+            popover.style.setProperty('--popover-height', `${height}px`)
+        }
+
+        positionPopover()
+        const observer = new ResizeObserver(positionPopover)
+        observer.observe(form)
+        observer.observe(panel)
+        let frame
+        if (!popover.classList.contains('ready')) {
+            popover.getBoundingClientRect()
+            popover.classList.add('ready')
+            frame = requestAnimationFrame(() => popover.classList.add('visible'))
+        } else {
+            popover.classList.add('visible')
+        }
+
+        return () => {
+            cancelAnimationFrame(frame)
+            observer.disconnect()
+        }
+    }, [activeField, popoverTarget, displayedMode])
+
     function onOpenField(field) {
         restoreFocusFieldRef.current = ''
         setActiveField(field)
@@ -161,6 +206,8 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
     }
 
     const destinationField = <StayDestinationField
+        isMobile={isMobile}
+        popoverTarget={popoverTarget}
         destination={filterToEdit.destination}
         setDestination={destination => setFilterToEdit(current => ({ ...current, destination }))}
         isDestinationOpen={activeField === 'destination'}
@@ -169,6 +216,8 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
         onSelectDestination={() => onOpenField('dates')}
     />
     const dateField = <StayDateField
+        isMobile={isMobile}
+        popoverTarget={popoverTarget}
         dateRange={{ checkIn: filterToEdit.checkIn, checkOut: filterToEdit.checkOut }}
         setDateRange={range => setFilterToEdit(current => ({ ...current, ...range }))}
         isCalendarOpen={activeField === 'dates'}
@@ -177,6 +226,8 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
         onToggleCalendar={() => onToggleField('dates')}
     />
     const guestField = <StayGuestField
+        isMobile={isMobile}
+        popoverTarget={popoverTarget}
         guests={{ adults: filterToEdit.adults, children: filterToEdit.children, infants: filterToEdit.infants, pets: filterToEdit.pets }}
         setGuests={update => setFilterToEdit(current => ({ ...current, ...(typeof update === 'function' ? update(current) : update) }))}
         isGuestsOpen={activeField === 'guests'}
@@ -213,6 +264,9 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
                 <img src="/icons/search-white.svg" alt="" />
                 <span>Search</span>
             </button>
+        </div>
+        <div ref={popoverRef} className="search-popover">
+            <div ref={setPopoverTarget} className="content" />
         </div>
     </form>
 

@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types'
 import { useEffect, useId, useRef } from 'react'
+import { createPortal } from 'react-dom'
 
 const DESTINATIONS = [
     { city: 'Copenhagen', country: 'Denmark', image: 'copenhagen.avif' },
@@ -24,7 +25,7 @@ const DESTINATIONS = [
     { city: 'Vienna', country: 'Austria', image: 'vienna.avif' },
 ]
 
-export function StayDestinationField({ destination, setDestination, isDestinationOpen, onOpenDestination, onCloseDestination, onSelectDestination }) {
+export function StayDestinationField({ destination, setDestination, isDestinationOpen, onOpenDestination, onCloseDestination, onSelectDestination, isMobile = false, popoverTarget = null }) {
     const fieldRef = useRef(null)
     const inputRef = useRef(null)
     const panelId = useId()
@@ -66,6 +67,27 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
         onOpenDestination()
     }
 
+    const panel = (
+        <div id={panelId} className="destination-panel" role="region" aria-label="Suggested destinations">
+            <h3>Suggested destinations</h3>
+            {suggestions.length ? (
+                <ul>
+                    {suggestions.map(({ city, country, image }) => (
+                        <li key={city}>
+                            <button type="button" onClick={() => onChooseDestination(city)}>
+                                <img src={`/icons/destination-${image}`} alt="" />
+                                <span className="place">
+                                    <strong>{city}</strong>
+                                    <span>{country}</span>
+                                </span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            ) : <p>No destinations found</p>}
+        </div>
+    )
+
     return (
         <div
             ref={fieldRef}
@@ -101,25 +123,11 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
                     <img src="/icons/close.svg" alt="" />
                 </button>
             )}
-            {isDestinationOpen && (
-                <div id={panelId} className="destination-panel" role="region" aria-label="Suggested destinations">
-                    <h3>Suggested destinations</h3>
-                    {suggestions.length ? (
-                        <ul>
-                            {suggestions.map(({ city, country, image }) => (
-                                <li key={city}>
-                                    <button type="button" onClick={() => onChooseDestination(city)}>
-                                        <img src={`/icons/destination-${image}`} alt="" />
-                                        <span className="place">
-                                            <strong>{city}</strong>
-                                            <span>{country}</span>
-                                        </span>
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                    ) : <p>No destinations found</p>}
-                </div>
+            {isMobile && isDestinationOpen && panel}
+            {!isMobile && popoverTarget && createPortal(
+                <div className={`stay-destination-field popover-panel${isDestinationOpen ? ' active' : ''}`} data-panel="destination" aria-hidden={!isDestinationOpen} inert={isDestinationOpen ? undefined : ''}>
+                    {panel}
+                </div>, popoverTarget
             )}
         </div>
     )
@@ -132,4 +140,6 @@ StayDestinationField.propTypes = {
     onOpenDestination: PropTypes.func.isRequired,
     onCloseDestination: PropTypes.func.isRequired,
     onSelectDestination: PropTypes.func.isRequired,
+    isMobile: PropTypes.bool,
+    popoverTarget: PropTypes.object,
 }
