@@ -21,8 +21,6 @@ export function StayList({ stays, filterBy }) {
             ? 'Over 1,000 homes'
             : `${count} homes`
     }
-
-    console.log(filterBy)
     
     return <section className="stay-list-container">
         <h2 className="stay-list-title"> { getStayListTitle() } </h2>
