@@ -49,6 +49,7 @@ export function StayIndex() {
         <section className="stay-index">
             <StayList 
                 stays={stays}
+                filterBy={filterBy}
                 onRemoveStay={onRemoveStay} 
                 onUpdateStay={onUpdateStay}/>
         </section>

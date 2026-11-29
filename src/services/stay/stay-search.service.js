@@ -102,6 +102,12 @@ export function changeGuestCount(guests, key, change) {
     return next
 }
 
+export function isFilterEmpty(filterBy) {
+    return Object.values(filterBy).every(value =>
+        value === '' || value === 0 || value === null || value === undefined
+    )
+}
+
 function getValidDateKey(key) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(key || '')) return ''
     const date = dateService.getDate(key)
