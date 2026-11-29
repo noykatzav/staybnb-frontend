@@ -3,6 +3,14 @@
     inset-block-start: 0;
     z-index: 2;
 
+    & .search-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+
+        background: color-mix(in srgb, var(--clr-text) 18%, transparent);
+    }
+
     &.details {
         position: relative;
     }

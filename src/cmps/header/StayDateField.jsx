@@ -42,7 +42,7 @@ export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenC
                 ref={datesRef}
                 className={`date-field${isCalendarOpen ? ' active' : ''}${dateRange.checkIn ? ' selected' : ''}`}
                 onKeyDown={ev => {
-                    if (ev.key === 'Escape') {
+                    if (ev.key === 'Escape' && isCalendarOpen) {
                         ev.stopPropagation()
                         onCloseWithFocus()
                     }

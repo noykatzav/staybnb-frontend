@@ -10,12 +10,16 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
     const [filterToEdit, setFilterToEdit] = useState(() => structuredClone(filterBy))
     const [activeField, setActiveField] = useState(null)
     const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false)
+
     const compactRef = useRef(null)
     const mobileTriggerRef = useRef(null)
     const mobileDialogRef = useRef(null)
     const restoreFocusFieldRef = useRef('')
+
     const displayedMode = activeField ? 'expanded' : mode
+    const isExpanded = !isMobile && mode === 'compact' && activeField !== null
     const compactLabels = getStaySearchLabels(filterToEdit)
+
     const hasGuestFilter = filterToEdit.adults + filterToEdit.children + filterToEdit.infants + filterToEdit.pets > 0
     const hasSearchFilter = Boolean(filterToEdit.destination || filterToEdit.checkIn || hasGuestFilter)
 
@@ -26,11 +30,11 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
     }, [filterBy])
 
     useEffect(() => {
-        if (!isMobileSearchOpen || !isMobile) return
+        if (!(isMobile && isMobileSearchOpen) && !isExpanded) return
         const previousOverflow = document.body.style.overflow
         document.body.style.overflow = 'hidden'
         return () => { document.body.style.overflow = previousOverflow }
-    }, [isMobileSearchOpen, isMobile])
+    }, [isMobileSearchOpen, isMobile, isExpanded])
 
     useEffect(() => {
         if (isMobile || !isMobileSearchOpen) return
@@ -40,8 +44,11 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
 
     useEffect(() => {
         if (displayedMode !== 'compact' || !restoreFocusFieldRef.current) return
-        compactRef.current?.querySelector(`[data-field="${restoreFocusFieldRef.current}"]`)?.focus()
-        restoreFocusFieldRef.current = ''
+        const frame = requestAnimationFrame(() => {
+            compactRef.current?.querySelector(`[data-field="${restoreFocusFieldRef.current}"]`)?.focus()
+            restoreFocusFieldRef.current = ''
+        })
+        return () => cancelAnimationFrame(frame)
     }, [displayedMode])
 
     function onOpenField(field) {
@@ -120,6 +127,7 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
         isDestinationOpen={activeField === 'destination'}
         onOpenDestination={() => onOpenField('destination')}
         onCloseDestination={() => onCloseField('destination')}
+        onSelectDestination={() => onOpenField('dates')}
     />
     const dateField = <StayDateField
         dateRange={{ checkIn: filterToEdit.checkIn, checkOut: filterToEdit.checkOut }}
@@ -156,31 +164,35 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
         onDialogKeyDown={onMobileDialogKeyDown}
     />
 
-    if (displayedMode === 'compact') return (
-        <div ref={compactRef} className="stay-search compact" role="search" aria-label="Find a stay">
-            <img src="/icons/navigation-homes-poster.avif" alt="" />
-            <button type="button" data-field="destination" aria-label={`Where: ${compactLabels.destination}`} onClick={() => onOpenField('destination')}>{compactLabels.destination}</button>
-            <button type="button" data-field="dates" aria-label={`When: ${compactLabels.dates}`} onClick={() => onOpenField('dates')}>{compactLabels.dates}</button>
-            <button type="button" data-field="guests" aria-label={`Who: ${compactLabels.guests}`} onClick={() => onOpenField('guests')}>{compactLabels.guests}</button>
-            <button type="button" className="btn-search" aria-label="Open search" onClick={() => onOpenField('destination')}>
+    const searchForm = <form className={`stay-search${activeField ? ' open' : ''}`} role="search" aria-label="Find a stay" onSubmit={onSubmitSearch} onKeyDown={onEscapeSearch}>
+        {destinationField}
+        {dateField}
+        <div className="guest-search">
+            {guestField}
+            <button type="submit" className="btn-search" aria-label="Search">
                 <img src="/icons/search-white.svg" alt="" />
+                <span>Search</span>
             </button>
         </div>
-    )
+    </form>
 
-    return (
-        <form className={`stay-search${activeField ? ' open' : ''}`} role="search" aria-label="Find a stay" onSubmit={onSubmitSearch} onKeyDown={onEscapeSearch}>
-            {destinationField}
-            {dateField}
-            <div className="guest-search">
-                {guestField}
-                <button type="submit" className="btn-search" aria-label="Search">
+    if (mode !== 'compact') return searchForm
+
+    return <>
+        {displayedMode === 'compact' && (
+            <div ref={compactRef} className="stay-search compact" role="search" aria-label="Find a stay">
+                <img src="/icons/navigation-homes-poster.avif" alt="" />
+                <button type="button" data-field="destination" aria-label={`Where: ${compactLabels.destination}`} onClick={() => onOpenField('destination')}>{compactLabels.destination}</button>
+                <button type="button" data-field="dates" aria-label={`When: ${compactLabels.dates}`} onClick={() => onOpenField('dates')}>{compactLabels.dates}</button>
+                <button type="button" data-field="guests" aria-label={`Who: ${compactLabels.guests}`} onClick={() => onOpenField('guests')}>{compactLabels.guests}</button>
+                <button type="button" className="btn-search" aria-label="Open search" onClick={() => onOpenField('destination')}>
                     <img src="/icons/search-white.svg" alt="" />
-                    <span>Search</span>
                 </button>
             </div>
-        </form>
-    )
+        )}
+        {isExpanded && <div className="search-backdrop" onPointerDown={ev => ev.stopPropagation()} onClick={() => onCloseField(activeField)} />}
+        {isExpanded && searchForm}
+    </>
 }
 
 StaySearch.propTypes = {

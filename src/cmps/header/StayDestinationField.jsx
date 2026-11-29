@@ -24,7 +24,7 @@ const DESTINATIONS = [
     { city: 'Vienna', country: 'Austria', image: 'vienna.avif' },
 ]
 
-export function StayDestinationField({ destination, setDestination, isDestinationOpen, onOpenDestination, onCloseDestination }) {
+export function StayDestinationField({ destination, setDestination, isDestinationOpen, onOpenDestination, onCloseDestination, onSelectDestination }) {
     const fieldRef = useRef(null)
     const inputRef = useRef(null)
     const panelId = useId()
@@ -55,9 +55,9 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
         onCloseDestination()
     }
 
-    function onSelectDestination(city) {
+    function onChooseDestination(city) {
         setDestination(city)
-        onCloseWithFocus()
+        onSelectDestination()
     }
 
     function onClearDestination() {
@@ -108,7 +108,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
                         <ul>
                             {suggestions.map(({ city, country, image }) => (
                                 <li key={city}>
-                                    <button type="button" onClick={() => onSelectDestination(city)}>
+                                    <button type="button" onClick={() => onChooseDestination(city)}>
                                         <img src={`/icons/destination-${image}`} alt="" />
                                         <span className="place">
                                             <strong>{city}</strong>
@@ -131,4 +131,5 @@ StayDestinationField.propTypes = {
     isDestinationOpen: PropTypes.bool.isRequired,
     onOpenDestination: PropTypes.func.isRequired,
     onCloseDestination: PropTypes.func.isRequired,
+    onSelectDestination: PropTypes.func.isRequired,
 }

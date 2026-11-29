@@ -47,7 +47,7 @@ export function StayGuestField({ guests, setGuests, isGuestsOpen, onCloseGuests,
             ref={fieldRef}
             className={`stay-guest-field${isGuestsOpen ? ' active' : ''}${hasGuests ? ' selected' : ''}`}
             onKeyDown={ev => {
-                if (ev.key !== 'Escape') return
+                if (ev.key !== 'Escape' || !isGuestsOpen) return
                 ev.stopPropagation()
                 onCloseWithFocus()
             }}
