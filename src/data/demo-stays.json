@@ -113,6 +113,36 @@
                     "fullname": "Anna Wilson",
                     "imgUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
                 }
+            }, 
+            {
+                "id": "r162",
+                "txt": "The apartment was spacious, cozy and exactly as pictured. We especially loved the interior design!",
+                "rate": 5,
+                "by": {
+                    "_id": "g103",
+                    "fullname": "Jessica Lee",
+                    "imgUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200"
+                }
+            },
+            {
+                "id": "r163",
+                "txt": "Great experience from start to finish. Check-in was easy and the apartment had everything we needed.",
+                "rate": 4.7,
+                "by": {
+                    "_id": "g104",
+                    "fullname": "Daniel Smith",
+                    "imgUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"
+                }
+            }, 
+            {
+                "id": "r164",
+                "txt": "Amazing apartment in a great location. Everything was within walking distance, and the host was incredibly helpful.",
+                "rate": 4.5,
+                "by": {
+                    "_id": "g102",
+                    "fullname": "Michael Brown",
+                    "imgUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"
+                }
             }
         ],
         "likedByUsers": [
@@ -281,6 +311,16 @@
                     "fullname": "Jessica Lee",
                     "imgUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200"
                 }
+            },
+            {
+                "id": "r165",
+                "txt": "The cabin was cozy and the surroundings were beautiful. However, the Wi-Fi was unreliable and getting to the property was a bit challenging. A nice experience overall, but not perfect.",
+                "rate": 3.8,
+                "by": {
+                    "_id": "g305",
+                    "fullname": "Laura Wilson",
+                    "imgUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
+                }
             }
         ],
         "likedByUsers": []
@@ -368,6 +408,36 @@
                     "_id": "g101",
                     "fullname": "Anna Wilson",
                     "imgUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
+                }
+            },
+            {
+                "id": "r173",
+                "txt": "We absolutely loved our stay. Beautiful apartment, great amenities and an easy check-in process.",
+                "rate": 4.9,
+                "by": {
+                    "_id": "g402",
+                    "fullname": "Lucas Brown",
+                    "imgUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"
+                }
+            },
+            {
+                "id": "r174",
+                "txt": "Perfect spot for a summer vacation. The beach was just steps away, and the apartment was even better than expected.",
+                "rate": 4.8,
+                "by": {
+                    "_id": "g403",
+                    "fullname": "Isabella Moore",
+                    "imgUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200"
+                }
+            },
+            {
+                "id": "r175",
+                "txt": "Great experience! The apartment was comfortable, stylish and in a fantastic location.",
+                "rate": 5,
+                "by": {
+                    "_id": "g404",
+                    "fullname": "Ethan White",
+                    "imgUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"
                 }
             }
         ],
@@ -548,6 +618,26 @@
                     "fullname": "Jessica Lee",
                     "imgUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200"
                 }
+            },
+            {
+                "id": "r176",
+                "txt": "The bungalow has a lot of potential and the surroundings are beautiful. However, the place could have been cleaner, and some of the amenities needed better maintenance. It was an okay stay overall.",
+                "rate": 3.8,
+                "by": {
+                "_id": "g503",
+                "fullname": "Rachel Adams",
+                "imgUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200"
+                }
+            },
+            {
+                "id": "r177",
+                "txt": "Great place to unwind! We especially enjoyed the pool and the outdoor space. The host was friendly, although communication could have been a little faster.",
+                "rate": 4.6,
+                "by": {
+                "_id": "g504",
+                "fullname": "Oliver James",
+                "imgUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"
+                }
             }
         ],
         "likedByUsers": []
@@ -638,6 +728,36 @@
                     "_id": "g101",
                     "fullname": "Anna Wilson",
                     "imgUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
+                }
+            },
+            {
+                "id": "r178",
+                "txt": "Lovely apartment with lots of character. We enjoyed being close to everything and the kitchen was very convenient. Would happily stay again!",
+                "rate": 4.8,
+                "by": {
+                "_id": "g602",
+                "fullname": "Benjamin Clark",
+                "imgUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"
+                }
+            },
+            {
+                "id": "r179",
+                "txt": "The location was fantastic, but the apartment was a bit smaller than we expected. The bathroom could also use some updating. Overall, a pleasant stay.",
+                "rate": 3.9,
+                "by": {
+                "_id": "g603",
+                "fullname": "Megan Foster",
+                "imgUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200"
+                }
+            },
+            {
+                "id": "r180",
+                "txt": "Beautiful old Parisian style apartment in a convenient area. It was a little noisy at night, but the comfortable beds and charming atmosphere made up for it.",
+                "rate": 4.3,
+                "by": {
+                "_id": "g604",
+                "fullname": "Alexander Reed",
+                "imgUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200"
                 }
             }
         ],
@@ -925,6 +1045,26 @@
                     "fullname": "Anna Wilson",
                     "imgUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
                 }
+            },
+            {
+                "id": "r166",
+                "txt": "The location was amazing, surrounded by nature and close to hiking trails. Highly recommended!",
+                "rate": 4.8,
+                "by": {
+                    "_id": "g303",
+                    "fullname": "Olivia Anderson",
+                    "imgUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
+                }
+            },
+            {
+                "id": "r167",
+                "txt": "Perfect cabin for a relaxing getaway. We loved the balcony and the cozy atmosphere.",
+                "rate": 4.9,
+                "by": {
+                    "_id": "g302",
+                    "fullname": "William Scott",
+                    "imgUrl": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=200"
+                }
             }
         ],
         "likedByUsers": [
@@ -1121,6 +1261,16 @@
                     "_id": "g103",
                     "fullname": "Jessica Lee",
                     "imgUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200"
+                }
+            },
+            {
+                "id": "r172",
+                "txt": "Amazing location right by the beach! The apartment was modern, clean and had everything we needed.",
+                "rate": 5,
+                "by": {
+                    "_id": "g401",
+                    "fullname": "Emily Clark",
+                    "imgUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
                 }
             }
         ],
@@ -1513,6 +1663,46 @@
                     "_id": "g101",
                     "fullname": "Anna Wilson",
                     "imgUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
+                }
+            },
+            {
+                "id": "r168",
+                "txt": "Absolutely stunning villa! The views were breathtaking, and the pool area was our favorite spot. Perfect for a family vacation.",
+                "rate": 4.6,
+                "by": {
+                    "_id": "g201",
+                    "fullname": "Sophie Martin",
+                    "imgUrl": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=200"
+                }
+            },
+            {
+                "id": "r169",
+                "txt": "We had an unforgettable stay. The villa was spacious, beautifully decorated and very well equipped.",
+                "rate": 4.9,
+                "by": {
+                    "_id": "g202",
+                    "fullname": "James Wilson",
+                    "imgUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=200"
+                }
+            },
+            {
+                "id": "r170",
+                "txt": "Beautiful property with incredible views. The host was responsive and made everything very easy.",
+                "rate": 4.5,
+                "by": {
+                    "_id": "g203",
+                    "fullname": "Emma Davis",
+                    "imgUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=200"
+                }
+            },
+            {
+                "id": "r171",
+                "txt": "A little piece of paradise! We would definitely come back.",
+                "rate": 5,
+                "by": {
+                    "_id": "g204",
+                    "fullname": "Oliver Taylor",
+                    "imgUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f1d?w=200"
                 }
             }
         ],
