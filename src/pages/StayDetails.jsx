@@ -142,10 +142,7 @@ export function StayDetails() {
         <>
             <section className="stay-details">
                 {stay?._id === stayId && <div>
-                    <header className="stay-details-header">
-                        <Link to={backTo} className="back-to-list" aria-label="Back to list">
-                            <img src="/icons/chevron-down.svg" alt="" />
-                        </Link>
+                    <header className="stay-details-header">   
                         <h1>{stay.name}</h1>
                     </header>
 
