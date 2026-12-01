@@ -3,7 +3,7 @@ import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
-import { loadStay, addStayReview } from '../store/actions/stay.actions'
+import { loadStay } from '../store/actions/stay.actions'
 import { StayGallery } from '../cmps/StayGallery'
 import { StayAmenities } from '../cmps/StayAmenities'
 import { StayOrder } from '../cmps/StayOrder'
@@ -58,15 +58,6 @@ export function StayDetails() {
         }
         onLoadStay()
     }, [stayId])
-
-    async function onAddStayReview(stayId) {
-        try {
-            await addStayReview(stayId, 'bla bla ' + Math.floor(Math.random() * 10))
-            showSuccessMsg('Stay review added')
-        } catch (err) {
-            showErrorMsg('Cannot add stay review')
-        }
-    }
 
     function onUpdateDateRange(nextDateRange) {
         setSearchParams(currentParams => {
@@ -226,9 +217,6 @@ export function StayDetails() {
                         />
                     </div>
 
-                    <button onClick={() => onAddStayReview(stay._id)}>
-                        Add stay review
-                    </button>
                 </div>}
             </section>
         </>
