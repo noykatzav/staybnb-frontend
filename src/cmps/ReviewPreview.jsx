@@ -14,9 +14,15 @@ export function ReviewPreview({ review }) {
             </header>
 
             {typeof rate === 'number' && rate >= 1 && rate <= 5 && (
-                <div className="review-rating">
-                    <img src="/icons/star.svg" alt="" />
-                    <span>{rate}</span>
+                <div className="review-rating" aria-label={`${rate} out of 5 stars`}>
+                    {[1, 2, 3, 4, 5].map(star => (
+                        <img
+                            key={star}
+                            src="/icons/star.svg"
+                            alt=""
+                            className={star <= rate ? 'filled' : ''}
+                        />
+                    ))}
                 </div>
             )}
 

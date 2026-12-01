@@ -5,7 +5,7 @@
     margin-block-end: 1rem;
 }
 
-.review-preview .review-author > img {
+.review-preview .review-author>img {
     flex-shrink: 0;
     inline-size: 3rem;
     block-size: 3rem;
@@ -21,21 +21,17 @@
 
 .review-preview .review-rating {
     display: flex;
-    align-items: center;
-    gap: 0.25rem;
+    gap: 0.0625rem;
     margin-block-end: 0.5rem;
-    font-size: 0.75rem;
-    font-weight: 600;
 }
 
 .review-preview .review-rating img {
-    inline-size: 0.75rem;
-    block-size: 0.75rem;
+    inline-size: 0.5625rem;
+    block-size: 0.5625rem;
+    filter: brightness(0);
+    opacity: 0.2;
 }
 
-.review-preview .review-txt {
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.5;
-    overflow-wrap: anywhere;
+.review-preview .review-rating>img.filled {
+    opacity: 1;
 }
