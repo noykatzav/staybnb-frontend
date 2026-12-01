@@ -7,10 +7,11 @@ import { loadStay } from '../store/actions/stay.actions'
 import { StayGallery } from '../cmps/StayGallery'
 import { StayAmenities } from '../cmps/StayAmenities'
 import { StayOrder } from '../cmps/StayOrder'
-import { getHostingDuration } from '../services/util.service'
+import { getHostingDuration, getAverageRating } from '../services/util.service'
 import { StayHighlights } from '../cmps/StayHighlights'
 import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
 import { addOrder } from '../store/actions/order.actions'
+import { ReviewList } from '../cmps/ReviewList'
 
 export function StayDetails() {
     const { stayId } = useParams()
@@ -37,15 +38,9 @@ export function StayDetails() {
     const reviewCount = reviews.length
     const [isSavingOrder, setIsSavingOrder] = useState(false)
 
-    const ratedReviews = reviews.filter(review =>
-        Number.isFinite(review.rate)
-    )
-
-    const avgRate = ratedReviews.length > 0
-        ? (
-            ratedReviews.reduce((sum, review) => sum + review.rate, 0) /
-            ratedReviews.length
-        ).toFixed(2)
+    const averageRating = getAverageRating(reviews)
+    const avgRate = averageRating !== null
+        ? averageRating.toFixed(2)
         : null
 
     useEffect(() => {
@@ -133,7 +128,7 @@ export function StayDetails() {
         <>
             <section className="stay-details">
                 {stay?._id === stayId && <div>
-                    <header className="stay-details-header">   
+                    <header className="stay-details-header">
                         <h1>{stay.name}</h1>
                     </header>
 
@@ -217,6 +212,25 @@ export function StayDetails() {
                         />
                     </div>
 
+                    {reviews.length > 0 && (
+                        <section className="stay-reviews" aria-label="Guest reviews">
+                            <h2>
+                                {avgRate !== null && (
+                                    <>
+                                        <img src="/icons/star.svg" alt="" />
+                                        <span>{avgRate}</span>
+                                        <span aria-hidden="true">·</span>
+                                    </>
+                                )}
+
+                                <span>
+                                    {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
+                                </span>
+                            </h2>
+
+                            <ReviewList reviews={reviews.slice(0, 6)} />
+                        </section>
+                    )}
                 </div>}
             </section>
         </>

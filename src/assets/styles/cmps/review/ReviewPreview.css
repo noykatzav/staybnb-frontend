@@ -1,15 +1,41 @@
+.review-preview .review-author {
+    display: flex;
+    align-items: center;
+    gap: 0.875rem;
+    margin-block-end: 1rem;
+}
 
-.review-preview {
-    padding: .5em;
-    background-color: var(--clr3);
-    color: var(--gray1);
+.review-preview .review-author > img {
+    flex-shrink: 0;
+    inline-size: 3rem;
+    block-size: 3rem;
+    border-radius: 50%;
+    object-fit: cover;
+}
 
-    .review-txt {
-        padding: 0.4em;
-        background-color: var(--gray4);
+.review-preview .review-author h3 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 600;
+}
 
-        color: var(--gray1);
-        border-left: 1em solid var(--gray1);
-        font-size: 1.2em;
-    }
+.review-preview .review-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-block-end: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.review-preview .review-rating img {
+    inline-size: 0.75rem;
+    block-size: 0.75rem;
+}
+
+.review-preview .review-txt {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
 }

@@ -80,3 +80,17 @@ export function getHostingDuration(hostingSince, today = new Date()) {
     const years = Math.floor(months / 12)
     return `${years} ${years === 1 ? 'year' : 'years'} hosting`
 }
+
+export function getAverageRating(reviews = []) {
+    const ratedReviews = reviews.filter(review =>
+        typeof review.rate === 'number' &&
+        review.rate >= 1 &&
+        review.rate <= 5
+    )
+
+    const reviewsCnt = ratedReviews.length
+
+    return reviewsCnt
+        ? ratedReviews.reduce((sum, review) => sum + review.rate, 0) / reviewsCnt
+        : null
+}

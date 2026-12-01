@@ -1,20 +1,37 @@
 import PropTypes from 'prop-types'
-import { Link } from 'react-router-dom'
 
 export function ReviewPreview({ review }) {
-    const { byUser, aboutUser } = review
+    const { by, txt, rate } = review
 
-    return <article className="review-preview">
-        <p>About: <Link to={`/user/${aboutUser._id}`}>{aboutUser.fullname}</Link></p>
-        <p className="review-by">By: <Link to={`/user/${byUser._id}`}>{byUser.fullname}</Link></p>
-        <p className="review-txt">{review.txt}</p>
-    </article>
+    return (
+        <article className="review-preview">
+            <header className="review-author">
+                {by?.imgUrl && (
+                    <img src={by.imgUrl} alt="" />
+                )}
+
+                <h3>{by?.fullname || 'Guest'}</h3>
+            </header>
+
+            {typeof rate === 'number' && rate >= 1 && rate <= 5 && (
+                <div className="review-rating">
+                    <img src="/icons/star.svg" alt="" />
+                    <span>{rate}</span>
+                </div>
+            )}
+
+            <p className="review-txt">{txt}</p>
+        </article>
+    )
 }
 
 ReviewPreview.propTypes = {
     review: PropTypes.shape({
         txt: PropTypes.string.isRequired,
-        byUser: PropTypes.shape({ _id: PropTypes.string.isRequired, fullname: PropTypes.string.isRequired }).isRequired,
-        aboutUser: PropTypes.shape({ _id: PropTypes.string.isRequired, fullname: PropTypes.string.isRequired }).isRequired,
+        rate: PropTypes.number,
+        by: PropTypes.shape({
+            fullname: PropTypes.string,
+            imgUrl: PropTypes.string,
+        }),
     }).isRequired,
 }
