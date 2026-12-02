@@ -23,7 +23,7 @@ const amenityIcons = {
 
 export function StayAmenities({ amenities }) {
     return (
-        <section className="stay-amenities">
+        <section className="stay-amenities" id="stay-amenities">
             <h2>What this place offers</h2>
 
             <ul className="stay-amenities-list">

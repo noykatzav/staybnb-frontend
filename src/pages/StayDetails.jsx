@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { useEffect, useState, useRef } from 'react'
+import { useParams, useSearchParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
@@ -12,6 +12,7 @@ import { StayHighlights } from '../cmps/StayHighlights'
 import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
 import { addOrder } from '../store/actions/order.actions'
 import { ReviewList } from '../cmps/ReviewList'
+import { StayDetailsNav } from '../cmps/StayDetailsNav'
 
 export function StayDetails() {
     const { stayId } = useParams()
@@ -38,6 +39,9 @@ export function StayDetails() {
     const reviewCount = reviews.length
     const [isSavingOrder, setIsSavingOrder] = useState(false)
 
+    const overviewRef = useRef(null)
+    const [isDetailsNavVisible, setIsDetailsNavVisible] = useState(false)
+
     const averageRating = getAverageRating(reviews)
     const avgRate = averageRating !== null
         ? averageRating.toFixed(2)
@@ -53,6 +57,23 @@ export function StayDetails() {
         }
         onLoadStay()
     }, [stayId])
+
+    useEffect(() => {
+        setIsDetailsNavVisible(false)
+
+        if (stay?._id !== stayId || !overviewRef.current) return
+
+        const observer = new IntersectionObserver(([entry]) => {
+            setIsDetailsNavVisible(entry.boundingClientRect.bottom <= 0)
+        }, {
+            threshold: 0,
+        })
+
+        observer.observe(overviewRef.current)
+
+        return () => observer.disconnect()
+    }, [stay?._id, stayId])
+
 
     function onUpdateDateRange(nextDateRange) {
         setSearchParams(currentParams => {
@@ -126,6 +147,9 @@ export function StayDetails() {
 
     return (
         <>
+            {isDetailsNavVisible && stay?._id === stayId && (
+                <StayDetailsNav hasReviews={reviewCount > 0} />
+            )}
             <section className="stay-details">
                 {stay?._id === stayId && <div>
                     <header className="stay-details-header">
@@ -136,7 +160,7 @@ export function StayDetails() {
 
                     <div className="stay-details-content">
                         <div className="stay-details-info">
-                            <section className="stay-overview">
+                            <section className="stay-overview" ref={overviewRef}>
                                 <h2>
                                     {stay.type} in {stay.loc.city}, {stay.loc.country}
                                 </h2>
@@ -213,7 +237,7 @@ export function StayDetails() {
                     </div>
 
                     {reviews.length > 0 && (
-                        <section className="stay-reviews" aria-label="Guest reviews">
+                        <section className="stay-reviews" id="stay-reviews" aria-label="Guest reviews">
                             <h2>
                                 {avgRate !== null && (
                                     <>

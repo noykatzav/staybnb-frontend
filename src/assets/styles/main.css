@@ -36,6 +36,7 @@
 @import url('./cmps/stay/StayOrder.css');
 @import url('./cmps/stay/StayHighlights.css');
 @import url('./cmps/HostIndex.css');
+@import url('./cmps/stay/StayDetailsNav.css');
 
 /* Shared components */
 @import "cmps/ImgUploader";
