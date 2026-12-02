@@ -52,6 +52,10 @@
         padding-inline: 6px;
 
         color: var(--clr-text-secondary);
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .stay-preview-capacity {
@@ -62,6 +66,10 @@
 
         font-size: 0.9rem;
         color: var(--clr-text-secondary);
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
     }
 
     .stay-preview-price {
