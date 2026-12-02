@@ -8,6 +8,10 @@ export function StayPreview({ stay }) {
     const avgRating = stay.reviews?.length
         ? stay.reviews.reduce((sum, review) => sum + review.rate, 0) / reviewsCnt
         : 0
+
+    var formattedRating = Number(avgRating.toFixed(2)).toString()
+    formattedRating = formattedRating.includes('.') ? formattedRating : `${formattedRating}.0`
+
     return <Link to={`/stay/${stay._id}${search}`} className="stay-preview">
                 <StayCarousel imgUrls={stay.imgUrls} />
                 <h1 className="stay-preview-location">{`${stay.type} in ${stay.loc.city}`}</h1>
@@ -15,7 +19,7 @@ export function StayPreview({ stay }) {
                     { reviewsCnt > 0 && (
                         <span>
                             <img className="stay-rating-icon" src="/icons/star.svg" alt="" />
-                            {`${+avgRating.toFixed(2)} (${reviewsCnt})`}
+                            {`${formattedRating} (${reviewsCnt})`}
                             </span>
                     )}
                 </p>
