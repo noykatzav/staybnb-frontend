@@ -26,6 +26,10 @@
 
         font-size: 0.9375rem;
         font-weight: 500;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
     }
 
     .stay-preview-rating {
