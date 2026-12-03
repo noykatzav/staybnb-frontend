@@ -33,6 +33,7 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
     column-gap: 8.333%;
     align-items: start;
+    padding-block-end: 3rem;
 }
 
 .stay-overview {
