@@ -64,8 +64,9 @@ export function StayDetails() {
         if (stay?._id !== stayId || !overviewRef.current) return
 
         const observer = new IntersectionObserver(([entry]) => {
-            setIsDetailsNavVisible(entry.boundingClientRect.bottom <= 0)
+            setIsDetailsNavVisible(entry.boundingClientRect.bottom <= 81)
         }, {
+            rootMargin: '-81px 0px 0px 0px',
             threshold: 0,
         })
 
@@ -152,7 +153,7 @@ export function StayDetails() {
             )}
             <section className="stay-details">
                 {stay?._id === stayId && <div>
-                    <header className="stay-details-header">
+                    <header className="stay-details-header" id="stay-photos">
                         <h1>{stay.name}</h1>
                     </header>
 

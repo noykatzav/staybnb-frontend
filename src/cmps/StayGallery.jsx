@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 export function StayGallery({ imgUrls, stayName, backTo }) {
     return (
-        <section className="stay-gallery" id="stay-photos">
+        <section className="stay-gallery">
             <Link to={backTo} className="back-link" aria-label="Back to stays">
                 <img src="/icons/arrow-left.svg" alt="" />
             </Link>

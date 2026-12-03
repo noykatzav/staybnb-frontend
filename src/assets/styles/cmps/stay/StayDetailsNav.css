@@ -25,24 +25,30 @@
     align-items: center;
     min-block-size: 5rem;
 
+    box-sizing: border-box;
+    border-block-end: 4px solid transparent;
+
     color: var(--clr-text);
     font-size: 0.875rem;
-    font-weight: 600;
+    font-weight: 500;
     text-decoration: none;
 }
 
 .stay-details-nav a:hover {
-    text-decoration: underline;
-    text-underline-offset: 0.375rem;
+    border-block-end-color: var(--clr-text);
+    text-decoration: none;
 }
 
-#stay-photos,
+#stay-photos {
+    scroll-margin-block-start: 5rem;
+}
+
 #stay-amenities,
 #stay-reviews {
-    scroll-margin-block-start: 6rem;
+    scroll-margin-block-start: 5rem;
 }
 
-@media (width >= 46.5rem) {
+@media (width >=46.5rem) {
     .stay-details-nav {
         display: block;
     }
