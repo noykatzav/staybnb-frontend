@@ -4,6 +4,7 @@ export const dateService = {
     addDays,
     addMonths,
     getMonthStart,
+    getDaysBetween
 }
 
 function getDateKey(date) {
@@ -27,4 +28,14 @@ function addMonths(date, count) {
 
 function getMonthStart(date) {
     return new Date(date.getFullYear(), date.getMonth(), 1)
+}
+
+function getDaysBetween(startDate, endDate) {
+    if (!startDate || !endDate) return 0
+
+    const start = getDate(startDate)
+    const end = getDate(endDate)
+
+    const msPerDay = 1000 * 60 * 60 * 24
+    return Math.round((end - start) / msPerDay)
 }

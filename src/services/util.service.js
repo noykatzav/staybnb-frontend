@@ -1,3 +1,5 @@
+import { dateService } from '../services/date.service'
+
 export function makeId(length = 6) {
     var txt = ''
     var possible = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'
@@ -79,4 +81,10 @@ export function getHostingDuration(hostingSince, today = new Date()) {
 
     const years = Math.floor(months / 12)
     return `${years} ${years === 1 ? 'year' : 'years'} hosting`
+}
+
+export function getStayDuration(filterBy) {
+    if (!filterBy.checkIn || !filterBy.checkOut) return 0
+    
+    return dateService.getDaysBetween(filterBy.checkIn, filterBy.checkOut)
 }
