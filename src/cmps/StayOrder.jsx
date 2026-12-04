@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { dateService } from '../services/date.service'
 import { StayCalendar } from './header/StayCalendar'
 import { StayGuestField } from './header/StayGuestField'
-import { getNightCount } from '../services/util.service'
+import { getNightCount } from '../services/stay/util.service'
 
 export function StayOrder({
   price,

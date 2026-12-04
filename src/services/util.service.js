@@ -50,29 +50,3 @@ export function loadFromStorage(key) {
     const data = localStorage.getItem(key)
     return (data) ? JSON.parse(data) : undefined
 }
-
-export function getAverageRating(reviews = []) {
-    const ratedReviews = reviews.filter(review =>
-        typeof review.rate === 'number' &&
-        review.rate >= 1 &&
-        review.rate <= 5
-    )
-
-    const reviewsCnt = ratedReviews.length
-
-    return reviewsCnt
-        ? ratedReviews.reduce((sum, review) => sum + review.rate, 0) / reviewsCnt
-        : null
-}
-
-export function getNightCount({ checkIn, checkOut }) {
-    if (!checkIn || !checkOut) return 0
-
-    const nightCount = (
-        Date.parse(checkOut) - Date.parse(checkIn)
-    ) / (1000 * 60 * 60 * 24)
-
-    return Number.isFinite(nightCount) && nightCount > 0
-        ? nightCount
-        : 0
-}
