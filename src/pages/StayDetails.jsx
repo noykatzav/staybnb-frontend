@@ -13,7 +13,7 @@ import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
 import { addOrder } from '../store/actions/order.actions'
 import { ReviewList } from '../cmps/ReviewList'
 import { StayDetailsNav } from '../cmps/StayDetailsNav'
-import { Modal } from '../cmps/Modal'
+import { ReviewsModal } from '../cmps/ReviewsModal'
 
 export function StayDetails() {
     const { stayId } = useParams()
@@ -331,24 +331,11 @@ export function StayDetails() {
             </section>
 
             {isReviewsOpen && (
-                <Modal
+                <ReviewsModal
+                    reviews={reviews}
+                    avgRate={avgRate}
                     onClose={() => setIsReviewsOpen(false)}
-                >
-                    <div className="reviews-modal">
-                        {avgRate !== null && (
-                            <h2 className="reviews-modal-rating">
-                                <img src="/icons/star.svg" alt="" />
-                                <span>{avgRate}</span>
-                            </h2>
-                        )}
-
-                        <h3 className="reviews-modal-count">
-                            {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
-                        </h3>
-
-                        <ReviewList reviews={reviews} />
-                    </div>
-                </Modal>
+                />
             )}
         </>
     )
