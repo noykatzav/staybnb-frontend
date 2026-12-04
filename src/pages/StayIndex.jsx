@@ -22,8 +22,8 @@ export function StayIndex() {
 
         return {
             ...filterBy,
-            checkIn: dateService.getDateKey(today),
-            checkOut: dateService.getDateKey(dateService.addDays(today, 2)),
+            checkIn: dateService.getDateKey(dateService.addDays(today, 1)),
+            checkOut: dateService.getDateKey(dateService.addDays(today, 3)),
         }
     }, [filterBy])
 

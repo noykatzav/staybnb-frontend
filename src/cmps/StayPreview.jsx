@@ -2,11 +2,13 @@ import PropTypes from 'prop-types'
 import { StayCarousel } from './StayCarousel'
 import { Link, useLocation } from 'react-router-dom'
 
+import { getStaySearchLabels } from '../services/stay/stay-search.service'
+
 export function StayPreview({ stay, filterBy, effectiveFilterBy}) {
     const { search } = useLocation()
     
-    const checkIn = filterBy.checkIn || effectiveFilterBy.checkIn
-    const checkOut = filterBy.checkOut || effectiveFilterBy.checkOut
+    const checkIn = filterBy.checkIn ? null : effectiveFilterBy.checkIn
+    const checkOut = filterBy.checkOut ? null : effectiveFilterBy.checkOut
 
     const reviewsCnt = stay.reviews?.length || 0
     const avgRating = stay.reviews?.length
@@ -33,7 +35,7 @@ export function StayPreview({ stay, filterBy, effectiveFilterBy}) {
                     { stay.bathrooms && (<span>{` · ${stay.bathrooms} ${stay.bathrooms === 1 ? 'bath' : 'baths'}`}</span>) }
                 </p>
                 <p className="stay-preview-dates">
-                    {checkIn && checkOut && `${checkIn} - ${checkOut}`}
+                    {checkIn && checkOut && `${getStaySearchLabels(effectiveFilterBy).dates}`}
                 </p>
                 <p className="stay-preview-price">₪<span>{stay.price.toLocaleString()}</span> per night</p>
         </Link>
