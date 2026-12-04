@@ -12,12 +12,19 @@
 .stay-details-nav .details-nav-content {
     display: flex;
     align-items: center;
+    justify-content: space-between;
     gap: 1.5rem;
 
     inline-size: calc(100% - 48px);
     max-inline-size: 1120px;
     min-block-size: 5rem;
     margin-inline: auto;
+}
+
+.stay-details-nav .details-nav-links {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
 }
 
 .stay-details-nav a {
@@ -39,6 +46,73 @@
     text-decoration: none;
 }
 
+.stay-details-nav .details-nav-booking {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stay-details-nav .details-nav-summary {
+    display: grid;
+    gap: 0.25rem;
+}
+
+.stay-details-nav .details-nav-price {
+    font-size: 1.125rem;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.stay-details-nav .details-nav-price.has-dates {
+    text-decoration: underline;
+    text-underline-offset: 0.125rem;
+}
+
+.stay-details-nav .details-nav-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+
+    color: var(--clr-text-secondary);
+    font-size: 0.75rem;
+    white-space: nowrap;
+}
+
+.stay-details-nav .details-nav-rating img {
+    inline-size: 0.625rem;
+    block-size: 0.625rem;
+}
+
+.stay-details-nav .details-nav-average {
+    color: var(--clr-text);
+}
+
+.stay-details-nav .details-nav-button {
+    flex-shrink: 0;
+    min-inline-size: 9.25rem;
+    padding: 0.875rem 1.5rem;
+    border: 0;
+    border-radius: 999rem;
+    background: linear-gradient(
+        90deg,
+        var(--clr-search-start),
+        var(--clr-search-end)
+    );
+
+    color: var(--clr-bg);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.stay-details-nav .details-nav-button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 #stay-photos {
     scroll-margin-block-start: 5rem;
 }
@@ -48,7 +122,7 @@
     scroll-margin-block-start: 5rem;
 }
 
-@media (width >=46.5rem) {
+@media (width >= 46.5rem) {
     .stay-details-nav {
         display: block;
     }

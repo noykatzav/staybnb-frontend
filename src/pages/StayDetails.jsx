@@ -7,7 +7,7 @@ import { loadStay } from '../store/actions/stay.actions'
 import { StayGallery } from '../cmps/StayGallery'
 import { StayAmenities } from '../cmps/StayAmenities'
 import { StayOrder } from '../cmps/StayOrder'
-import { getHostingDuration, getAverageRating } from '../services/util.service'
+import { getHostingDuration, getAverageRating, getNightCount } from '../services/util.service'
 import { StayHighlights } from '../cmps/StayHighlights'
 import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
 import { addOrder } from '../store/actions/order.actions'
@@ -40,12 +40,18 @@ export function StayDetails() {
     const [isSavingOrder, setIsSavingOrder] = useState(false)
 
     const overviewRef = useRef(null)
+    const bookingButtonRef = useRef(null)
     const [isDetailsNavVisible, setIsDetailsNavVisible] = useState(false)
+    const [isNavBookingVisible, setIsNavBookingVisible] = useState(false)
 
     const averageRating = getAverageRating(reviews)
     const avgRate = averageRating !== null
         ? averageRating.toFixed(2)
         : null
+
+    const nightCount = getNightCount(dateRange)
+    const hasDates = nightCount > 0
+    const totalPrice = stay ? stay.price * nightCount : 0
 
     useEffect(() => {
         async function onLoadStay() {
@@ -75,6 +81,22 @@ export function StayDetails() {
         return () => observer.disconnect()
     }, [stay?._id, stayId])
 
+    useEffect(() => {
+        setIsNavBookingVisible(false)
+
+        if (stay?._id !== stayId || !bookingButtonRef.current) return
+
+        const observer = new IntersectionObserver(([entry]) => {
+            setIsNavBookingVisible(entry.boundingClientRect.bottom <= 81)
+        }, {
+            rootMargin: '-81px 0px 0px 0px',
+            threshold: 0,
+        })
+
+        observer.observe(bookingButtonRef.current)
+
+        return () => observer.disconnect()
+    }, [stay?._id, stayId])
 
     function onUpdateDateRange(nextDateRange) {
         setSearchParams(currentParams => {
@@ -98,11 +120,6 @@ export function StayDetails() {
 
     async function onReserve(selectedGuests) {
         if (isSavingOrder) return
-
-        const nightCount = (
-            Date.parse(dateRange.checkOut) -
-            Date.parse(dateRange.checkIn)
-        ) / (1000 * 60 * 60 * 24)
 
         if (!Number.isFinite(nightCount) || nightCount <= 0) {
             showErrorMsg('Please select valid dates')
@@ -146,11 +163,36 @@ export function StayDetails() {
         }
     }
 
+    function onNavBooking() {
+        const button = bookingButtonRef.current
+
+        if (!button || button.disabled) return
+
+        if (!hasDates) {
+            button.closest('.stay-order')?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            })
+        }
+
+        button.click()
+    }
+
     return (
         <>
             {isDetailsNavVisible && stay?._id === stayId && (
-                <StayDetailsNav hasReviews={reviewCount > 0} />
+                <StayDetailsNav
+                    hasReviews={reviewCount > 0}
+                    showBooking={isNavBookingVisible}
+                    hasDates={hasDates}
+                    totalPrice={totalPrice}
+                    avgRate={avgRate}
+                    reviewCount={reviewCount}
+                    isSaving={isSavingOrder}
+                    onBooking={onNavBooking}
+                />
             )}
+
             <section className="stay-details">
                 {stay?._id === stayId && <div>
                     <header className="stay-details-header" id="stay-photos">
@@ -234,6 +276,7 @@ export function StayDetails() {
                             onUpdateDateRange={onUpdateDateRange}
                             onReserve={onReserve}
                             isSaving={isSavingOrder}
+                            bookingButtonRef={bookingButtonRef}
                         />
                     </div>
 

@@ -94,3 +94,15 @@ export function getAverageRating(reviews = []) {
         ? ratedReviews.reduce((sum, review) => sum + review.rate, 0) / reviewsCnt
         : null
 }
+
+export function getNightCount({ checkIn, checkOut }) {
+    if (!checkIn || !checkOut) return 0
+
+    const nightCount = (
+        Date.parse(checkOut) - Date.parse(checkIn)
+    ) / (1000 * 60 * 60 * 24)
+
+    return Number.isFinite(nightCount) && nightCount > 0
+        ? nightCount
+        : 0
+}
