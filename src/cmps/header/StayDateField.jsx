@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types'
 import { useEffect, useId, useRef } from 'react'
-import { getStayDateLabel } from '../../services/stay/stay-search.service'
+import { getStayDateLabel } from '../../services/stay/util.service'
 import { StayCalendar } from './StayCalendar'
 
 export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenCalendar, onCloseCalendar, onToggleCalendar }) {

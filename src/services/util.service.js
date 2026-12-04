@@ -51,36 +51,6 @@ export function loadFromStorage(key) {
     return (data) ? JSON.parse(data) : undefined
 }
 
-export function getHostingDuration(hostingSince, today = new Date()) {
-    if (!hostingSince) return ''
-
-    const startDate = new Date(`${hostingSince}T00:00:00`)
-
-    if (Number.isNaN(startDate.getTime()) || startDate > today) return ''
-
-    let months = (today.getFullYear() - startDate.getFullYear()) * 12
-        + today.getMonth() - startDate.getMonth()
-
-    const lastDayOfMonth = new Date(
-        today.getFullYear(),
-        today.getMonth() + 1,
-        0
-    ).getDate()
-
-    const anniversaryDay = Math.min(startDate.getDate(), lastDayOfMonth)
-
-    if (today.getDate() < anniversaryDay) months--
-
-    if (months === 0) return 'New host'
-
-    if (months < 12) {
-        return `${months} ${months === 1 ? 'month' : 'months'} hosting`
-    }
-
-    const years = Math.floor(months / 12)
-    return `${years} ${years === 1 ? 'year' : 'years'} hosting`
-}
-
 export function getAverageRating(reviews = []) {
     const ratedReviews = reviews.filter(review =>
         typeof review.rate === 'number' &&

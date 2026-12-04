@@ -3,7 +3,7 @@ import { StayPreview } from './StayPreview'
 
 import { isFilterEmpty } from '../services/stay/stay-search.service'
 
-export function StayList({ stays, filterBy }) {
+export function StayList({ stays, filterBy, effectiveFilterBy }) {
     function getStayListTitle() {
         const isEmpty = isFilterEmpty(filterBy)
         const city = filterBy.destination
@@ -28,7 +28,10 @@ export function StayList({ stays, filterBy }) {
         <ul className="stay-list">
             {stays.map(stay =>
                 <li key={stay._id} className="stay-list-item">
-                    <StayPreview stay={stay} />
+                    <StayPreview 
+                        stay={stay}
+                        filterBy={filterBy}
+                        effectiveFilterBy={effectiveFilterBy} />
                 </li>)
             }
         </ul>
