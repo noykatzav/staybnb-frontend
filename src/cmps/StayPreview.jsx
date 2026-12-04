@@ -2,8 +2,8 @@ import PropTypes from 'prop-types'
 import { StayCarousel } from './StayCarousel'
 import { Link, useLocation } from 'react-router-dom'
 
-import { getStaySearchLabels } from '../services/stay/stay-search.service'
-import { getStayDuration } from '../services/util.service'
+import { getStayDateLabel } from '../services/stay/util.service'
+import { getStayDuration } from '../services/stay/util.service'
 
 export function StayPreview({ stay, filterBy, effectiveFilterBy}) {
     const { search } = useLocation()
@@ -38,7 +38,7 @@ export function StayPreview({ stay, filterBy, effectiveFilterBy}) {
                 </p>
                 {defaultCheckIn && defaultCheckOut && (
                     <p className="stay-preview-dates">
-                        {getStaySearchLabels(effectiveFilterBy).dates}
+                        {getStayDateLabel(effectiveFilterBy)}
                     </p>
                 )}
                 <p className="stay-preview-price">
