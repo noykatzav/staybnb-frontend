@@ -45,9 +45,16 @@ export function StayDetails() {
     const [isNavBookingVisible, setIsNavBookingVisible] = useState(false)
 
     const averageRating = getAverageRating(reviews)
-    const avgRate = averageRating !== null
-        ? averageRating.toFixed(2)
-        : null
+
+    let avgRate = null
+
+    if (averageRating !== null) {
+        const formattedRating = Number(averageRating.toFixed(2)).toString()
+
+        avgRate = formattedRating.includes('.')
+            ? formattedRating
+            : `${formattedRating}.0`
+    }
 
     const nightCount = getNightCount(dateRange)
     const hasDates = nightCount > 0
