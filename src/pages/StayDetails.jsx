@@ -13,6 +13,7 @@ import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
 import { addOrder } from '../store/actions/order.actions'
 import { ReviewList } from '../cmps/ReviewList'
 import { StayDetailsNav } from '../cmps/StayDetailsNav'
+import { Modal } from '../cmps/Modal'
 
 export function StayDetails() {
     const { stayId } = useParams()
@@ -43,6 +44,8 @@ export function StayDetails() {
     const bookingButtonRef = useRef(null)
     const [isDetailsNavVisible, setIsDetailsNavVisible] = useState(false)
     const [isNavBookingVisible, setIsNavBookingVisible] = useState(false)
+
+    const [isReviewsOpen, setIsReviewsOpen] = useState(false)
 
     const averageRating = getAverageRating(reviews)
 
@@ -296,6 +299,7 @@ export function StayDetails() {
                     </div>
 
                     {reviews.length > 0 && (
+
                         <section className="stay-reviews" id="stay-reviews" aria-label="Guest reviews">
                             <h2>
                                 {avgRate !== null && (
@@ -312,10 +316,40 @@ export function StayDetails() {
                             </h2>
 
                             <ReviewList reviews={reviews.slice(0, 6)} />
+                            {reviews.length > 6 && (
+                                <button
+                                    type="button"
+                                    className="btn-show-reviews"
+                                    onClick={() => setIsReviewsOpen(true)}
+                                >
+                                    Show all {reviewCount} reviews
+                                </button>
+                            )}
                         </section>
                     )}
                 </div>}
             </section>
+
+            {isReviewsOpen && (
+                <Modal
+                    onClose={() => setIsReviewsOpen(false)}
+                >
+                    <div className="reviews-modal">
+                        {avgRate !== null && (
+                            <h2 className="reviews-modal-rating">
+                                <img src="/icons/star.svg" alt="" />
+                                <span>{avgRate}</span>
+                            </h2>
+                        )}
+
+                        <h3 className="reviews-modal-count">
+                            {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
+                        </h3>
+
+                        <ReviewList reviews={reviews} />
+                    </div>
+                </Modal>
+            )}
         </>
     )
 }

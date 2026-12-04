@@ -121,7 +121,7 @@
     border-block-start: 1px solid var(--gray1);
 }
 
-.stay-reviews > h2 {
+.stay-reviews>h2 {
     display: flex;
     align-items: center;
     gap: 0.375rem;
@@ -132,8 +132,80 @@
     line-height: 1.25;
 }
 
-.stay-reviews > h2 > img {
+.stay-reviews>h2>img {
     flex-shrink: 0;
     inline-size: 1.25rem;
     block-size: 1.25rem;
+}
+
+.stay-reviews .btn-show-reviews {
+    margin-block-start: 2rem;
+    padding: 0.875rem 1.5rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--clr-bg--4);
+    color: var(--clr-text);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: block;
+    margin-block: 2rem 0;
+    margin-inline: 0;
+    padding: 0.75rem 1.5rem;
+    line-height: 1.5rem;
+}
+
+.stay-reviews .btn-show-reviews:hover {
+    background: var(--clr-bg--3);
+}
+
+.reviews-modal {
+    max-block-size: 65vh;
+    overflow-y: auto;
+    padding-inline-end: 0.75rem;
+}
+
+.reviews-modal .review-list {
+    grid-template-columns: 1fr;
+    row-gap: 2rem;
+}
+
+.reviews-modal .reviews-modal-rating {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    margin-block: 0 2rem;
+    font-size: 3rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.reviews-modal .reviews-modal-rating img {
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+}
+
+.reviews-modal .reviews-modal-count {
+    margin-block: 0 1.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+}
+
+.reviews-modal .review-list {
+    grid-template-columns: 1fr;
+    row-gap: 0;
+}
+
+.reviews-modal .review-list > li {
+    padding-block: 1.5rem;
+}
+
+.reviews-modal .review-list > li:first-child {
+    padding-block-start: 0;
+}
+
+.reviews-modal .review-list > li + li {
+    border-block-start: 1px solid var(--clr-border);
 }
