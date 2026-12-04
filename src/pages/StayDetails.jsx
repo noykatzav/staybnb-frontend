@@ -105,6 +105,14 @@ export function StayDetails() {
         return () => observer.disconnect()
     }, [stay?._id, stayId])
 
+    useEffect(() => {
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: 'instant',
+        })
+    }, [stayId])
+
     function onUpdateDateRange(nextDateRange) {
         setSearchParams(currentParams => {
             const nextParams = new URLSearchParams(currentParams)
