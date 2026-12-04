@@ -3,12 +3,14 @@ import { StayCarousel } from './StayCarousel'
 import { Link, useLocation } from 'react-router-dom'
 
 import { getStaySearchLabels } from '../services/stay/stay-search.service'
+import { getStayDuration } from '../services/util.service'
 
 export function StayPreview({ stay, filterBy, effectiveFilterBy}) {
     const { search } = useLocation()
     
-    const checkIn = filterBy.checkIn ? null : effectiveFilterBy.checkIn
-    const checkOut = filterBy.checkOut ? null : effectiveFilterBy.checkOut
+    const defaultCheckIn = filterBy.checkIn ? null : effectiveFilterBy.checkIn
+    const defaultCheckOut = filterBy.checkOut ? null : effectiveFilterBy.checkOut
+    const stayDuration = getStayDuration(effectiveFilterBy)
 
     const reviewsCnt = stay.reviews?.length || 0
     const avgRating = stay.reviews?.length
@@ -34,10 +36,18 @@ export function StayPreview({ stay, filterBy, effectiveFilterBy}) {
                     { stay.beds && (<span>{` · ${stay.beds} ${stay.beds === 1 ? 'bed' : 'beds'}`}</span>) }
                     { stay.bathrooms && (<span>{` · ${stay.bathrooms} ${stay.bathrooms === 1 ? 'bath' : 'baths'}`}</span>) }
                 </p>
-                <p className="stay-preview-dates">
-                    {checkIn && checkOut && `${getStaySearchLabels(effectiveFilterBy).dates}`}
+                {defaultCheckIn && defaultCheckOut && (
+                    <p className="stay-preview-dates">
+                        {getStaySearchLabels(effectiveFilterBy).dates}
+                    </p>
+                )}
+                <p className="stay-preview-price">
+                    {
+                        stayDuration > 0 
+                            ? (<>₪<span>{(stay.price * stayDuration).toLocaleString()}</span> total</>) 
+                            : (<>₪<span>{stay.price.toLocaleString()}</span> per night</>)
+                    }
                 </p>
-                <p className="stay-preview-price">₪<span>{stay.price.toLocaleString()}</span> per night</p>
         </Link>
 }
 
