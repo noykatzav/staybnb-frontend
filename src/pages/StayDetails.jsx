@@ -1,9 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
-import { useSelector } from 'react-redux'
-
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
-import { loadStay } from '../store/actions/stay.actions'
 import { StayGallery } from '../cmps/StayGallery'
 import { StayAmenities } from '../cmps/StayAmenities'
 import { StayOrder } from '../cmps/StayOrder'
@@ -14,6 +11,7 @@ import { addOrder } from '../store/actions/order.actions'
 import { ReviewList } from '../cmps/ReviewList'
 import { StayDetailsNav } from '../cmps/StayDetailsNav'
 import { ReviewsModal } from '../cmps/ReviewsModal'
+import { useStay } from '../customHooks/useStay'
 
 export function StayDetails() {
     const { stayId } = useParams()
@@ -33,7 +31,7 @@ export function StayDetails() {
     }
     const search = searchParams.toString()
     const backTo = search ? `/stay?${search}` : '/stay'
-    const stay = useSelector(storeState => storeState.stayModule.stay)
+    const stay = useStay(stayId)
     const hostingDuration = getHostingDuration(stay?.host?.hostingSince)
 
     const reviews = stay?.reviews || []
@@ -62,17 +60,6 @@ export function StayDetails() {
     const nightCount = getNightCount(dateRange)
     const hasDates = nightCount > 0
     const totalPrice = stay ? stay.price * nightCount : 0
-
-    useEffect(() => {
-        async function onLoadStay() {
-            try {
-                await loadStay(stayId)
-            } catch (err) {
-                showErrorMsg('Cannot load stay')
-            }
-        }
-        onLoadStay()
-    }, [stayId])
 
     useEffect(() => {
         setIsDetailsNavVisible(false)
