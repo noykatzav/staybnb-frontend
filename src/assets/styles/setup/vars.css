@@ -11,11 +11,8 @@
     --clr-bg--3: #ebebeb;
     --clr-bg--4: #f2f2f2;
     
-    --clr1-light: color-mix(in lab, var(--clr1), white 15%);
-
     /* Search and calendar states */
     --clr-disabled: #c1c1c1;
-    --clr-search-active: #ebebeb;
     --clr-search-start: #e61e4d;
     --clr-search-middle: #e31c5f;
     --clr-search-end: #d70466;
@@ -26,7 +23,6 @@
     --error: rgb(216, 59, 59);
 
     --clr-input-border: #8c8c8c;
-    --clr-shadow: #000000;
 
     --host-status-pending: #9b7000;
     --host-status-approved: #28764b;

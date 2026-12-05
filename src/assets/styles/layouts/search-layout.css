@@ -23,8 +23,9 @@
         inset-inline-start: 0;
         z-index: 1;
 
-        width: var(--pill-width, 0)
+        width: var(--pill-width, 0);
     }
+
     & .guest-search {
         display: grid;
         grid-template-columns: minmax(0, 1fr) 4.125rem;
@@ -48,6 +49,7 @@
             overflow: hidden;
         }
     }
+
     & .destination > span,
     & .dates > span,
     & .guests > span,
@@ -59,6 +61,7 @@
     & .stay-clear-button {
         z-index: 2;
     }
+
     & .destination::after,
     & .dates::after {
         position: absolute;
@@ -130,6 +133,7 @@
     &.open:has(.stay-guest-field.active) .dates::after {
         display: none;
     }
+
     & .search-popover {
         position: absolute;
         inset-block-start: calc(100% + .75rem);
@@ -162,6 +166,7 @@
             }
         }
     }
+
     &.compact {
         grid-template-columns: repeat(5, max-content);
 
@@ -200,7 +205,6 @@
 
 /* StayMobileSearch */
 .stay-mobile-search {
-
     & .mobile-search-trigger {
         display: grid;
         grid-template-columns: max-content minmax(0, max-content);
@@ -340,8 +344,7 @@
             z-index: auto;
         }
 
-        & .destination,
-        &.active .destination {
+        & .destination {
             display: block;
 
             height: auto;
@@ -369,7 +372,6 @@
         & .date-field {
             display: none;
         }
-
     }
 
     & .stay-guest-field {
@@ -451,7 +453,7 @@
         }
 
         & .place {
-            display: grid
+            display: grid;
         }
 
         & p {
@@ -490,12 +492,12 @@
         gap: 1rem;
 
         min-height: 5.6875rem;
-        padding-block: 1rem
+        padding-block: 1rem;
     }
 
     & .guest-label {
         display: grid;
-        gap: .125rem
+        gap: .125rem;
     }
 
     & .counter {
@@ -510,7 +512,7 @@
             place-items: center;
 
             width: 2rem;
-            height: 2rem
+            height: 2rem;
         }
 
         & output {

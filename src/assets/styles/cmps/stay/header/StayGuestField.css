@@ -39,8 +39,6 @@
             background: var(--clr-bg--4);
 
             color: var(--clr-text);
-            font-size: 1.25rem;
-            line-height: 1;
             text-align: center;
 
             &:hover:not(:disabled) {

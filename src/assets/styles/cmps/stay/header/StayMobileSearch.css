@@ -87,8 +87,7 @@
 
     & .stay-destination-field {
 
-        & .destination,
-        &.active .destination {
+        & .destination {
             border-radius: 0;
             background: transparent;
             box-shadow: none;

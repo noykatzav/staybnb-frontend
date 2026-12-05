@@ -3,13 +3,6 @@
     max-inline-size: 1120px;
     margin-inline: auto;
     padding-block: 24px;
-
-    /* Below 750px */
-    @media (width < 750px) {
-        & .back-to-list {
-            display: none;
-        }
-    }
 }
 
 .stay-details-header {
@@ -135,8 +128,10 @@
 }
 
 .stay-reviews .btn-show-reviews {
-    margin-block-start: 2rem;
-    padding: 0.875rem 1.5rem;
+    display: block;
+    margin-block: 2rem 0;
+    margin-inline: 0;
+    padding: 0.75rem 1.5rem;
     border: 0;
     border-radius: 0.75rem;
     background: var(--clr-bg--4);
@@ -144,12 +139,8 @@
     font-family: inherit;
     font-size: 1rem;
     font-weight: 500;
-    cursor: pointer;
-    display: block;
-    margin-block: 2rem 0;
-    margin-inline: 0;
-    padding: 0.75rem 1.5rem;
     line-height: 1.5rem;
+    cursor: pointer;
 }
 
 .stay-reviews .btn-show-reviews:hover {

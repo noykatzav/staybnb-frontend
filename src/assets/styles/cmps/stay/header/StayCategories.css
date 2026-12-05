@@ -82,7 +82,6 @@
             background: var(--clr-bg--2);
             box-shadow: 0 .125rem .25rem var(--header-shadow);
 
-            font-size: .875rem;
             font-weight: 500;
 
             &::after {

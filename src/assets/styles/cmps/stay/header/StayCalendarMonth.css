@@ -78,10 +78,6 @@
         background: var(--clr-text);
 
         color: var(--clr-bg);
-
-        &:hover {
-            background: var(--clr-text);
-        }
     }
 }
 

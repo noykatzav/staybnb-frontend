@@ -23,6 +23,10 @@
         align-items: center;
         justify-self: start;
         gap: .15rem;
+
+        & img {
+            height: 2rem;
+        }
     }
 }
 
@@ -37,55 +41,7 @@ body:has(.stay-header-expanded.compact .stay-search.open) {
     grid-auto-columns: max-content;
     align-items: center;
     column-gap: 2rem;
-}
 
-.stay-profile {
-    grid-area: profile;
-    display: grid;
-    grid-auto-flow: column;
-    grid-auto-columns: max-content;
-    align-items: center;
-    justify-content: end;
-    gap: .75rem;
-}
-
-.stay-search {
-    position: relative;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    align-items: center;
-    justify-self: center;
-
-    width: min(100%, 53.125rem);
-    height: 4.125rem;
-}
-
-.stay-mobile-search {
-    min-width: 0;
-}
-
-/* StayHeader */
-.stay-header {
-
-    & .logo {
-
-        & img {
-            height: 2rem;
-        }
-    }
-}
-
-/* StayMobileNav */
-.stay-mobile-nav {
-    display: none;
-}.stay-mobile-nav {
-    .stay-header:has(.mobile-search-dialog) & {
-        display: none;
-    }
-}
-
-/* StayCategories */
-.stay-categories {
     & button {
         position: relative;
         display: grid;
@@ -96,7 +52,6 @@ body:has(.stay-header-expanded.compact .stay-search.open) {
 
         &::after {
             position: absolute;
-
             inset-inline: 0;
             inset-block-end: -8px;
 
@@ -110,8 +65,15 @@ body:has(.stay-header-expanded.compact .stay-search.open) {
     }
 }
 
-/* StayProfile */
 .stay-profile {
+    grid-area: profile;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    align-items: center;
+    justify-content: end;
+    gap: .75rem;
+
     &>.btn-host {
         padding: .5rem .9rem;
         inline-size: auto;
@@ -140,7 +102,6 @@ body:has(.stay-header-expanded.compact .stay-search.open) {
         }
 
         & summary {
-
             &::-webkit-details-marker {
                 display: none;
             }
@@ -176,5 +137,28 @@ body:has(.stay-header-expanded.compact .stay-search.open) {
     .user-avatar {
         width: 32px;
         height: 32px;
+    }
+}
+
+.stay-search {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: center;
+    justify-self: center;
+
+    width: min(100%, 53.125rem);
+    height: 4.125rem;
+}
+
+.stay-mobile-search {
+    min-width: 0;
+}
+
+.stay-mobile-nav {
+    display: none;
+
+    .stay-header:has(.mobile-search-dialog) & {
+        display: none;
     }
 }

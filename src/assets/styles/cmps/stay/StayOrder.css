@@ -303,10 +303,6 @@
     line-height: 1.25rem;
 }
 
-.stay-order .stay-order-guests .btn-clear-guests {
-    display: none;
-}
-
 .stay-order .stay-order-guests .guest-panel {
     position: absolute;
     inset-block-start: 100%;

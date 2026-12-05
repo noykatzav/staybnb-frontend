@@ -31,11 +31,9 @@
 @import url('./cmps/Chat.css');
 @import url('./cmps/HomePage.css');
 @import url('./cmps/LoginSignup.css');
-@import url('./cmps/review/ReviewEdit.css');
 @import url('./cmps/review/ReviewList.css');
 @import url('./cmps/review/ReviewPreview.css');
 @import url('./cmps/RootCmp.css');
-@import url('./cmps/UserDetails.css');
 @import url('./cmps/UserMsg.css');
 @import url('./cmps/stay/StayDetails.css');
 @import url('./cmps/stay/StayGallery.css');
