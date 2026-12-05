@@ -1,16 +1,37 @@
 import PropTypes from 'prop-types'
 import { StayPreview } from './StayPreview'
 
-export function StayList({ stays }) {
+import { isFilterEmpty } from '../services/stay/stay-search.service'
+
+export function StayList({ stays, filterBy, effectiveFilterBy }) {
+    function getStayListTitle() {
+        const isEmpty = isFilterEmpty(filterBy)
+        const city = filterBy.destination
+        const count = stays.length
+
+        if (isEmpty) return 'Over 1,000 homes'
+
+        if (city) {
+            return count > 1000
+                ? `Over 1,000 homes in ${city}`
+                : `${count} homes in ${city}`
+        }
+
+        return count > 1000
+            ? 'Over 1,000 homes'
+            : `${count} homes`
+    }
+    
     return <section className="stay-list-container">
-        <h2 className="stay-list-title">
-            {stays.length} stays
-        </h2>
+        <h2 className="stay-list-title"> { getStayListTitle() } </h2>
 
         <ul className="stay-list">
             {stays.map(stay =>
                 <li key={stay._id} className="stay-list-item">
-                    <StayPreview stay={stay} />
+                    <StayPreview 
+                        stay={stay}
+                        filterBy={filterBy}
+                        effectiveFilterBy={effectiveFilterBy} />
                 </li>)
             }
         </ul>

@@ -1,16 +1,19 @@
-import { useEffect, useState } from 'react'
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { useEffect, useState, useRef } from 'react'
+import { useParams, useSearchParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
-import { loadStay, addStayReview } from '../store/actions/stay.actions'
+import { loadStay } from '../store/actions/stay.actions'
 import { StayGallery } from '../cmps/StayGallery'
 import { StayAmenities } from '../cmps/StayAmenities'
 import { StayOrder } from '../cmps/StayOrder'
-import { getHostingDuration } from '../services/util.service'
+import { getHostingDuration, getAverageRating, getNightCount } from '../services/stay/util.service'
 import { StayHighlights } from '../cmps/StayHighlights'
 import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
 import { addOrder } from '../store/actions/order.actions'
+import { ReviewList } from '../cmps/ReviewList'
+import { StayDetailsNav } from '../cmps/StayDetailsNav'
+import { ReviewsModal } from '../cmps/ReviewsModal'
 
 export function StayDetails() {
     const { stayId } = useParams()
@@ -37,16 +40,28 @@ export function StayDetails() {
     const reviewCount = reviews.length
     const [isSavingOrder, setIsSavingOrder] = useState(false)
 
-    const ratedReviews = reviews.filter(review =>
-        Number.isFinite(review.rate)
-    )
+    const overviewRef = useRef(null)
+    const bookingButtonRef = useRef(null)
+    const [isDetailsNavVisible, setIsDetailsNavVisible] = useState(false)
+    const [isNavBookingVisible, setIsNavBookingVisible] = useState(false)
 
-    const avgRate = ratedReviews.length > 0
-        ? (
-            ratedReviews.reduce((sum, review) => sum + review.rate, 0) /
-            ratedReviews.length
-        ).toFixed(2)
-        : null
+    const [isReviewsOpen, setIsReviewsOpen] = useState(false)
+
+    const averageRating = getAverageRating(reviews)
+
+    let avgRate = null
+
+    if (averageRating !== null) {
+        const formattedRating = Number(averageRating.toFixed(2)).toString()
+
+        avgRate = formattedRating.includes('.')
+            ? formattedRating
+            : `${formattedRating}.0`
+    }
+
+    const nightCount = getNightCount(dateRange)
+    const hasDates = nightCount > 0
+    const totalPrice = stay ? stay.price * nightCount : 0
 
     useEffect(() => {
         async function onLoadStay() {
@@ -59,14 +74,47 @@ export function StayDetails() {
         onLoadStay()
     }, [stayId])
 
-    async function onAddStayReview(stayId) {
-        try {
-            await addStayReview(stayId, 'bla bla ' + Math.floor(Math.random() * 10))
-            showSuccessMsg('Stay review added')
-        } catch (err) {
-            showErrorMsg('Cannot add stay review')
-        }
-    }
+    useEffect(() => {
+        setIsDetailsNavVisible(false)
+
+        if (stay?._id !== stayId || !overviewRef.current) return
+
+        const observer = new IntersectionObserver(([entry]) => {
+            setIsDetailsNavVisible(entry.boundingClientRect.bottom <= 81)
+        }, {
+            rootMargin: '-81px 0px 0px 0px',
+            threshold: 0,
+        })
+
+        observer.observe(overviewRef.current)
+
+        return () => observer.disconnect()
+    }, [stay?._id, stayId])
+
+    useEffect(() => {
+        setIsNavBookingVisible(false)
+
+        if (stay?._id !== stayId || !bookingButtonRef.current) return
+
+        const observer = new IntersectionObserver(([entry]) => {
+            setIsNavBookingVisible(entry.boundingClientRect.bottom <= 81)
+        }, {
+            rootMargin: '-81px 0px 0px 0px',
+            threshold: 0,
+        })
+
+        observer.observe(bookingButtonRef.current)
+
+        return () => observer.disconnect()
+    }, [stay?._id, stayId])
+
+    useEffect(() => {
+        window.scrollTo({
+            top: 0,
+            left: 0,
+            behavior: 'instant',
+        })
+    }, [stayId])
 
     function onUpdateDateRange(nextDateRange) {
         setSearchParams(currentParams => {
@@ -90,11 +138,6 @@ export function StayDetails() {
 
     async function onReserve(selectedGuests) {
         if (isSavingOrder) return
-
-        const nightCount = (
-            Date.parse(dateRange.checkOut) -
-            Date.parse(dateRange.checkIn)
-        ) / (1000 * 60 * 60 * 24)
 
         if (!Number.isFinite(nightCount) || nightCount <= 0) {
             showErrorMsg('Please select valid dates')
@@ -138,14 +181,39 @@ export function StayDetails() {
         }
     }
 
+    function onNavBooking() {
+        const button = bookingButtonRef.current
+
+        if (!button || button.disabled) return
+
+        if (!hasDates) {
+            button.closest('.stay-order')?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'center',
+            })
+        }
+
+        button.click()
+    }
+
     return (
         <>
+            {isDetailsNavVisible && stay?._id === stayId && (
+                <StayDetailsNav
+                    hasReviews={reviewCount > 0}
+                    showBooking={isNavBookingVisible}
+                    hasDates={hasDates}
+                    totalPrice={totalPrice}
+                    avgRate={avgRate}
+                    reviewCount={reviewCount}
+                    isSaving={isSavingOrder}
+                    onBooking={onNavBooking}
+                />
+            )}
+
             <section className="stay-details">
                 {stay?._id === stayId && <div>
-                    <header className="stay-details-header">
-                        <Link to={backTo} className="back-to-list" aria-label="Back to list">
-                            <img src="/icons/chevron-down.svg" alt="" />
-                        </Link>
+                    <header className="stay-details-header" id="stay-photos">
                         <h1>{stay.name}</h1>
                     </header>
 
@@ -153,7 +221,7 @@ export function StayDetails() {
 
                     <div className="stay-details-content">
                         <div className="stay-details-info">
-                            <section className="stay-overview">
+                            <section className="stay-overview" ref={overviewRef}>
                                 <h2>
                                     {stay.type} in {stay.loc.city}, {stay.loc.country}
                                 </h2>
@@ -226,14 +294,49 @@ export function StayDetails() {
                             onUpdateDateRange={onUpdateDateRange}
                             onReserve={onReserve}
                             isSaving={isSavingOrder}
+                            bookingButtonRef={bookingButtonRef}
                         />
                     </div>
 
-                    <button onClick={() => onAddStayReview(stay._id)}>
-                        Add stay review
-                    </button>
+                    {reviews.length > 0 && (
+
+                        <section className="stay-reviews" id="stay-reviews" aria-label="Guest reviews">
+                            <h2>
+                                {avgRate !== null && (
+                                    <>
+                                        <img src="/icons/star.svg" alt="" />
+                                        <span>{avgRate}</span>
+                                        <span aria-hidden="true">·</span>
+                                    </>
+                                )}
+
+                                <span>
+                                    {reviewCount} {reviewCount === 1 ? 'review' : 'reviews'}
+                                </span>
+                            </h2>
+
+                            <ReviewList reviews={reviews.slice(0, 6)} />
+                            {reviews.length > 6 && (
+                                <button
+                                    type="button"
+                                    className="btn-show-reviews"
+                                    onClick={() => setIsReviewsOpen(true)}
+                                >
+                                    Show all {reviewCount} reviews
+                                </button>
+                            )}
+                        </section>
+                    )}
                 </div>}
             </section>
+
+            {isReviewsOpen && (
+                <ReviewsModal
+                    reviews={reviews}
+                    avgRate={avgRate}
+                    onClose={() => setIsReviewsOpen(false)}
+                />
+            )}
         </>
     )
 }
