@@ -1,5 +1,18 @@
 .stay-categories {
+    grid-area: categories;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    align-items: center;
+    column-gap: 2rem;
+
     & button {
+        position: relative;
+        display: grid;
+        grid-template-columns: 2.25rem max-content;
+        align-items: center;
+        column-gap: .5rem;
+        row-gap: .4rem;
 
         color: var(--clr-text-secondary);
         font-size: .875rem;
@@ -17,6 +30,11 @@
         }
 
         &::after {
+            position: absolute;
+            inset-inline: 0;
+            inset-block-end: -8px;
+
+            height: .1875rem;
             border-radius: 1rem;
             background: transparent;
 
@@ -33,6 +51,8 @@
     }
 
     & img {
+        width: 2.25rem;
+        height: 2.25rem;
         object-fit: contain;
         transform: scale(2);
     }

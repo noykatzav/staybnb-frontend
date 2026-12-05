@@ -5,12 +5,7 @@
 /* Base */
 @import url('./base/basics.css');
 @import url('./base/helpers.css');
-
-/* Layouts */
-@import url('./layouts/layout.css');
-@import url('./layouts/header-layout.css');
-@import url('./layouts/search-layout.css');
-@import url('./layouts/calendar-layout.css');
+@import url('./base/layout.css');
 
 /* Forms */
 @import url('./base/forms.css');

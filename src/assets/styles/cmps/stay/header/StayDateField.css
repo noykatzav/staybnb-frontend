@@ -1,7 +1,27 @@
 .stay-date-field {
+    min-width: 0;
+    height: 100%;
 
     & .date-field {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+
+        min-width: 0;
+        height: 100%;
         border-radius: 4rem;
+
+        & .dates {
+            grid-area: 1 / 1;
+            width: 100%;
+        }
+
+        &.active.selected .dates {
+            padding-inline-end: 2.5rem;
+        }
+
+        &.active .dates::after {
+            display: none;
+        }
 
         &.active .dates:hover {
             background: transparent;
@@ -13,7 +33,6 @@
             }
         }
     }
-
 }
 
 /* Below 750px */

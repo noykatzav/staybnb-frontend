@@ -1,5 +1,19 @@
 .stay-clear-button {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    align-self: center;
+    justify-self: end;
+
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline-end: .75rem;
     border-radius: 50%;
+
+    & img {
+        width: .75rem;
+        height: .75rem;
+    }
 
     &:hover {
         background: var(--clr-border);
