@@ -20,7 +20,6 @@
         align-items: center;
 
         min-height: 4.5rem;
-        padding-inline: 1rem;
     }
 
     & .logo {
@@ -67,7 +66,6 @@
 .stay-mobile-search {
     grid-area: search;
     min-width: 0;
-    padding-inline: 1.5rem;
 }
 
 /* StayHeader */

@@ -127,7 +127,7 @@
     scroll-margin-block-start: 5rem;
 }
 
-@media (width >=46.5rem) {
+@media (width >=750px) {
     .stay-details-nav {
         display: block;
     }

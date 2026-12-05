@@ -1,6 +1,6 @@
 
-/* Below 744px at a 16px browser font size */
-@media (width < 46.5rem) {
+/* Below 750px */
+@media (width < 750px) {
     .stay-mobile-nav {
         position: fixed;
         inset-inline: 0;

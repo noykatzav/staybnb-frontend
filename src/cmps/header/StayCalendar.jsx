@@ -11,8 +11,8 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
     const [focusedDate, setFocusedDate] = useState(initialDate)
     const [previewDate, setPreviewDate] = useState('')
     const [isMovingBackward, setIsMovingBackward] = useState(false)
-    // Below 744px at a 16px browser font size
-    const [isCompact, setIsCompact] = useState(() => window.matchMedia('(width < 46.5rem)').matches)
+    // Below 750px
+    const [isCompact, setIsCompact] = useState(() => window.matchMedia('(width < 750px)').matches)
     const calendarRef = useRef(null)
     const shouldFocusDate = useRef(true)
     const shouldScrollDate = useRef(false)
@@ -22,8 +22,8 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
     const monthLabel = month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 
     useEffect(() => {
-        // Below 744px at a 16px browser font size
-        const media = window.matchMedia('(width < 46.5rem)')
+        // Below 750px
+        const media = window.matchMedia('(width < 750px)')
         function onResizeCalendar(ev) {
             setIsCompact(ev.matches)
         }

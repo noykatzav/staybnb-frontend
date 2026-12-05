@@ -59,7 +59,7 @@
     }
 }
 
-@media (width < 46.5rem) {
+@media (width < 750px) {
     .stay-destination-field {
         & .destination.selected {
             padding-inline-end: 1.75rem;

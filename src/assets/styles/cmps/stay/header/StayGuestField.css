@@ -60,8 +60,8 @@
     }
 }
 
-/* Below 744px at a 16px browser font size */
-@media (width < 46.5rem) {
+/* Below 750px */
+@media (width < 750px) {
     .stay-guest-field {
         &.active.selected .guests {
             padding-inline-end: 1.75rem;

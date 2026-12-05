@@ -38,8 +38,8 @@
     }
 }
 
-/* 744px–1087px at a 16px browser font size */
-@media (min-width: 46.5rem) and (max-width: 67.9375rem) {
+/* 750px–1087px */
+@media (min-width: 750px) and (max-width: 67.9375rem) {
     .stay-categories {
         align-self: center;
 
@@ -55,8 +55,8 @@
     }
 }
 
-/* Below 744px at a 16px browser font size */
-@media (width < 46.5rem) {
+/* Below 750px */
+@media (width < 750px) {
     .stay-categories {
         justify-self: stretch;
         justify-content: start;
@@ -65,7 +65,7 @@
         width: 100%;
         min-width: 0;
         overflow-x: auto;
-        padding: 0 1.5rem .25rem;
+        padding-block-end: .25rem;
         scrollbar-width: none;
 
         &::-webkit-scrollbar {

@@ -6,8 +6,8 @@ import { StayProfile } from './StayProfile'
 import { StaySearch } from './StaySearch'
 import { StayMobileNav } from './StayMobileNav'
 
-// 744px and up at a 16px browser font size
-const DESKTOP_QUERY = '(min-width: 46.5rem)'
+// 750px and up
+const DESKTOP_QUERY = '(min-width: 750px)'
 
 export function StayHeader() {
     const isStayList = Boolean(useMatch('/stay'))
@@ -42,7 +42,7 @@ export function StayHeader() {
     }
 
     return (
-        <header className={`stay-header full ${variant}`}>
+        <header className={`stay-header ${variant}`}>
             <div className="header-content">
                 <NavLink to="/stay" className="logo" aria-label="Stays homepage">
                     <img src="/icons/airbnb-mark.svg" alt="" />

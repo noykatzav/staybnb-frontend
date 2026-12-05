@@ -4,8 +4,8 @@
     margin-inline: auto;
     padding-block: 24px;
 
-    /* Below 744px at a 16px browser font size */
-    @media (width < 46.5rem) {
+    /* Below 750px */
+    @media (width < 750px) {
         & .back-to-list {
             display: none;
         }

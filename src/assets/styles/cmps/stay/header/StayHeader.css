@@ -22,21 +22,11 @@
     }
 }
 
-/* Desktop: 1800px and up */
-@media (min-width: 112.5rem) {
-    .stay-header {
-        & .header-content {
-            padding-inline: 3rem;
-        }
-    }
-}
-
-/* Desktop: 744px and up */
-@media (min-width: 46.5rem) {
+/* Desktop: 750px and up */
+@media (min-width: 750px) {
     .stay-header {
         & .header-content {
             min-height: 6rem;
-            padding-inline: 2rem;
         }
 
         &:is(.list, .details) .header-content {
@@ -73,8 +63,8 @@
     }
 }
 
-/* Desktop: 744px–864px */
-@media (min-width: 46.5rem) and (max-width: 54rem) {
+/* Desktop: 750px–864px */
+@media (min-width: 750px) and (max-width: 54rem) {
     .stay-header {
         &.list .logo span,
         &.details .logo span {
@@ -83,8 +73,8 @@
     }
 }
 
-/* Mobile: below 744px */
-@media (width < 46.5rem) {
+/* Mobile: below 750px */
+@media (width < 750px) {
     .stay-header {
         z-index: 30;
 
