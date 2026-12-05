@@ -1,13 +1,12 @@
 import { useEffect, useState, useRef } from 'react'
-import { useParams, useSearchParams } from 'react-router-dom'
-import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
+import { useParams, useSearchParams, useNavigate } from 'react-router-dom'
+import { showErrorMsg } from '../services/event-bus.service'
 import { StayGallery } from '../cmps/StayGallery'
 import { StayAmenities } from '../cmps/StayAmenities'
 import { StayOrder } from '../cmps/StayOrder'
 import { getHostingDuration, getAverageRating, getNightCount } from '../services/stay/util.service'
 import { StayHighlights } from '../cmps/StayHighlights'
 import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
-import { addOrder } from '../store/actions/order.actions'
 import { ReviewList } from '../cmps/ReviewList'
 import { StayDetailsNav } from '../cmps/StayDetailsNav'
 import { ReviewsModal } from '../cmps/ReviewsModal'
@@ -17,6 +16,7 @@ export function StayDetails() {
     const { stayId } = useParams()
     const [searchParams, setSearchParams] = useSearchParams()
     const filterBy = getFilterFromSearchParams(searchParams)
+    const navigate = useNavigate()
 
     const dateRange = {
         checkIn: filterBy.checkIn,
@@ -36,7 +36,6 @@ export function StayDetails() {
 
     const reviews = stay?.reviews || []
     const reviewCount = reviews.length
-    const [isSavingOrder, setIsSavingOrder] = useState(false)
 
     const overviewRef = useRef(null)
     const bookingButtonRef = useRef(null)
@@ -123,49 +122,34 @@ export function StayDetails() {
         }, { replace: true, preventScrollReset: true })
     }
 
-    async function onReserve(selectedGuests) {
-        if (isSavingOrder) return
+   function onReserve(selectedGuests) {
+         if (!Number.isFinite(nightCount) || nightCount <= 0) {
+        showErrorMsg('Please select valid dates')
+        return
+    }
 
-        if (!Number.isFinite(nightCount) || nightCount <= 0) {
-            showErrorMsg('Please select valid dates')
-            return
-        }
+    if (selectedGuests.adults < 1) {
+        showErrorMsg('Please select at least one adult')
+        return
+    }
 
-        if (selectedGuests.adults < 1) {
-            showErrorMsg('Please select at least one adult')
-            return
-        }
+    const guestCount = selectedGuests.adults + selectedGuests.children
 
-        const guestCount = selectedGuests.adults + selectedGuests.children
+    if (guestCount > stay.capacity) {
+        showErrorMsg(`This stay allows up to ${stay.capacity} guests`)
+        return
+    }
 
-        if (guestCount > stay.capacity) {
-            showErrorMsg(`This stay allows up to ${stay.capacity} guests`)
-            return
-        }
+    const bookingParams = new URLSearchParams(searchParams)
 
-        const orderToAdd = {
-            hostId: stay.host._id,
-            stay: {
-                _id: stay._id,
-                name: stay.name,
-                imgUrl: stay.imgUrls[0],
-                price: stay.price,
-            },
-            checkIn: dateRange.checkIn,
-            checkOut: dateRange.checkOut,
-            guests: { ...selectedGuests },
-            totalPrice: stay.price * nightCount,
-        }
+    bookingParams.set('checkIn', dateRange.checkIn)
+    bookingParams.set('checkOut', dateRange.checkOut)
 
-        try {
-            setIsSavingOrder(true)
-            await addOrder(orderToAdd)
-            showSuccessMsg('Reservation request sent')
-        } catch (err) {
-            showErrorMsg(err.message || 'Cannot create order')
-        } finally {
-            setIsSavingOrder(false)
-        }
+    for (const field of ['adults', 'children', 'infants', 'pets']) {
+        bookingParams.set(field, String(selectedGuests[field] || 0))
+    }
+
+    navigate(`/book/stays/${stayId}?${bookingParams.toString()}`)
     }
 
     function onNavBooking() {
@@ -193,7 +177,6 @@ export function StayDetails() {
                     totalPrice={totalPrice}
                     avgRate={avgRate}
                     reviewCount={reviewCount}
-                    isSaving={isSavingOrder}
                     onBooking={onNavBooking}
                 />
             )}
@@ -280,7 +263,6 @@ export function StayDetails() {
                             guests={guests}
                             onUpdateDateRange={onUpdateDateRange}
                             onReserve={onReserve}
-                            isSaving={isSavingOrder}
                             bookingButtonRef={bookingButtonRef}
                         />
                     </div>

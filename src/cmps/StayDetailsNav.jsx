@@ -7,7 +7,7 @@ export function StayDetailsNav({
     totalPrice,
     avgRate,
     reviewCount,
-    isSaving,
+    isSaving = false,
     onBooking,
 }) {
     return (
@@ -71,6 +71,6 @@ StayDetailsNav.propTypes = {
     totalPrice: PropTypes.number.isRequired,
     avgRate: PropTypes.string,
     reviewCount: PropTypes.number.isRequired,
-    isSaving: PropTypes.bool.isRequired,
+    isSaving: PropTypes.bool,
     onBooking: PropTypes.func.isRequired,
 }

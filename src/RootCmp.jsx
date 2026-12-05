@@ -13,6 +13,7 @@ import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 import { HostIndex } from './pages/HostIndex'
+import { StayBooking } from './pages/StayBooking'
 
 
 export function RootCmp() {
@@ -30,6 +31,7 @@ export function RootCmp() {
                     </Route>
                     <Route path="stay" element={<StayIndex />} />
                     <Route path="stay/:stayId" element={<StayDetails />} />
+                    <Route path="book/stays/:stayId" element={<StayBooking />} />
                     <Route path="user/:id" element={<UserDetails />} />
                     <Route path="chat" element={<Chat />} />
                     <Route path="admin" element={<AdminIndex />} />
