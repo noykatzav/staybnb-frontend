@@ -106,8 +106,9 @@
         transition: height .4s ease-in-out;
 
         &.expanded,
-        &.details:has(.stay-search.open) {
+        &:has(.stay-search.open) {
             height: 6.0625rem;
+            z-index: 2;
         }
 
         &.details:has(.stay-search.open) {
