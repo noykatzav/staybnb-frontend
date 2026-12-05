@@ -435,6 +435,7 @@
 
         & h3 {
             margin-block-end: .75rem;
+            padding-inline-start: .5rem;
         }
 
         & button {
@@ -482,7 +483,7 @@
     & .guest-panel {
         display: grid;
 
-        padding: 1rem 2.5rem 1.5rem;
+        padding: .625rem 2rem;
     }
 
     & .guest-row {
@@ -491,8 +492,11 @@
         align-items: center;
         gap: 1rem;
 
-        min-height: 5.6875rem;
-        padding-block: 1rem;
+        padding-block: 1.34375rem;
+
+        &:last-child {
+            padding-block: 1.375rem;
+        }
     }
 
     & .guest-label {

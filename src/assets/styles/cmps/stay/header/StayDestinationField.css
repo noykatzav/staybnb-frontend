@@ -29,6 +29,7 @@
             &:hover,
             &:focus-visible {
                 background: var(--clr-bg--4);
+
             }
         }
 
@@ -46,7 +47,7 @@
                 font-weight: 600;
             }
 
-            & > span {
+            &>span {
                 color: var(--clr-text-secondary);
             }
         }
