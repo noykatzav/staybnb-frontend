@@ -2,7 +2,7 @@
     inline-size: calc(100% - 48px);
     max-inline-size: 1120px;
     margin-inline: auto;
-    padding-block: 15px 24px;
+    padding-block: 24px;
 
     /* Below 744px at a 16px browser font size */
     @media (width < 46.5rem) {
@@ -24,6 +24,7 @@
 .stay-details-header h1 {
     font-size: 1.625rem;
     line-height: 1.3;
+    font-weight: 500;
 }
 
 .stay-details-content {
@@ -31,11 +32,12 @@
     grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
     column-gap: 8.333%;
     align-items: start;
+    padding-block-end: 3rem;
 }
 
 .stay-overview {
     padding-block-end: 32px;
-    border-block-end: 1px solid #ddd;
+    border-block-end: 1px solid var(--gray1);
 }
 
 .stay-overview h2 {
@@ -55,7 +57,7 @@
     align-items: center;
     gap: 24px;
     padding-block: 24px;
-    border-block-end: 1px solid #ddd;
+    border-block-end: 1px solid var(--gray1);
 }
 
 .stay-host img {
@@ -91,7 +93,7 @@
 
 .stay-description {
     padding-block: 32px;
-    border-block-end: 1px solid #ddd;
+    border-block-end: 1px solid var(--gray1);
 }
 
 .stay-description p {
@@ -110,25 +112,46 @@
     color: #6a6a6a;
 }
 
-.stay-details .back-to-list {
-    display: inline-flex;
+.stay-reviews {
+    padding-block: 3rem;
+    border-block-start: 1px solid var(--gray1);
+}
+
+.stay-reviews>h2 {
+    display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 0.375rem;
 
-    inline-size: 2rem;
-    block-size: 2rem;
+    margin-block: 0 2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.stay-reviews>h2>img {
     flex-shrink: 0;
-    border-radius: 50%;
-    margin-inline-start: -0.6rem;
+    inline-size: 1.25rem;
+    block-size: 1.25rem;
 }
 
-.stay-details .back-to-list img {
-    inline-size: 1rem;
-    block-size: 1rem;
-    transform: rotate(90deg);
-    filter: brightness(0);
+.stay-reviews .btn-show-reviews {
+    margin-block-start: 2rem;
+    padding: 0.875rem 1.5rem;
+    border: 0;
+    border-radius: 0.75rem;
+    background: var(--clr-bg--4);
+    color: var(--clr-text);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    display: block;
+    margin-block: 2rem 0;
+    margin-inline: 0;
+    padding: 0.75rem 1.5rem;
+    line-height: 1.5rem;
 }
 
-.stay-details .back-to-list:hover {
+.stay-reviews .btn-show-reviews:hover {
     background: var(--clr-bg--3);
 }

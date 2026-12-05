@@ -26,6 +26,10 @@
 
         font-size: 0.9375rem;
         font-weight: 500;
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
     }
 
     .stay-preview-rating {
@@ -51,6 +55,10 @@
         padding-inline: 6px;
 
         color: var(--clr-text-secondary);
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
     }
 
     .stay-preview-capacity {
@@ -60,6 +68,10 @@
 
         font-size: 0.9rem;
         color: var(--clr-text-secondary);
+
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis
     }
 
     .stay-preview-price {
@@ -69,6 +81,17 @@
         padding-inline: 6px;
 
         text-decoration: underline;
+    }
+    
+    .stay-preview-dates {
+        grid-column: 1 / -1;
+        
+        margin: 2px 0 0;
+        padding-inline: 6px;
+        
+        font-size: 0.75rem;
+        font-weight: 300;
+        
     }
 
     &:hover img {
@@ -80,5 +103,11 @@
         width: 0.85rem;
         height: 0.85rem;
         flex-shrink: 0;
+    }
+}
+
+.stay-preview:has(.stay-preview-dates) {
+    .stay-preview-price {
+        margin-top: 3px;
     }
 }

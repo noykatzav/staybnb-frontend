@@ -1,24 +1,16 @@
-
 .app-footer {
     display: flex;
     align-items: center;
-    justify-content: space-between;
 
-    min-height: 3.5rem;
+    min-height: 4rem;
+    padding: 1rem 0 1rem 3.2rem;
 
-    padding: .8rem 1rem;
-    background-color: --var(clr4);
+    background-color: var(--clr-bg--2);
 
-    
-    > span {
-        font-size: .8em;
-        
-        &.local-services {
-            color: --var(clr1);
-        }
-        
-        &.remote-services {
-            color: --var(clr5);
-        }
+    color: var(--clr-text);
+    font-size: 0.875rem;
+
+    & p {
+        margin: 0;
     }
 }

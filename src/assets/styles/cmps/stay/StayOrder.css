@@ -1,11 +1,11 @@
 .stay-order {
     position: sticky;
-    inset-block-start: 6rem;
+    inset-block-start: calc(5rem + 1px + 2rem);
     align-self: start;
 
     min-inline-size: 0;
     padding: 1.5rem;
-    border: 0.0625rem solid var(--clr-border);
+    border:none;
     border-radius: 0.75rem;
     background: var(--clr-bg);
     color: var(--clr-text);

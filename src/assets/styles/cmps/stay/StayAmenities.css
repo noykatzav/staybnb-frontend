@@ -1,6 +1,5 @@
 .stay-amenities {
     padding-block: 32px;
-    border-block-end: 1px solid #ddd;
 }
 
 .stay-amenities h2 {
@@ -29,5 +28,5 @@
     inline-size: 24px;
     block-size: 24px;
     flex-shrink: 0;
-        fill: currentcolor;
+    fill: currentcolor;
 }

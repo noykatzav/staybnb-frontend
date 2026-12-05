@@ -68,3 +68,7 @@ button, a {
     margin: 0;
     cursor: pointer;
 }
+
+html {
+    scroll-behavior: smooth;
+}

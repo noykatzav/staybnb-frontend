@@ -3,6 +3,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { dateService } from '../services/date.service'
 import { StayCalendar } from './header/StayCalendar'
 import { StayGuestField } from './header/StayGuestField'
+import { getNightCount } from '../services/stay/util.service'
 
 export function StayOrder({
   price,
@@ -10,6 +11,7 @@ export function StayOrder({
   guests,
   onUpdateDateRange,
   onReserve,
+  bookingButtonRef,
   isSaving = false,
 }) {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
@@ -29,21 +31,11 @@ export function StayOrder({
 
   const displayedRange = isCalendarOpen ? dateRangeToEdit : dateRange
 
-  const nightCount = dateRange.checkIn && dateRange.checkOut
-    ? (
-      Date.parse(dateRange.checkOut) -
-      Date.parse(dateRange.checkIn)
-    ) / (1000 * 60 * 60 * 24)
-    : 0
+  const nightCount = getNightCount(dateRange)
 
   const hasDates = Number.isFinite(nightCount) && nightCount > 0
   const totalPrice = hasDates ? price * nightCount : 0
-  const calendarNightCount = displayedRange.checkIn && displayedRange.checkOut
-    ? (
-      Date.parse(displayedRange.checkOut) -
-      Date.parse(displayedRange.checkIn)
-    ) / (1000 * 60 * 60 * 24)
-    : 0
+  const calendarNightCount = getNightCount(displayedRange)
 
   const calendarTitle = calendarNightCount > 0
     ? `${calendarNightCount} ${calendarNightCount === 1 ? 'night' : 'nights'}`
@@ -244,7 +236,7 @@ export function StayOrder({
           )}
         </div>
 
-        <button type="button" className="stay-order-button" disabled={isSaving}
+        <button ref={bookingButtonRef} type="button" className="stay-order-button" disabled={isSaving}
           onClick={hasDates ? () => onReserve(guestsToEdit) : onOpenCalendar}>
           {hasDates ? 'Reserve' : 'Check availability'}
         </button>
@@ -272,4 +264,5 @@ StayOrder.propTypes = {
   onUpdateDateRange: PropTypes.func.isRequired,
   onReserve: PropTypes.func.isRequired,
   isSaving: PropTypes.bool,
+  bookingButtonRef: PropTypes.object.isRequired,
 }

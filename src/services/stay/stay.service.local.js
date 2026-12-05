@@ -37,12 +37,13 @@ async function query(filterBy = {}) {
         stays.sort((stay1, stay2) =>
             stay1[sortField].localeCompare(stay2[sortField]) * +sortDir)
     }
-
-    if (sortField === 'price') {
+    else if (sortField === 'price') {
         stays.sort((stay1, stay2) =>
             (stay1[sortField] - stay2[sortField]) * +sortDir)
+    } else {
+        stays.sort((stay1, stay2) =>
+            (_getAvgRating(stay1) - _getAvgRating(stay2)) * -1)
     }
-
     stays = stays.map(({ _id, name, type, summary, price, bedrooms, beds, bathrooms, loc, imgUrls, reviews }) => ({ _id, name, type, summary, price, bedrooms, beds, bathrooms, loc, imgUrls, reviews }))
     return stays
 }
@@ -118,4 +119,11 @@ async function _createStays() {
     if (stays.length) return
 
     saveToStorage(STORAGE_KEY, demoStays)
+}
+
+function _getAvgRating(stay) {
+    if (!stay.reviews?.length) return 0
+
+    const sum = stay.reviews.reduce((acc, review) => acc + review.rate, 0)
+    return sum / stay.reviews.length
 }

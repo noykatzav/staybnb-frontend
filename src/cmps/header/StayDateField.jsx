@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types'
 import { useEffect, useId, useRef } from 'react'
 import { createPortal } from 'react-dom'
-import { getStayDateLabel } from '../../services/stay/stay-search.service'
+import { getStayDateLabel } from '../../services/stay/util.service'
 import { StayCalendar } from './StayCalendar'
 import { StayClearButton } from './StayClearButton'
 

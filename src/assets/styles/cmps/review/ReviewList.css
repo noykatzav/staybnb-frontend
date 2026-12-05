@@ -1,14 +1,20 @@
 .review-list {
-    --min-column-size: 220px;
-
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(var(--min-column-size), 1fr));
-    gap: .5em;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 6rem;
+    row-gap: 2.5rem;
 
-    .actions {
-        & button {
-            padding: .3em .5em;
-            float: right;
-        }
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.review-list > li {
+    min-inline-size: 0;
+}
+
+@media (width < 46.5rem) {
+    .review-list {
+        grid-template-columns: 1fr;
     }
 }
