@@ -101,3 +101,29 @@
         transform: translateX(0);
     }
 }
+
+/* Below 744px at a 16px browser font size */
+@media (width < 46.5rem) {
+    .stay-calendar {
+        max-height: calc(100dvh - 14rem);
+        padding: 1rem;
+        border-radius: 1.5rem;
+
+        & .months {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stay-calendar {
+        &,
+        & .months {
+            animation: none;
+        }
+
+        & button {
+            transition: none;
+        }
+    }
+}

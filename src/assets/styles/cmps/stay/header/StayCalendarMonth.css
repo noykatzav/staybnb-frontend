@@ -84,3 +84,12 @@
         }
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .stay-calendar-month {
+        & td::before,
+        & td button {
+            transition: none;
+        }
+    }
+}

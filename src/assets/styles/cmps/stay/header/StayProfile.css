@@ -63,3 +63,12 @@
         object-fit: cover;
     }
 }
+
+/* Up to 1191px at a 16px browser font size */
+@media (max-width: 74.4375rem) {
+    .stay-profile {
+        &>.btn-host {
+            display: none;
+        }
+    }
+}

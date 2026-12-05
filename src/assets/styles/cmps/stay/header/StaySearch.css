@@ -204,3 +204,13 @@
         }
     }
 }
+
+@media (prefers-reduced-motion: reduce) {
+    .stay-search {
+        & .search-pill.ready,
+        & .search-popover.ready,
+        & .search-popover .popover-panel {
+            transition: none;
+        }
+    }
+}

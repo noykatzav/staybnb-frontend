@@ -51,6 +51,7 @@
 
 /* Stay header and calendar */
 @import "cmps/stay/header/StayHeader";
+@import "cmps/stay/header/StayMobileNav";
 @import "cmps/stay/header/StayCategories";
 @import "cmps/stay/header/StayProfile";
 @import "cmps/stay/header/StaySearch";
@@ -61,6 +62,3 @@
 @import "cmps/stay/header/StayDateField";
 @import "cmps/stay/header/StayCalendar";
 @import "cmps/stay/header/StayCalendarMonth";
-
-/* Media queries */
-@import url('./setup/mq.css');

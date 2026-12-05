@@ -58,3 +58,15 @@
         }
     }
 }
+
+@media (width < 46.5rem) {
+    .stay-destination-field {
+        & .destination.selected {
+            padding-inline-end: 1.75rem;
+        }
+
+        & .destination-panel {
+            padding: 1rem;
+        }
+    }
+}
