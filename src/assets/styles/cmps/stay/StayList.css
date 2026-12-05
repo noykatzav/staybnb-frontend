@@ -10,8 +10,15 @@
 
     .stay-list {
         display: grid;
-        grid-template-columns: 1fr;
         gap: 28px;
+    }
+
+    &.browse .stay-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &.results .stay-list {
+        grid-template-columns: 1fr;
     }
 
     .stay-list-item {
@@ -30,31 +37,38 @@
             min-width: 0;
         }
     }
-}
 
-/* Tablet */
-@media (min-width: 750px) {
-    .stay-list-container {
-        .stay-list {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+    @media (min-width: 750px) {
+        & .stay-list {
             gap: 32px 20px;
         }
-    }
-}
 
-/* Small desktop */
-@media (min-width: 900px) {
-    .stay-list-container .stay-list {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
-}
-
-/* Large desktop */
-@media (min-width: 1200px) {
-    .stay-list-container {
-        .stay-list {
+        &.browse .stay-list {
             grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        &.results .stay-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 950px) {
+        &.browse .stay-list {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        &.results .stay-list {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (width > 1127px) {
+        & .stay-list {
             gap: 40px 24px;
+        }
+
+        &.results .stay-list {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
         }
     }
 }

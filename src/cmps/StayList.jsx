@@ -4,8 +4,9 @@ import { StayPreview } from './StayPreview'
 import { isFilterEmpty } from '../services/stay/stay-search.service'
 
 export function StayList({ stays, filterBy, effectiveFilterBy }) {
+    const isEmpty = isFilterEmpty(filterBy)
+
     function getStayListTitle() {
-        const isEmpty = isFilterEmpty(filterBy)
         const city = filterBy.destination
         const count = stays.length
 
@@ -22,7 +23,7 @@ export function StayList({ stays, filterBy, effectiveFilterBy }) {
             : `${count} homes`
     }
     
-    return <section className="stay-list-container">
+    return <section className={`stay-list-container ${isEmpty ? 'browse' : 'results'}`}>
         <h2 className="stay-list-title"> { getStayListTitle() } </h2>
 
         <ul className="stay-list">

@@ -7,6 +7,11 @@
     border-radius: 25px;
     overflow: hidden;
 
+    .stay-list-container.browse & {
+        height: auto;
+        aspect-ratio: 1;
+    }
+
     /* .swiper-wrapper {
         height: 100%;
         width: 100%;
