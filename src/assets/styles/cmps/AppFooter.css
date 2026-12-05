@@ -1,5 +1,4 @@
 .app-footer {
-    display: flex;
     align-items: center;
 
     min-height: 4rem;
@@ -11,6 +10,8 @@
     font-size: 0.875rem;
 
     & p {
+        grid-column: 2;
+
         margin: 0;
     }
 }

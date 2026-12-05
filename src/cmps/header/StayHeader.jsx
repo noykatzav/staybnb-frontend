@@ -42,7 +42,7 @@ export function StayHeader() {
     }
 
     return (
-        <header className={`stay-header ${variant}`}>
+        <header className={`stay-header full-main ${variant}`}>
             <div className="header-content">
                 <NavLink to="/stay" className="logo" aria-label="Stays homepage">
                     <img src="/icons/airbnb-mark.svg" alt="" />

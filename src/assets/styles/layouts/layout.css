@@ -13,6 +13,16 @@
 
     >* {
         grid-column: 2;
+
+        &.full {
+            grid-column: 1 / -1;
+        }
+
+        &.full-main {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: subgrid;
+        }
     }
 }
 
