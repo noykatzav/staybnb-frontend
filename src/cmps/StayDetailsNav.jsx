@@ -10,13 +10,25 @@ export function StayDetailsNav({
     isSaving = false,
     onBooking,
 }) {
+    function onNavigateToSection(ev) {
+        ev.preventDefault()
+
+        const sectionId = ev.currentTarget.hash.slice(1)
+        const section = document.getElementById(sectionId)
+
+        section?.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start',
+        })
+    }
+
     return (
         <header className="stay-details-nav">
             <div className="details-nav-content">
                 <nav className="details-nav-links" aria-label="Stay sections">
-                    <a href="#stay-photos">Photos</a>
-                    <a href="#stay-amenities">Amenities</a>
-                    {hasReviews && <a href="#stay-reviews">Reviews</a>}
+                    <a href="#stay-photos" onClick={onNavigateToSection}>Photos</a>
+                    <a href="#stay-amenities" onClick={onNavigateToSection}>Amenities</a>
+                    {hasReviews && <a href="#stay-reviews" onClick={onNavigateToSection}>Reviews</a>}
                 </nav>
 
                 {showBooking && (
