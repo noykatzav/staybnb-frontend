@@ -25,3 +25,8 @@ dist-ssr
 
 .playwright-cli
 /docs
+
+# Expanded demo data and downloaded stay photos
+/src/data/demo-*-expanded*.json
+/public/img/stays/
+/scripts/generate-expanded-demo-data.mjs
