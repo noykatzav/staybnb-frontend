@@ -8,12 +8,6 @@
         position: relative;
     }
 
-    & .search-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: -1;
-    }
-
     & .header-content {
         display: grid;
         grid-template-columns: minmax(0, 1fr) auto;
@@ -30,6 +24,10 @@
         justify-self: start;
         gap: .15rem;
     }
+}
+
+body:has(.stay-header-expanded.compact .stay-search.open) {
+    overflow: hidden;
 }
 
 .stay-categories {
@@ -52,7 +50,6 @@
 }
 
 .stay-search {
-    grid-area: search;
     position: relative;
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -64,7 +61,6 @@
 }
 
 .stay-mobile-search {
-    grid-area: search;
     min-width: 0;
 }
 

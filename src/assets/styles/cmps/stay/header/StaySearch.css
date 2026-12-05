@@ -1,3 +1,11 @@
+.search-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+
+    background: color-mix(in srgb, var(--clr-text) 18%, transparent);
+}
+
 .stay-search {
     border: 1px solid var(--clr-border);
     border-radius: 4rem;
@@ -157,6 +165,7 @@
         transform: translateX(var(--popover-x, 0)) scale(.96);
         transform-origin: top center;
         pointer-events: none;
+        transition: opacity .2s ease;
 
         &.ready {
             transition: width .5s ease, height .5s ease, transform .5s ease, opacity .2s ease;

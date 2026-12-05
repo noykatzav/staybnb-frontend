@@ -1,31 +1,35 @@
 import PropTypes from 'prop-types'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { useStaySearchAnimation } from '../../customHooks/useStaySearchAnimation'
 import { getFilterFromSearchParams, getStaySearchLabels, getSearchParamsFromFilter } from '../../services/stay/stay-search.service'
 import { StayDateField } from './StayDateField'
 import { StayDestinationField } from './StayDestinationField'
 import { StayGuestField } from './StayGuestField'
 import { StayMobileSearch } from './StayMobileSearch'
 
-export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
+export function StaySearch({ filterBy, onSearch, isMobile = false, expandedTarget }) {
     const [filterToEdit, setFilterToEdit] = useState(() => structuredClone(filterBy))
     const [activeField, setActiveField] = useState(null)
     const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false)
     const [popoverTarget, setPopoverTarget] = useState(null)
 
     const compactRef = useRef(null)
-    const searchFormRef = useRef(null)
-    const pillRef = useRef(null)
-    const popoverRef = useRef(null)
     const mobileTriggerRef = useRef(null)
     const mobileDialogRef = useRef(null)
     const restoreFocusFieldRef = useRef('')
+    const { searchFormRef, pillRef, popoverRef, onOpenFromCompact } = useStaySearchAnimation(activeField, isMobile, popoverTarget)
 
-    const displayedMode = activeField ? 'expanded' : mode
-    const isExpanded = !isMobile && mode === 'compact' && activeField !== null
+    const { destination, checkIn, checkOut, adults, children, infants, pets } = filterToEdit
     const compactLabels = getStaySearchLabels(filterToEdit)
 
-    const hasGuestFilter = filterToEdit.adults + filterToEdit.children + filterToEdit.infants + filterToEdit.pets > 0
-    const hasSearchFilter = Boolean(filterToEdit.destination || filterToEdit.checkIn || hasGuestFilter)
+    const hasGuestFilter = adults + children + infants + pets > 0
+    const hasSearchFilter = Boolean(destination || checkIn || hasGuestFilter)
+    const compactFields = [
+        { field: 'destination', label: 'Where', value: compactLabels.destination },
+        { field: 'dates', label: 'When', value: compactLabels.dates },
+        { field: 'guests', label: 'Who', value: compactLabels.guests },
+    ]
 
     useEffect(() => {
         setFilterToEdit(structuredClone(filterBy))
@@ -34,114 +38,53 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
     }, [filterBy])
 
     useEffect(() => {
-        if (!(isMobile && isMobileSearchOpen) && !isExpanded) return
-        const previousOverflow = document.body.style.overflow
-        document.body.style.overflow = 'hidden'
-        return () => { document.body.style.overflow = previousOverflow }
-    }, [isMobileSearchOpen, isMobile, isExpanded])
-
-    useEffect(() => {
-        if (isMobile || !isMobileSearchOpen) return
-        setIsMobileSearchOpen(false)
-        setActiveField(null)
-    }, [isMobile, isMobileSearchOpen])
-
-    useEffect(() => {
-        if (displayedMode !== 'compact' || !restoreFocusFieldRef.current) return
-        const frame = requestAnimationFrame(() => {
-            compactRef.current?.querySelector(`[data-field="${restoreFocusFieldRef.current}"]`)?.focus()
-            restoreFocusFieldRef.current = ''
-        })
-        return () => cancelAnimationFrame(frame)
-    }, [displayedMode])
-
-    useLayoutEffect(() => {
-        const form = searchFormRef.current
-        const pill = pillRef.current
-        if (!form || !pill) return
-
-        if (!activeField) {
-            pill.classList.remove('visible', 'ready')
+        if (!isMobileSearchOpen) return
+        if (!isMobile) {
+            setIsMobileSearchOpen(false)
+            setActiveField(null)
             return
         }
 
-        const targets = {
-            destination: '.stay-destination-field',
-            dates: '.stay-date-field',
-            guests: '.guest-search',
-        }
-        const target = form.querySelector(targets[activeField])
-        if (!target) return
+        const previousOverflow = document.body.style.overflow
+        document.body.style.overflow = 'hidden'
+        return () => { document.body.style.overflow = previousOverflow }
+    }, [isMobile, isMobileSearchOpen])
 
-        function positionPill() {
-            const formBounds = form.getBoundingClientRect()
-            const targetBounds = target.getBoundingClientRect()
-            pill.style.setProperty('--pill-x', `${targetBounds.left - formBounds.left}px`)
-            pill.style.setProperty('--pill-width', `${targetBounds.width}px`)
-            pill.classList.add('visible')
-        }
+    useEffect(() => {
+        if (activeField || !restoreFocusFieldRef.current) return
+        const frame = requestAnimationFrame(() => {
+            const compactSearch = compactRef.current
+            if (compactSearch?.getClientRects().length) {
+                compactSearch.querySelector(`[data-field="${restoreFocusFieldRef.current}"]`)?.focus()
+            }
+            restoreFocusFieldRef.current = ''
+        })
+        return () => cancelAnimationFrame(frame)
+    }, [activeField])
 
-        positionPill()
-        const frame = requestAnimationFrame(() => pill.classList.add('ready'))
-        const observer = new ResizeObserver(positionPill)
-        observer.observe(form)
-        observer.observe(target)
-        return () => {
-            cancelAnimationFrame(frame)
-            observer.disconnect()
-        }
-    }, [activeField, isMobile, displayedMode])
-
-    useLayoutEffect(() => {
-        const form = searchFormRef.current
-        const popover = popoverRef.current
-        if (!form || !popover || !popoverTarget) return
-
-        if (!activeField) {
-            popover.classList.remove('visible')
-            const timeout = setTimeout(() => popover.classList.remove('ready'), 200)
-            return () => clearTimeout(timeout)
-        }
-
-        const panel = popoverTarget.querySelector(`[data-panel="${activeField}"]`)
-        if (!panel) return
-
-        function positionPopover() {
-            const formWidth = form.clientWidth
-            popover.style.setProperty('--search-width', `${formWidth}px`)
-            const width = panel.offsetWidth
-            const height = panel.offsetHeight
-            popover.style.setProperty('--popover-x', `${activeField === 'guests' ? formWidth - width : 0}px`)
-            popover.style.setProperty('--popover-width', `${width}px`)
-            popover.style.setProperty('--popover-height', `${height}px`)
-        }
-
-        positionPopover()
-        const observer = new ResizeObserver(positionPopover)
-        observer.observe(form)
-        observer.observe(panel)
-        let frame
-        if (!popover.classList.contains('ready')) {
-            popover.getBoundingClientRect()
-            popover.classList.add('ready')
-            frame = requestAnimationFrame(() => popover.classList.add('visible'))
-        } else {
-            popover.classList.add('visible')
-        }
-
-        return () => {
-            cancelAnimationFrame(frame)
-            observer.disconnect()
-        }
-    }, [activeField, popoverTarget, displayedMode])
+    function onChangeFilter(update) {
+        setFilterToEdit(current => ({
+            ...current,
+            ...(typeof update === 'function' ? update(current) : update),
+        }))
+    }
 
     function onOpenField(field) {
         restoreFocusFieldRef.current = ''
         setActiveField(field)
     }
 
+    function onOpenCompactField(field) {
+        onOpenFromCompact()
+        onOpenField(field)
+    }
+
+    function onClickCompactField(ev) {
+        onOpenCompactField(ev.currentTarget.dataset.field)
+    }
+
     function onCloseField(field) {
-        if (mode === 'compact' && !isMobile) restoreFocusFieldRef.current = field
+        restoreFocusFieldRef.current = field
         setActiveField(currentField => currentField === field ? null : currentField)
     }
 
@@ -208,8 +151,8 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
     const destinationField = <StayDestinationField
         isMobile={isMobile}
         popoverTarget={popoverTarget}
-        destination={filterToEdit.destination}
-        setDestination={destination => setFilterToEdit(current => ({ ...current, destination }))}
+        destination={destination}
+        setDestination={destination => onChangeFilter({ destination })}
         isDestinationOpen={activeField === 'destination'}
         onOpenDestination={() => onOpenField('destination')}
         onCloseDestination={() => onCloseField('destination')}
@@ -218,8 +161,8 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
     const dateField = <StayDateField
         isMobile={isMobile}
         popoverTarget={popoverTarget}
-        dateRange={{ checkIn: filterToEdit.checkIn, checkOut: filterToEdit.checkOut }}
-        setDateRange={range => setFilterToEdit(current => ({ ...current, ...range }))}
+        dateRange={{ checkIn, checkOut }}
+        setDateRange={onChangeFilter}
         isCalendarOpen={activeField === 'dates'}
         onOpenCalendar={() => onOpenField('dates')}
         onCloseCalendar={() => onCloseField('dates')}
@@ -228,8 +171,8 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
     const guestField = <StayGuestField
         isMobile={isMobile}
         popoverTarget={popoverTarget}
-        guests={{ adults: filterToEdit.adults, children: filterToEdit.children, infants: filterToEdit.infants, pets: filterToEdit.pets }}
-        setGuests={update => setFilterToEdit(current => ({ ...current, ...(typeof update === 'function' ? update(current) : update) }))}
+        guests={{ adults, children, infants, pets }}
+        setGuests={onChangeFilter}
         isGuestsOpen={activeField === 'guests'}
         onCloseGuests={() => onCloseField('guests')}
         onToggleGuests={() => onToggleField('guests')}
@@ -270,22 +213,21 @@ export function StaySearch({ filterBy, onSearch, mode, isMobile = false }) {
         </div>
     </form>
 
-    if (mode !== 'compact') return searchForm
-
     return <>
-        {displayedMode === 'compact' && (
-            <div ref={compactRef} className="stay-search compact" role="search" aria-label="Find a stay">
-                <img src="/icons/navigation-homes-poster.avif" alt="" />
-                <button type="button" data-field="destination" aria-label={`Where: ${compactLabels.destination}`} onClick={() => onOpenField('destination')}>{compactLabels.destination}</button>
-                <button type="button" data-field="dates" aria-label={`When: ${compactLabels.dates}`} onClick={() => onOpenField('dates')}>{compactLabels.dates}</button>
-                <button type="button" data-field="guests" aria-label={`Who: ${compactLabels.guests}`} onClick={() => onOpenField('guests')}>{compactLabels.guests}</button>
-                <button type="button" className="btn-search" aria-label="Open search" onClick={() => onOpenField('destination')}>
-                    <img src="/icons/search-white.svg" alt="" />
-                </button>
-            </div>
+        <div ref={compactRef} className="stay-search compact" role="search" aria-label="Find a stay">
+            <img src="/icons/navigation-homes-poster.avif" alt="" />
+            {compactFields.map(({ field, label, value }) => (
+                <button key={field} type="button" data-field={field} aria-label={`${label}: ${value}`} onClick={onClickCompactField}>{value}</button>
+            ))}
+            <button type="button" data-field="destination" className="btn-search" aria-label="Open search" onClick={onClickCompactField}>
+                <img src="/icons/search-white.svg" alt="" />
+            </button>
+        </div>
+        {activeField && createPortal(
+            <div className="search-backdrop" onPointerDown={ev => ev.stopPropagation()} onClick={() => onCloseField(activeField)} />,
+            document.body
         )}
-        {isExpanded && <div className="search-backdrop" onPointerDown={ev => ev.stopPropagation()} onClick={() => onCloseField(activeField)} />}
-        {isExpanded && searchForm}
+        {expandedTarget && createPortal(searchForm, expandedTarget)}
     </>
 }
 
@@ -300,6 +242,6 @@ StaySearch.propTypes = {
         pets: PropTypes.number.isRequired,
     }).isRequired,
     onSearch: PropTypes.func.isRequired,
-    mode: PropTypes.oneOf(['expanded', 'compact']).isRequired,
     isMobile: PropTypes.bool,
+    expandedTarget: PropTypes.object,
 }

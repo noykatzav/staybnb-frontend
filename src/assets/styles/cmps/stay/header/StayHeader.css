@@ -2,10 +2,6 @@
     border-block-end: 1px solid var(--clr-border);
     background: var(--clr-bg);
 
-    & .search-backdrop {
-        background: color-mix(in srgb, var(--clr-text) 18%, transparent);
-    }
-
     & .header-content {
         grid-column: 2;
     }
@@ -24,47 +20,173 @@
     }
 }
 
+.stay-header-expanded :where(.stay-search) button {
+    background: transparent;
+
+    color: var(--clr-text);
+    text-align: start;
+}
+
 /* Desktop: 750px and up */
 @media (min-width: 750px) {
     .stay-header {
         & .header-content {
-            min-height: 6rem;
-        }
-
-        &:is(.list, .details) .header-content {
-            grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
-            grid-template-areas: 'logo search profile';
+            position: relative;
 
             height: 6rem;
         }
 
+        &:is(.list, .details) .header-content {
+            grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
+            grid-template-rows: 6rem;
+            grid-template-areas: 'logo categories profile';
+            align-content: start;
+        }
+
+        &:is(.list, .details) .stay-search.compact {
+            position: absolute;
+            inset-inline-start: 50%;
+            inset-block-start: 3rem;
+
+            opacity: 1;
+            transform: translate(-50%, -50%);
+            transition: opacity .08s ease-in-out .32s, visibility 0s;
+        }
+
         &.list {
+            border-block-end: 0;
+            background: transparent;
+        }
+
+        &.list::before {
+            position: absolute;
+            inset-block-start: 0;
+            inset-inline: 0;
+            z-index: -1;
+
+            height: 6rem;
+            border-block-end: 1px solid var(--clr-border);
             background: linear-gradient(in srgb, var(--clr-bg) 39.9%, color-mix(in srgb, var(--clr-bg--4) 54%, var(--clr-bg)) 100%);
+            pointer-events: none;
+            transition: height .4s ease-in-out;
+
+            content: '';
         }
 
-        &.list .header-content {
-            grid-template-rows: 5.875rem;
-
-            transition: height .25s ease-in-out, padding-block-end .25s ease-in-out;
-        }
-
-        &:is(.list, .details):not(:has(.stay-search.compact)) .header-content {
-            grid-template-rows: 5.875rem 4.125rem;
-            grid-template-areas:
-                'logo categories profile'
-                'search search search';
-
+        &.list.expanded::before,
+        &.list:has(+ .stay-header-expanded .stay-search.open)::before {
             height: 12.0625rem;
-            padding-block-end: 2rem;
         }
 
-        &:is(.list, .details):has(.stay-search.compact) .header-content {
-            grid-template-columns: minmax(0, 1fr) 25rem minmax(0, 1fr);
-        }
-
-        &:is(.list, .details):has(.stay-search.compact) .stay-categories {
+        &.compact .stay-categories {
             display: none;
         }
+
+        &.compact:has(+ .stay-header-expanded .stay-search.open) .stay-categories {
+            display: grid;
+        }
+
+        &.details:has(+ .stay-header-expanded .stay-search.open) {
+            border-block-end-color: transparent;
+        }
+
+        &.expanded .stay-search.compact,
+        &:has(+ .stay-header-expanded .stay-search.open) .stay-search.compact {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition-delay: 0s;
+        }
+    }
+
+    .stay-header-expanded {
+        position: relative;
+
+        height: 0;
+        transition: height .4s ease-in-out;
+
+        &.expanded,
+        &.details:has(.stay-search.open) {
+            height: 6.0625rem;
+        }
+
+        &.details:has(.stay-search.open) {
+            border-block-end: 1px solid var(--clr-border);
+            background: var(--clr-bg);
+        }
+
+        & .search-content {
+            grid-column: 2;
+            position: relative;
+        }
+
+        & form.stay-search {
+            position: fixed;
+            inset-block-start: 5.875rem;
+            inset-inline-start: 50%;
+            z-index: 3;
+
+            width: min(calc(100vw - 3rem), 53.125rem);
+            transform: translateX(-50%);
+            transition: inset-block-start .4s ease-in-out, width .4s ease-in-out,
+                height .4s ease-in-out, opacity .08s ease-in-out, visibility 0s;
+        }
+
+        &.compact form.stay-search:not(.open) {
+            inset-block-start: 1.4375rem;
+
+            width: 23.375rem;
+            height: 3.125rem;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition-delay: 0s, 0s, 0s, .32s, .4s;
+
+            & .stay-destination-field,
+            & .stay-date-field,
+            & .stay-guest-field {
+                opacity: 0;
+            }
+
+            & .guest-search {
+                grid-template-columns: minmax(0, 1fr) 3rem;
+            }
+
+            & .btn-search {
+                width: 2rem;
+                height: 2rem;
+            }
+        }
+
+        & form.stay-search .stay-destination-field,
+        & form.stay-search .stay-date-field,
+        & form.stay-search .stay-guest-field {
+            transition: opacity .25s ease-in-out;
+        }
+
+        & form.stay-search .guest-search {
+            transition: grid-template-columns .4s ease-in-out;
+        }
+
+        & form.stay-search .btn-search {
+            transition: width .4s ease-in-out, height .4s ease-in-out,
+                border-radius .2s ease-in-out, gap .2s ease-in-out;
+        }
+
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stay-header.list::before,
+    .stay-header .stay-search.compact,
+    .stay-header-expanded,
+    .stay-header-expanded form.stay-search,
+    .stay-header-expanded form.stay-search .stay-destination-field,
+    .stay-header-expanded form.stay-search .stay-date-field,
+    .stay-header-expanded form.stay-search .stay-guest-field,
+    .stay-header-expanded form.stay-search .guest-search,
+    .stay-header-expanded form.stay-search .btn-search {
+        transition: none;
     }
 }
 
@@ -92,13 +214,13 @@
         }
 
         &.list .header-content {
-            grid-template-columns: minmax(0, 1fr);
-            grid-template-rows: auto auto;
-            grid-template-areas:
-                'search'
-                'categories';
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
             gap: 1.125rem;
 
+            min-width: 0;
+            height: auto;
             padding: .75rem 0 1rem;
         }
 
@@ -106,5 +228,9 @@
         &.list .stay-profile {
             display: none;
         }
+    }
+
+    .stay-header-expanded.full-main {
+        display: none;
     }
 }
