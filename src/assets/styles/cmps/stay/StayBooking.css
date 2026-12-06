@@ -345,3 +345,27 @@
         outline-offset: -1px;
     }
 }
+
+.stay-booking .booking-confirm-button {
+    justify-self: start;
+    margin: 0;
+    padding: 0.625rem 1.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: linear-gradient(
+        90deg,
+        var(--clr-search-start),
+        var(--clr-search-end)
+    );
+    color: var(--clr-bg);
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25rem;
+    cursor: pointer;
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: default;
+    }
+}

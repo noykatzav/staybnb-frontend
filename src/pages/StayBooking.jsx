@@ -1,8 +1,10 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useStay } from '../customHooks/useStay'
 import { getFilterFromSearchParams, getStayGuestLabel } from '../services/stay/stay-search.service'
-import { getNightCount, getStayDateLabel, getHostingDuration, } from '../services/stay/util.service'
+import { getNightCount, getStayDateLabel, getHostingDuration } from '../services/stay/util.service'
 import { useState } from 'react'
+import { addOrder } from '../store/actions/order.actions'
+import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 
 export function StayBooking() {
     const { stayId } = useParams()
@@ -17,6 +19,8 @@ export function StayBooking() {
     const [paymentTiming, setPaymentTiming] = useState('now')
     const [paymentMethod, setPaymentMethod] = useState('card')
     const [messageToHost, setMessageToHost] = useState('')
+    const [isSavingOrder, setIsSavingOrder] = useState(false)
+    const [savedOrder, setSavedOrder] = useState(null)
 
     if (!stay) return <p>Loading...</p>
 
@@ -40,6 +44,57 @@ export function StayBooking() {
         return `₪${price.toLocaleString('en-US', {
             maximumFractionDigits: 2,
         })}`
+    }
+
+    async function onConfirmBooking() {
+        if (isSavingOrder || savedOrder) return
+
+        const guestCount = filterBy.adults + filterBy.children
+
+        if (
+            !Number.isFinite(nightCount) ||
+            nightCount <= 0 ||
+            filterBy.adults < 1 ||
+            guestCount > stay.capacity
+        ) {
+            showErrorMsg('Please select valid dates and guests')
+            return
+        }
+
+        const orderToAdd = {
+            hostId: stay.host._id,
+            stay: {
+                _id: stay._id,
+                name: stay.name,
+                imgUrl: stay.imgUrls[0],
+                price: stay.price,
+            },
+            checkIn: filterBy.checkIn,
+            checkOut: filterBy.checkOut,
+            guests: {
+                adults: filterBy.adults,
+                children: filterBy.children,
+                infants: filterBy.infants,
+                pets: filterBy.pets,
+            },
+            totalPrice,
+            messageToHost: messageToHost.trim(),
+            paymentTiming,
+            paymentMethod,
+        }
+
+        try {
+            setIsSavingOrder(true)
+
+            const order = await addOrder(orderToAdd)
+
+            setSavedOrder(order)
+            showSuccessMsg('Reservation request sent')
+        } catch (err) {
+            showErrorMsg(err.message || 'Cannot create order')
+        } finally {
+            setIsSavingOrder(false)
+        }
     }
 
     return (
@@ -231,7 +286,9 @@ export function StayBooking() {
                     {activeStep === 4 && (
                         <button
                             type="button"
-                            className="booking-next-button"
+                            className="booking-confirm-button"
+                            onClick={onConfirmBooking}
+                            disabled={isSavingOrder || Boolean(savedOrder)}
                         >
                             Confirm
                         </button>
