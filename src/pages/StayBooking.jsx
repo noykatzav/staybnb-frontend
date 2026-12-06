@@ -1,7 +1,8 @@
-import { useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useStay } from '../customHooks/useStay'
-import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
-import { getNightCount } from '../services/stay/util.service'
+import { getFilterFromSearchParams, getStayGuestLabel } from '../services/stay/stay-search.service'
+import { getNightCount, getStayDateLabel } from '../services/stay/util.service'
+import { useState } from 'react'
 
 export function StayBooking() {
     const { stayId } = useParams()
@@ -10,23 +11,180 @@ export function StayBooking() {
 
     const filterBy = getFilterFromSearchParams(searchParams)
     const nightCount = getNightCount(filterBy)
-    const guestCount = filterBy.adults + filterBy.children
+    const backTo = `/stay/${stayId}?${searchParams.toString()}`
+
+    const [activeStep, setActiveStep] = useState(1)
+const [paymentTiming, setPaymentTiming] = useState('now')
 
     if (!stay) return <p>Loading...</p>
 
-    if (nightCount <= 0 || filterBy.adults < 1) {
-        return <p>Please select valid dates and guests before booking.</p>
+    if (
+        nightCount <= 0 ||
+        filterBy.adults < 1 ||
+        filterBy.adults + filterBy.children > stay.capacity
+    ) {
+        return (
+            <section className="stay-booking">
+                <p>Please select valid dates and guests before booking.</p>
+                <Link to={backTo}>Back to stay</Link>
+            </section>
+        )
+    }
+
+    const totalPrice = stay.price * nightCount
+
+    function formatPrice(price) {
+        return `₪${price.toLocaleString('en-US', {
+            maximumFractionDigits: 2,
+        })}`
     }
 
     return (
-        <section className="stay-checkout">
-            <h1>Confirm reservation</h1>
+        <section className="stay-booking">
+            <header className="booking-heading">
+                <Link
+                    to={backTo}
+                    className="booking-back"
+                    aria-label="Back to stay"
+                >
+                    <img src="/icons/arrow-left.svg" alt="" />
+                </Link>
 
-            <h2>{stay.name}</h2>
-            <p>{filterBy.checkIn} – {filterBy.checkOut}</p>
-            <p>{guestCount} {guestCount === 1 ? 'guest' : 'guests'}</p>
-            <p>{nightCount} {nightCount === 1 ? 'night' : 'nights'}</p>
-            <p>Total: {(stay.price * nightCount).toLocaleString()}</p>
+                <h1>Request to book</h1>
+            </header>
+
+            <div className="booking-layout">
+              <div className="booking-steps">
+    <section className={`booking-step${activeStep === 1 ? ' active' : ''}`}>
+        <h2>1. Choose when to pay</h2>
+
+        {activeStep === 1 && (
+            <div className="booking-step-content">
+                <label className="booking-payment-option">
+                    <span>Pay {formatPrice(totalPrice)} now</span>
+
+                    <input
+                        type="radio"
+                        name="paymentTiming"
+                        value="now"
+                        checked={paymentTiming === 'now'}
+                        onChange={ev => setPaymentTiming(ev.target.value)}
+                    />
+                </label>
+
+                <label className="booking-payment-option">
+                    <span>
+                        <span className="booking-payment-label">
+                            Pay {formatPrice(0)} now
+                            <span className="booking-payment-badge">
+                                No interest
+                            </span>
+                        </span>
+
+                        <span className="booking-payment-note">
+                            Pay {formatPrice(totalPrice)} before your stay.
+                            No extra fees.
+                        </span>
+                    </span>
+
+                    <input
+                        type="radio"
+                        name="paymentTiming"
+                        value="later"
+                        checked={paymentTiming === 'later'}
+                        onChange={ev => setPaymentTiming(ev.target.value)}
+                    />
+                </label>
+
+                <div className="booking-step-actions">
+                    <button
+                        type="button"
+                        className="booking-next-button"
+                        onClick={() => setActiveStep(2)}
+                    >
+                        Next
+                    </button>
+                </div>
+            </div>
+        )}
+    </section>
+
+    <section className={`booking-step${activeStep === 2 ? ' active' : ''}`}>
+        <h2>2. Add a payment method</h2>
+
+        {activeStep === 2 && (
+            <div className="booking-step-content">
+                <p>Credit or debit card</p>
+
+                <div className="booking-step-actions">
+                    <button
+                        type="button"
+                        className="booking-next-button"
+                        onClick={() => setActiveStep(3)}
+                    >
+                        Next
+                    </button>
+                </div>
+            </div>
+        )}
+    </section>
+
+    <section className={`booking-step${activeStep === 3 ? ' active' : ''}`}>
+        <h2>3. Message the host</h2>
+
+        {activeStep === 3 && (
+            <div className="booking-step-content">
+                <p>
+                    Let {stay.host.fullname} know a little about your trip.
+                </p>
+            </div>
+        )}
+    </section>
+</div>
+
+                <aside
+                    className="booking-summary"
+                    aria-label="Reservation summary"
+                >
+                    <div className="booking-stay">
+                        <img src={stay.imgUrls[0]} alt={stay.name} />
+
+                        <div>
+                            <h2>{stay.name}</h2>
+                            <p>{stay.type} in {stay.loc.city}</p>
+                        </div>
+                    </div>
+
+                    <div className="booking-summary-section">
+                        <h3>Dates</h3>
+                        <p>{getStayDateLabel(filterBy)}</p>
+                    </div>
+
+                    <div className="booking-summary-section">
+                        <h3>Guests</h3>
+                        <p>{getStayGuestLabel(filterBy)}</p>
+                    </div>
+
+                    <div className="booking-summary-section">
+                        <h3>Price details</h3>
+
+                        <div className="booking-price-row">
+                            <span>
+                                {nightCount} {nightCount === 1 ? 'night' : 'nights'}
+                                {' × '}
+                                {formatPrice(stay.price)}
+                            </span>
+
+                            <span>{formatPrice(totalPrice)}</span>
+                        </div>
+                    </div>
+
+                    <div className="booking-total booking-price-row">
+                        <span>Total <span className="booking-currency">ILS</span></span>
+                        <span>{formatPrice(totalPrice)}</span>
+                    </div>
+                </aside>
+            </div>
         </section>
     )
 }
