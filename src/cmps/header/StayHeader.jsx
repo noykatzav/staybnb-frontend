@@ -29,11 +29,10 @@ export function StayHeader() {
     )
 
     let variant = 'default'
-    if (isStayDetails) variant = 'details'
-    else if (isStayList) variant = 'list'
+    if (isStayPage) variant = 'list'
 
     const isCompact = isStayDetails || (isStayList && !!search) || isScrolled
-    const headerClasses = `${variant} ${isCompact ? 'compact' : 'expanded'}${isScrolled ? ' scrolled' : ''}`
+    const headerClasses = `${variant} ${isCompact ? 'compact' : 'expanded'}${isScrolled ? ' scrolled' : ''}${isStayDetails ? ' detail-page' : ''}`
 
     useEffect(() => {
         const mediaQuery = window.matchMedia(DESKTOP_QUERY)
