@@ -61,13 +61,13 @@
             height: 6rem;
         }
 
-        &.list .header-content {
+        &.search .header-content {
             grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
             grid-template-rows: 6rem;
             align-content: start;
         }
 
-        &.list .stay-search.compact {
+        &.search .stay-search.compact {
             position: absolute;
             inset-inline-start: 50%;
             inset-block-start: 3rem;
@@ -77,12 +77,12 @@
             transition: opacity .08s ease-in-out .32s, visibility 0s;
         }
 
-        &.list {
+        &.search {
             border-block-end: 0;
             background: transparent;
         }
 
-        &.list::before {
+        &.search::before {
             position: absolute;
             inset-block-start: 0;
             inset-inline: 0;
@@ -101,8 +101,8 @@
             background: var(--clr-bg);
         }
 
-        &.list.expanded::before,
-        &.list:has(.stay-search.open)::before {
+        &.search.expanded::before,
+        &.search:has(.stay-search.open)::before {
             height: 12.0625rem;
         }
 
@@ -208,7 +208,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .stay-header.list::before,
+    .stay-header.search::before,
     .stay-header .stay-search.compact,
     .stay-header-expanded,
     .stay-header form.stay-search,
@@ -224,7 +224,7 @@
 /* Desktop: 750px–864px */
 @media (min-width: 750px) and (max-width: 54rem) {
     .stay-header {
-        &.list .logo span {
+        &.search .logo span {
             display: none;
         }
     }
@@ -235,7 +235,7 @@
     .stay-header {
         z-index: 30;
 
-        &.list {
+        &.search {
             border-block-end: 0;
         }
 
@@ -243,7 +243,7 @@
             display: none;
         }
 
-        &.list .header-content {
+        &.search .header-content {
             display: flex;
             flex-direction: column;
             align-items: stretch;
@@ -256,14 +256,14 @@
             transition-delay: .15s;
         }
 
-        &.list.scrolled .header-content {
+        &.search.scrolled .header-content {
             gap: 0;
             padding-block-end: .75rem;
             transition-delay: 0s;
         }
 
-        &.list .logo,
-        &.list .stay-profile {
+        &.search .logo,
+        &.search .stay-profile {
             display: none;
         }
     }
@@ -274,7 +274,7 @@
 }
 
 @media (width < 750px) and (prefers-reduced-motion: reduce) {
-    .stay-header.list .header-content {
+    .stay-header.search .header-content {
         transition: none;
     }
 }

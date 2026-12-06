@@ -28,9 +28,8 @@ export function StayHeader() {
         [search]
     )
 
-    const variant = isStayPage ? 'list' : 'default'
     const isCompact = isStayDetails || (isStayList && !!search) || isScrolled
-    const headerClasses = `${variant} ${isCompact ? 'compact' : 'expanded'}${isScrolled ? ' scrolled' : ''}${isStayDetails ? ' detail-page' : ''}`
+    const headerClasses = ` search ${isCompact ? 'compact' : 'expanded'}${isScrolled ? ' scrolled' : ''}${isStayDetails ? ' detail-page' : ''}`
 
     useEffect(() => {
         const mediaQuery = window.matchMedia(DESKTOP_QUERY)
@@ -62,7 +61,7 @@ export function StayHeader() {
 
     return (
         <>
-            <header className={`stay-header full-main ${headerClasses}`}>
+            <header className={`stay-header full-main${isStayPage ? headerClasses : ''}`}>
                 <div className="header-content">
                     <NavLink to="/stay" className="logo" aria-label="Stays homepage">
                         <img src="/icons/airbnb-mark.svg" alt="" />
@@ -72,7 +71,6 @@ export function StayHeader() {
                     {isStayPage && (
                         <>
                             <StaySearch
-                                key={variant}
                                 filterBy={filterBy}
                                 onSearch={onSearch}
                                 isMobile={isMobile}
@@ -88,7 +86,7 @@ export function StayHeader() {
             </header>
 
             {isStayPage && (
-                <div className={`stay-header-expanded full-main ${headerClasses}`} />
+                <div className={`stay-header-expanded full-main${isCompact ? '' : ' expanded'}`} />
             )}
         </>
     )
