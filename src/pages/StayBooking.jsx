@@ -1,7 +1,7 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useStay } from '../customHooks/useStay'
 import { getFilterFromSearchParams, getStayGuestLabel } from '../services/stay/stay-search.service'
-import { getNightCount, getStayDateLabel } from '../services/stay/util.service'
+import { getNightCount, getStayDateLabel, getHostingDuration, } from '../services/stay/util.service'
 import { useState } from 'react'
 
 export function StayBooking() {
@@ -16,6 +16,7 @@ export function StayBooking() {
     const [activeStep, setActiveStep] = useState(1)
     const [paymentTiming, setPaymentTiming] = useState('now')
     const [paymentMethod, setPaymentMethod] = useState('card')
+    const [messageToHost, setMessageToHost] = useState('')
 
     if (!stay) return <p>Loading...</p>
 
@@ -33,6 +34,7 @@ export function StayBooking() {
     }
 
     const totalPrice = stay.price * nightCount
+    const hostingDuration = getHostingDuration(stay.host.hostingSince)
 
     function formatPrice(price) {
         return `₪${price.toLocaleString('en-US', {
@@ -185,12 +187,55 @@ export function StayBooking() {
 
                         {activeStep === 3 && (
                             <div className="booking-step-content">
-                                <p>
-                                    Let {stay.host.fullname} know a little about your trip.
+                                <p className="booking-host-intro">
+                                    Share why you're traveling, who's coming with you,
+                                    and what you love about the space.
                                 </p>
+
+                                <div className="booking-host">
+                                    <img src={stay.host.imgUrl} alt="" />
+
+                                    <div>
+                                        <p>{stay.host.fullname}</p>
+
+                                        {hostingDuration && (
+                                            <p className="booking-host-duration">
+                                                {hostingDuration}
+                                            </p>
+                                        )}
+                                    </div>
+                                </div>
+
+                                <textarea
+                                    className="booking-host-message"
+                                    aria-label="Message to the host"
+                                    placeholder={`Hi ${stay.host.fullname}! I'll be visiting...`}
+                                    value={messageToHost}
+                                    onChange={ev => setMessageToHost(ev.target.value)}
+                                    rows={3}
+                                />
+
+                                <div className="booking-step-actions">
+                                    <button
+                                        type="button"
+                                        className="booking-next-button"
+                                        onClick={() => setActiveStep(4)}
+                                    >
+                                        Done
+                                    </button>
+                                </div>
                             </div>
                         )}
                     </section>
+
+                    {activeStep === 4 && (
+                        <button
+                            type="button"
+                            className="booking-next-button"
+                        >
+                            Confirm
+                        </button>
+                    )}
                 </div>
 
                 <aside

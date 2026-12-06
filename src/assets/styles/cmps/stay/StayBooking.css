@@ -1,18 +1,19 @@
 .stay-booking {
     inline-size: calc(100% - 48px);
-    max-inline-size: 63.25rem;
+    max-inline-size: 63.125rem;
     margin-inline: auto;
     padding-block: 2rem 4rem;
 
     & .booking-layout {
         display: grid;
-        grid-template-columns: 33.75rem minmax(0, 1fr);
+        grid-template-columns: 33.75rem 24.375rem;
         gap: 5rem;
         align-items: start;
     }
 
     @media (width < 64rem) {
         & .booking-layout {
+            grid-template-columns: minmax(0, 540fr) minmax(0, 390fr);
             gap: 2rem;
         }
     }
@@ -56,13 +57,6 @@
     block-size: 1rem;
 }
 
-.stay-booking .booking-layout {
-    display: grid;
-    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    gap: 5rem;
-    align-items: start;
-}
-
 .stay-booking .booking-steps {
     display: grid;
     gap: 1.5rem;
@@ -90,6 +84,7 @@
     border: 1px solid var(--clr-border);
     border-radius: 1.25rem;
     font-size: 0.875rem;
+    box-sizing: border-box;
 }
 
 .stay-booking .booking-stay {
@@ -292,5 +287,61 @@
         & .booking-demo-field+.booking-demo-field {
             border-inline-start: 1px solid var(--clr-text-secondary);
         }
+    }
+
+}
+
+.stay-booking .booking-host-intro {
+    margin: 0 0 1rem;
+    color: var(--clr-text-secondary);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.stay-booking .booking-host {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-block-end: 1rem;
+
+    & img {
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+    & p {
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    & .booking-host-duration {
+        color: var(--clr-text-secondary);
+        font-size: 0.875rem;
+    }
+}
+
+.stay-booking .booking-host-message {
+    box-sizing: border-box;
+    display: block;
+    inline-size: 100%;
+    min-block-size: 5.25rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--gray2);
+    border-radius: 0.75rem;
+    background: var(--clr-bg);
+    color: var(--clr-text);
+    font: inherit;
+    line-height: 1.5;
+    resize: vertical;
+
+    &::placeholder {
+        color: var(--clr-text-secondary);
+    }
+
+    &:focus {
+        outline: 1px solid var(--clr-text);
+        outline-offset: -1px;
     }
 }
