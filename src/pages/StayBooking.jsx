@@ -14,7 +14,8 @@ export function StayBooking() {
     const backTo = `/stay/${stayId}?${searchParams.toString()}`
 
     const [activeStep, setActiveStep] = useState(1)
-const [paymentTiming, setPaymentTiming] = useState('now')
+    const [paymentTiming, setPaymentTiming] = useState('now')
+    const [paymentMethod, setPaymentMethod] = useState('card')
 
     if (!stay) return <p>Loading...</p>
 
@@ -54,93 +55,143 @@ const [paymentTiming, setPaymentTiming] = useState('now')
             </header>
 
             <div className="booking-layout">
-              <div className="booking-steps">
-    <section className={`booking-step${activeStep === 1 ? ' active' : ''}`}>
-        <h2>1. Choose when to pay</h2>
+                <div className="booking-steps">
+                    <section className={`booking-step${activeStep === 1 ? ' active' : ''}`}>
+                        <h2>1. Choose when to pay</h2>
 
-        {activeStep === 1 && (
-            <div className="booking-step-content">
-                <label className="booking-payment-option">
-                    <span>Pay {formatPrice(totalPrice)} now</span>
+                        {activeStep === 1 && (
+                            <div className="booking-step-content">
+                                <label className="booking-payment-option">
+                                    <span>Pay {formatPrice(totalPrice)} now</span>
 
-                    <input
-                        type="radio"
-                        name="paymentTiming"
-                        value="now"
-                        checked={paymentTiming === 'now'}
-                        onChange={ev => setPaymentTiming(ev.target.value)}
-                    />
-                </label>
+                                    <input
+                                        type="radio"
+                                        name="paymentTiming"
+                                        value="now"
+                                        checked={paymentTiming === 'now'}
+                                        onChange={ev => setPaymentTiming(ev.target.value)}
+                                    />
+                                </label>
 
-                <label className="booking-payment-option">
-                    <span>
-                        <span className="booking-payment-label">
-                            Pay {formatPrice(0)} now
-                            <span className="booking-payment-badge">
-                                No interest
-                            </span>
-                        </span>
+                                <label className="booking-payment-option">
+                                    <span>
+                                        <span className="booking-payment-label">
+                                            Pay {formatPrice(0)} now
+                                            <span className="booking-payment-badge">
+                                                No interest
+                                            </span>
+                                        </span>
 
-                        <span className="booking-payment-note">
-                            Pay {formatPrice(totalPrice)} before your stay.
-                            No extra fees.
-                        </span>
-                    </span>
+                                        <span className="booking-payment-note">
+                                            Pay {formatPrice(totalPrice)} before your stay.
+                                            No extra fees.
+                                        </span>
+                                    </span>
 
-                    <input
-                        type="radio"
-                        name="paymentTiming"
-                        value="later"
-                        checked={paymentTiming === 'later'}
-                        onChange={ev => setPaymentTiming(ev.target.value)}
-                    />
-                </label>
+                                    <input
+                                        type="radio"
+                                        name="paymentTiming"
+                                        value="later"
+                                        checked={paymentTiming === 'later'}
+                                        onChange={ev => setPaymentTiming(ev.target.value)}
+                                    />
+                                </label>
 
-                <div className="booking-step-actions">
-                    <button
-                        type="button"
-                        className="booking-next-button"
-                        onClick={() => setActiveStep(2)}
-                    >
-                        Next
-                    </button>
+                                <div className="booking-step-actions">
+                                    <button
+                                        type="button"
+                                        className="booking-next-button"
+                                        onClick={() => setActiveStep(2)}
+                                    >
+                                        Next
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+                    </section>
+
+                    <section className={`booking-step${activeStep === 2 ? ' active' : ''}`}>
+                        <h2>2. Add a payment method</h2>
+
+                        {activeStep === 2 && (
+                            <div className="booking-step-content">
+                                <label className="booking-payment-option">
+                                    <span>Credit or debit card</span>
+
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="card"
+                                        checked={paymentMethod === 'card'}
+                                        onChange={ev => setPaymentMethod(ev.target.value)}
+                                    />
+                                </label>
+
+                                {paymentMethod === 'card' && (
+                                    <div className="booking-card-fields">
+                                        <div className="booking-card-number">
+                                            <div className="booking-demo-field">
+                                                1234 5678 9101 1121
+                                            </div>
+
+                                            <div className="booking-card-details">
+                                                <div className="booking-demo-field">
+                                                    12/27
+                                                </div>
+
+                                                <div className="booking-demo-field">
+                                                    123
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div className="booking-demo-field">
+                                            12345
+                                        </div>
+
+                                        <div className="booking-demo-field">
+                                            Israel
+                                        </div>
+                                    </div>
+                                )}
+
+                                <label className="booking-payment-option">
+                                    <span>Google Pay</span>
+
+                                    <input
+                                        type="radio"
+                                        name="paymentMethod"
+                                        value="googlePay"
+                                        checked={paymentMethod === 'googlePay'}
+                                        onChange={ev => setPaymentMethod(ev.target.value)}
+                                    />
+                                </label>
+
+                                <div className="booking-step-actions">
+                                    <button
+                                        type="button"
+                                        className="booking-next-button"
+                                        onClick={() => setActiveStep(3)}
+                                    >
+                                        Next
+                                    </button>
+                                </div>
+                            </div>
+                        )}
+                    </section>
+
+                    <section className={`booking-step${activeStep === 3 ? ' active' : ''}`}>
+                        <h2>3. Message the host</h2>
+
+                        {activeStep === 3 && (
+                            <div className="booking-step-content">
+                                <p>
+                                    Let {stay.host.fullname} know a little about your trip.
+                                </p>
+                            </div>
+                        )}
+                    </section>
                 </div>
-            </div>
-        )}
-    </section>
-
-    <section className={`booking-step${activeStep === 2 ? ' active' : ''}`}>
-        <h2>2. Add a payment method</h2>
-
-        {activeStep === 2 && (
-            <div className="booking-step-content">
-                <p>Credit or debit card</p>
-
-                <div className="booking-step-actions">
-                    <button
-                        type="button"
-                        className="booking-next-button"
-                        onClick={() => setActiveStep(3)}
-                    >
-                        Next
-                    </button>
-                </div>
-            </div>
-        )}
-    </section>
-
-    <section className={`booking-step${activeStep === 3 ? ' active' : ''}`}>
-        <h2>3. Message the host</h2>
-
-        {activeStep === 3 && (
-            <div className="booking-step-content">
-                <p>
-                    Let {stay.host.fullname} know a little about your trip.
-                </p>
-            </div>
-        )}
-    </section>
-</div>
 
                 <aside
                     className="booking-summary"

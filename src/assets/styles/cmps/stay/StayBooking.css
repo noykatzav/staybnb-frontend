@@ -251,3 +251,46 @@
     text-decoration: underline;
     text-underline-offset: 0.125rem;
 }
+
+.stay-booking .booking-card-fields {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 1rem;
+
+    & .booking-demo-field {
+        box-sizing: border-box;
+        inline-size: 100%;
+        min-inline-size: 0;
+        block-size: 3rem;
+        margin: 0;
+        padding-inline: 1rem;
+        border: 1px solid var(--clr-text-secondary);
+        border-radius: 0.75rem;
+        background: var(--clr-bg);
+        color: var(--clr-text-secondary);
+        font: inherit;
+        display: flex;
+        align-items: center;
+    }
+
+    & .booking-card-number {
+        overflow: hidden;
+        border: 1px solid var(--clr-text-secondary);
+        border-radius: 0.75rem;
+
+        & .booking-demo-field {
+            border: 0;
+            border-radius: 0;
+        }
+    }
+
+    & .booking-card-details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-block-start: 1px solid var(--clr-text-secondary);
+
+        & .booking-demo-field+.booking-demo-field {
+            border-inline-start: 1px solid var(--clr-text-secondary);
+        }
+    }
+}
