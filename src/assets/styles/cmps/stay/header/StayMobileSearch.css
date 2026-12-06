@@ -53,10 +53,6 @@
         min-height: 5.75rem;
         padding-inline: 1rem .75rem;
 
-        & .stay-categories {
-            grid-area: auto;
-        }
-
         & .btn-close {
             display: grid;
             place-items: center;

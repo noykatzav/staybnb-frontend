@@ -64,7 +64,6 @@
         &.list .header-content {
             grid-template-columns: minmax(0, 1fr) max-content minmax(0, 1fr);
             grid-template-rows: 6rem;
-            grid-template-areas: 'logo categories profile';
             align-content: start;
         }
 
