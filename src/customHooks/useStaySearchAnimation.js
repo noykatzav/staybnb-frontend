@@ -4,6 +4,7 @@ export function useStaySearchAnimation(activeField, isMobile, popoverTarget) {
     const searchFormRef = useRef(null)
     const pillRef = useRef(null)
     const popoverRef = useRef(null)
+    // Let the form expand before animating its pill and popover.
     const isOpeningFromCompactRef = useRef(false)
 
     useLayoutEffect(() => {
@@ -45,6 +46,7 @@ export function useStaySearchAnimation(activeField, isMobile, popoverTarget) {
 
         function onFormExpanded(ev) {
             if (ev.target !== form || ev.propertyName !== 'width') return
+            // Re-measure after the form reaches its full width, then animate future moves.
             positionPill()
             pill.getBoundingClientRect()
             isOpeningFromCompactRef.current = false
@@ -68,6 +70,7 @@ export function useStaySearchAnimation(activeField, isMobile, popoverTarget) {
 
         if (!activeField) {
             popover.classList.remove('visible')
+            // Keep the transition through fade-out before resetting the initial state.
             const timeout = setTimeout(() => popover.classList.remove('ready'), 200)
             return () => clearTimeout(timeout)
         }
@@ -76,6 +79,7 @@ export function useStaySearchAnimation(activeField, isMobile, popoverTarget) {
         if (!panel) return
 
         function positionPopover() {
+            // CSS transitions these measured dimensions between destination, dates, and guests.
             const formWidth = form.clientWidth
             popover.style.setProperty('--search-width', `${formWidth}px`)
             const width = panel.offsetWidth
@@ -96,6 +100,7 @@ export function useStaySearchAnimation(activeField, isMobile, popoverTarget) {
             popover.classList.add('visible')
             form.addEventListener('transitionend', onFormExpanded)
         } else if (!popover.classList.contains('ready')) {
+            // Commit the initial position before enabling the transition.
             popover.getBoundingClientRect()
             popover.classList.add('ready')
             frame = requestAnimationFrame(() => popover.classList.add('visible'))

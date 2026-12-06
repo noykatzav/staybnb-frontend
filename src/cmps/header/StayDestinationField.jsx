@@ -36,7 +36,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
         : DESTINATIONS).slice(0, 6)
 
     useEffect(() => {
-        if (isDestinationOpen) inputRef.current?.focus()
+        if (isDestinationOpen) inputRef.current?.focus({ preventScroll: true })
     }, [isDestinationOpen])
 
     useEffect(() => {
@@ -53,7 +53,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
     }, [isDestinationOpen, onCloseDestination])
 
     function onCloseWithFocus() {
-        inputRef.current?.focus()
+        inputRef.current?.focus({ preventScroll: true })
         onCloseDestination()
     }
 
@@ -64,7 +64,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
 
     function onClearDestination() {
         setDestination('')
-        inputRef.current?.focus()
+        inputRef.current?.focus({ preventScroll: true })
         onOpenDestination()
     }
 

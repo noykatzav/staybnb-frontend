@@ -21,10 +21,7 @@ export function StayHeader() {
     const [isMobile, setIsMobile] = useState(() =>
         !window.matchMedia(DESKTOP_QUERY).matches
     )
-    const [isScrolled, setIsScrolled] = useState(() =>
-        window.matchMedia(DESKTOP_QUERY).matches && window.scrollY > 1
-    )
-    const [expandedTarget, setExpandedTarget] = useState(null)
+    const [isScrolled, setIsScrolled] = useState(() => window.scrollY > 1)
 
     const filterBy = useMemo(() =>
         getFilterFromSearchParams(new URLSearchParams(search)),
@@ -36,7 +33,7 @@ export function StayHeader() {
     else if (isStayList) variant = 'list'
 
     const isCompact = isStayDetails || (isStayList && !!search) || isScrolled
-    const headerClasses = `${variant} ${isCompact ? 'compact' : 'expanded'}`
+    const headerClasses = `${variant} ${isCompact ? 'compact' : 'expanded'}${isScrolled ? ' scrolled' : ''}`
 
     useEffect(() => {
         const mediaQuery = window.matchMedia(DESKTOP_QUERY)
@@ -45,7 +42,7 @@ export function StayHeader() {
             const isDesktop = mediaQuery.matches
 
             setIsMobile(!isDesktop)
-            setIsScrolled(isDesktop && window.scrollY > 1)
+            setIsScrolled(window.scrollY > 1)
         }
 
         onUpdateHeader()
@@ -82,7 +79,6 @@ export function StayHeader() {
                                 filterBy={filterBy}
                                 onSearch={onSearch}
                                 isMobile={isMobile}
-                                expandedTarget={expandedTarget}
                             />
                             <StayCategories isMobile={isMobile} />
                         </>
@@ -95,9 +91,7 @@ export function StayHeader() {
             </header>
 
             {isStayPage && (
-                <div className={`stay-header-expanded full-main ${headerClasses}`}>
-                    <div ref={setExpandedTarget} className="search-content" />
-                </div>
+                <div className={`stay-header-expanded full-main ${headerClasses}`} />
             )}
         </>
     )

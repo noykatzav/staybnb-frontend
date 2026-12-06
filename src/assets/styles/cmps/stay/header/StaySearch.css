@@ -13,7 +13,7 @@
     box-shadow: 0 .5rem 1.5rem var(--header-shadow);
     transition: background-color .2s ease-in-out;
 
-    /* Sliding pill */
+    /* The hook sets the pill's position and width for the active field. */
     & .search-pill {
         position: absolute;
         inset-block: 0;
@@ -210,6 +210,7 @@
         display: none;
     }
 
+    /* One shell changes size and position as the active panel changes. */
     & .search-popover {
         position: absolute;
         inset-block-start: calc(100% + .75rem);
@@ -259,6 +260,7 @@
             }
         }
 
+        /* Enable movement only after the hook has measured the first panel. */
         &.ready {
             transition: width .5s ease, height .5s ease, transform .5s ease, opacity .2s ease;
         }
@@ -354,7 +356,7 @@
     background: color-mix(in srgb, var(--clr-text) 18%, transparent);
 }
 
-body:has(.stay-header-expanded.compact .stay-search.open) {
+body:has(.stay-header.compact .stay-search.open) {
     overflow: hidden;
 }
 

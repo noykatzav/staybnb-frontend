@@ -8,7 +8,7 @@ import { StayDestinationField } from './StayDestinationField'
 import { StayGuestField } from './StayGuestField'
 import { StayMobileSearch } from './StayMobileSearch'
 
-export function StaySearch({ filterBy, onSearch, isMobile = false, expandedTarget }) {
+export function StaySearch({ filterBy, onSearch, isMobile = false }) {
     const [filterToEdit, setFilterToEdit] = useState(() => structuredClone(filterBy))
     const [activeField, setActiveField] = useState(null)
     const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false)
@@ -227,7 +227,7 @@ export function StaySearch({ filterBy, onSearch, isMobile = false, expandedTarge
             <div className="search-backdrop" onPointerDown={ev => ev.stopPropagation()} onClick={() => onCloseField(activeField)} />,
             document.body
         )}
-        {expandedTarget && createPortal(searchForm, expandedTarget)}
+        {searchForm}
     </>
 }
 
@@ -243,5 +243,4 @@ StaySearch.propTypes = {
     }).isRequired,
     onSearch: PropTypes.func.isRequired,
     isMobile: PropTypes.bool,
-    expandedTarget: PropTypes.object,
 }
