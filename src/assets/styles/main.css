@@ -39,6 +39,7 @@
 @import url('./cmps/stay/StayDetailsNav.css');
 @import url('./cmps/review/ReviewsModal.css');
 @import url('./cmps/stay/StayBooking.css');
+@import url('./cmps/stay/BookingSummary.css');
 
 /* Shared components */
 @import "cmps/ImgUploader";

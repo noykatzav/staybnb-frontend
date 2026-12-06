@@ -1,10 +1,11 @@
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { useStay } from '../customHooks/useStay'
-import { getFilterFromSearchParams, getStayGuestLabel } from '../services/stay/stay-search.service'
-import { getNightCount, getStayDateLabel, getHostingDuration } from '../services/stay/util.service'
+import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
+import { getNightCount, getHostingDuration } from '../services/stay/util.service'
 import { useState } from 'react'
 import { addOrder } from '../store/actions/order.actions'
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
+import { BookingSummary } from '../cmps/BookingSummary'
 
 export function StayBooking() {
     const { stayId } = useParams()
@@ -15,12 +16,12 @@ export function StayBooking() {
     const nightCount = getNightCount(filterBy)
     const backTo = `/stay/${stayId}?${searchParams.toString()}`
 
-    const [activeStep, setActiveStep] = useState(1)
     const [paymentTiming, setPaymentTiming] = useState('now')
     const [paymentMethod, setPaymentMethod] = useState('card')
     const [messageToHost, setMessageToHost] = useState('')
     const [isSavingOrder, setIsSavingOrder] = useState(false)
     const [savedOrder, setSavedOrder] = useState(null)
+    const [activeStep, setActiveStep] = useState(3)
 
     if (!stay) return <p>Loading...</p>
 
@@ -113,8 +114,37 @@ export function StayBooking() {
 
             <div className="booking-layout">
                 <div className="booking-steps">
+
                     <section className={`booking-step${activeStep === 1 ? ' active' : ''}`}>
-                        <h2>1. Choose when to pay</h2>
+                        <div className="booking-step-heading">
+                            <div className="booking-step-description">
+                                <h2>1. Choose when to pay</h2>
+
+                                {activeStep !== 1 && (
+                                    <p className="booking-step-summary">
+                                        {paymentTiming === 'now'
+                                            ? `Pay ${formatPrice(totalPrice)} now`
+                                            : `Pay ${formatPrice(0)} now · ${formatPrice(totalPrice)} before your stay`}
+                                    </p>
+                                )}
+                            </div>
+
+                            {activeStep !== 1 && (
+                                <button
+                                    type="button"
+                                    className="booking-change-button"
+                                    onClick={() => setActiveStep(1)}
+                                >
+                                    Change
+                                </button>
+                            )}
+                        </div>
+
+                        {activeStep !== 1 && (
+                            <p className="booking-step-summary">
+                                {paymentTiming === 'now' ? 'Pay now' : 'Pay before your stay'}
+                            </p>
+                        )}
 
                         {activeStep === 1 && (
                             <div className="booking-step-content">
@@ -158,9 +188,9 @@ export function StayBooking() {
                                     <button
                                         type="button"
                                         className="booking-next-button"
-                                        onClick={() => setActiveStep(2)}
+                                        onClick={() => setActiveStep(null)}
                                     >
-                                        Next
+                                        Done
                                     </button>
                                 </div>
                             </div>
@@ -168,7 +198,29 @@ export function StayBooking() {
                     </section>
 
                     <section className={`booking-step${activeStep === 2 ? ' active' : ''}`}>
-                        <h2>2. Add a payment method</h2>
+                        <div className="booking-step-heading">
+                            <div className="booking-step-description">
+                                <h2>2. Add a payment method</h2>
+
+                                {activeStep !== 2 && (
+                                    <p className="booking-step-summary">
+                                        {paymentMethod === 'card'
+                                            ? 'Credit or debit card'
+                                            : 'Google Pay'}
+                                    </p>
+                                )}
+                            </div>
+
+                            {activeStep !== 2 && (
+                                <button
+                                    type="button"
+                                    className="booking-change-button"
+                                    onClick={() => setActiveStep(2)}
+                                >
+                                    Change
+                                </button>
+                            )}
+                        </div>
 
                         {activeStep === 2 && (
                             <div className="booking-step-content">
@@ -201,14 +253,6 @@ export function StayBooking() {
                                                 </div>
                                             </div>
                                         </div>
-
-                                        <div className="booking-demo-field">
-                                            12345
-                                        </div>
-
-                                        <div className="booking-demo-field">
-                                            Israel
-                                        </div>
                                     </div>
                                 )}
 
@@ -228,17 +272,36 @@ export function StayBooking() {
                                     <button
                                         type="button"
                                         className="booking-next-button"
-                                        onClick={() => setActiveStep(3)}
+                                        onClick={() => setActiveStep(null)}
                                     >
-                                        Next
+                                        Done
                                     </button>
                                 </div>
                             </div>
                         )}
                     </section>
 
-                    <section className={`booking-step${activeStep === 3 ? ' active' : ''}`}>
-                        <h2>3. Message the host</h2>
+                    <section className={`booking-step${activeStep === 3 ? ' active' : ''}`}>                        <div className="booking-step-heading">
+                        <div className="booking-step-description">
+                            <h2>3. Message the host</h2>
+
+                            {activeStep !== 3 && (
+                                <p className="booking-step-summary booking-message-preview">
+                                    {messageToHost.trim() || 'No message added'}
+                                </p>
+                            )}
+                        </div>
+
+                        {activeStep !== 3 && (
+                            <button
+                                type="button"
+                                className="booking-change-button"
+                                onClick={() => setActiveStep(3)}
+                            >
+                                Change
+                            </button>
+                        )}
+                    </div>
 
                         {activeStep === 3 && (
                             <div className="booking-step-content">
@@ -274,7 +337,7 @@ export function StayBooking() {
                                     <button
                                         type="button"
                                         className="booking-next-button"
-                                        onClick={() => setActiveStep(4)}
+                                        onClick={() => setActiveStep(null)}
                                     >
                                         Done
                                     </button>
@@ -283,59 +346,31 @@ export function StayBooking() {
                         )}
                     </section>
 
-                    {activeStep === 4 && (
-                        <button
-                            type="button"
-                            className="booking-confirm-button"
-                            onClick={onConfirmBooking}
-                            disabled={isSavingOrder || Boolean(savedOrder)}
-                        >
-                            Confirm
-                        </button>
-                    )}
-                </div>
+                    <button
+                        type="button"
+                        className="booking-confirm-button"
+                        onClick={onConfirmBooking}
+                        disabled={isSavingOrder || Boolean(savedOrder)}
+                    >
+                        Confirm
+                    </button>
 
+                </div>
                 <aside
                     className="booking-summary"
                     aria-label="Reservation summary"
                 >
-                    <div className="booking-stay">
-                        <img src={stay.imgUrls[0]} alt={stay.name} />
-
-                        <div>
-                            <h2>{stay.name}</h2>
-                            <p>{stay.type} in {stay.loc.city}</p>
-                        </div>
-                    </div>
-
-                    <div className="booking-summary-section">
-                        <h3>Dates</h3>
-                        <p>{getStayDateLabel(filterBy)}</p>
-                    </div>
-
-                    <div className="booking-summary-section">
-                        <h3>Guests</h3>
-                        <p>{getStayGuestLabel(filterBy)}</p>
-                    </div>
-
-                    <div className="booking-summary-section">
-                        <h3>Price details</h3>
-
-                        <div className="booking-price-row">
-                            <span>
-                                {nightCount} {nightCount === 1 ? 'night' : 'nights'}
-                                {' × '}
-                                {formatPrice(stay.price)}
-                            </span>
-
-                            <span>{formatPrice(totalPrice)}</span>
-                        </div>
-                    </div>
-
-                    <div className="booking-total booking-price-row">
-                        <span>Total <span className="booking-currency">ILS</span></span>
-                        <span>{formatPrice(totalPrice)}</span>
-                    </div>
+                    <BookingSummary
+                        stay={{
+                            name: stay.name,
+                            imgUrl: stay.imgUrls[0],
+                            price: stay.price,
+                        }}
+                        dateRange={filterBy}
+                        guests={filterBy}
+                        nightCount={nightCount}
+                        totalPrice={totalPrice}
+                    />
                 </aside>
             </div>
         </section>
