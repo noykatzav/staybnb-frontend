@@ -45,6 +45,58 @@
     }
 }
 
+.stay-header.hosting {
+    & .header-content {
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    }
+
+    & .host-navigation {
+        display: grid;
+        grid-template-columns: repeat(2, max-content);
+        align-items: center;
+        gap: 2rem;
+
+        & a {
+            padding-block: .5rem;
+            border-block-end: 2px solid transparent;
+
+            color: var(--clr-text-secondary);
+            font-weight: 500;
+            white-space: nowrap;
+
+            &.active {
+                border-block-end-color: var(--clr-text);
+                color: var(--clr-text);
+            }
+        }
+    }
+}
+
+@media (width < 750px) {
+    .stay-header.hosting {
+        & .header-content {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) auto;
+            gap: .75rem;
+
+            padding-block: .75rem;
+        }
+
+        & .host-navigation {
+            grid-column: 1 / -1;
+            grid-row: 2;
+            justify-content: center;
+
+            width: 100%;
+        }
+
+        & .stay-profile {
+            grid-column: 2;
+            grid-row: 1;
+        }
+    }
+}
+
 .stay-header :where(form.stay-search) button {
     background: transparent;
 

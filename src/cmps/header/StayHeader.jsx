@@ -17,6 +17,7 @@ export function StayHeader() {
     const isStayList = !!useMatch('/stay')
     const isStayDetails = !!useMatch('/stay/:stayId')
     const isStayPage = isStayList || isStayDetails
+    const isHosting = pathname.startsWith('/hosting')
 
     const [isMobile, setIsMobile] = useState(() =>
         !window.matchMedia(DESKTOP_QUERY).matches
@@ -61,7 +62,7 @@ export function StayHeader() {
 
     return (
         <>
-            <header className={`stay-header full-main${isStayPage ? headerClasses : ''}`}>
+            <header className={`stay-header full-main${isStayPage ? headerClasses : ''}${isHosting ? ' hosting' : ''}`}>
                 <div className="header-content">
                     <NavLink to="/stay" className="logo" aria-label="Stays homepage">
                         <img src="/icons/airbnb-mark.svg" alt="" />
@@ -77,6 +78,13 @@ export function StayHeader() {
                             />
                             <StayCategories isMobile={isMobile} />
                         </>
+                    )}
+
+                    {isHosting && (
+                        <nav className="host-navigation" aria-label="Hosting">
+                            <NavLink to="/hosting" end>Reservations</NavLink>
+                            <NavLink to="/hosting/listings">Listings</NavLink>
+                        </nav>
                     )}
 
                     <StayProfile />

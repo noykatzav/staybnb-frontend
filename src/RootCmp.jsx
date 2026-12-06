@@ -13,6 +13,8 @@ import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 import { HostIndex } from './pages/HostIndex'
+import { HostListings } from './pages/HostListings'
+import { HostListingEdit } from './pages/HostListingEdit'
 
 
 export function RootCmp() {
@@ -36,6 +38,8 @@ export function RootCmp() {
                     <Route path="chat" element={<Chat />} />
                     <Route path="admin" element={<AdminIndex />} />
                     <Route path="hosting" element={<HostIndex />} />
+                    <Route path="hosting/listings" element={<HostListings />} />
+                    <Route path="hosting/listings/:stayId" element={<HostListingEdit />} />
                     <Route path="auth" element={<LoginSignup />}>
                         <Route path="login" element={<Login />} />
                         <Route path="signup" element={<Signup />} />
