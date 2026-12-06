@@ -44,6 +44,16 @@ export function StayGuestField({ guests, setGuests, isGuestsOpen, onCloseGuests,
         triggerRef.current?.focus()
     }
 
+    function onGuestsKeyDown(ev) {
+        if (ev.key !== 'Escape' || !isGuestsOpen) return
+        ev.stopPropagation()
+        onCloseWithFocus()
+    }
+
+    function onClearGuests() {
+        setGuests({ adults: 0, children: 0, infants: 0, pets: 0 })
+    }
+
     const panel = <div id={panelId} className="guest-panel" role="dialog" aria-label="Choose guests">
         {GUEST_ROWS.map(({ key, label, hint }) => {
             const isDecrementDisabled = guests[key] === 0 || (key === 'adults' && guests.adults === 1 && guests.children > 0)
@@ -70,11 +80,7 @@ export function StayGuestField({ guests, setGuests, isGuestsOpen, onCloseGuests,
         <div
             ref={fieldRef}
             className={`stay-guest-field${isGuestsOpen ? ' active' : ''}${hasGuests ? ' selected' : ''}`}
-            onKeyDown={ev => {
-                if (ev.key !== 'Escape' || !isGuestsOpen) return
-                ev.stopPropagation()
-                onCloseWithFocus()
-            }}
+            onKeyDown={onGuestsKeyDown}
         >
             <button
                 ref={triggerRef}
@@ -91,7 +97,7 @@ export function StayGuestField({ guests, setGuests, isGuestsOpen, onCloseGuests,
             {hasGuests && isGuestsOpen && (
                 <StayClearButton
                     label="Clear guests"
-                    onClick={() => setGuests({ adults: 0, children: 0, infants: 0, pets: 0 })}
+                    onClick={onClearGuests}
                 />
             )}
             {isMobile && isGuestsOpen && panel}

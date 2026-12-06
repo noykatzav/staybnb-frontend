@@ -74,13 +74,9 @@ export function StaySearch({ filterBy, onSearch, isMobile = false }) {
         setActiveField(field)
     }
 
-    function onOpenCompactField(field) {
-        onOpenFromCompact()
-        onOpenField(field)
-    }
-
     function onClickCompactField(ev) {
-        onOpenCompactField(ev.currentTarget.dataset.field)
+        onOpenFromCompact()
+        onOpenField(ev.currentTarget.dataset.field)
     }
 
     function onCloseField(field) {

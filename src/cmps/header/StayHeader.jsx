@@ -28,9 +28,7 @@ export function StayHeader() {
         [search]
     )
 
-    let variant = 'default'
-    if (isStayPage) variant = 'list'
-
+    const variant = isStayPage ? 'list' : 'default'
     const isCompact = isStayDetails || (isStayList && !!search) || isScrolled
     const headerClasses = `${variant} ${isCompact ? 'compact' : 'expanded'}${isScrolled ? ' scrolled' : ''}${isStayDetails ? ' detail-page' : ''}`
 

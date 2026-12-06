@@ -68,6 +68,18 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
         onOpenDestination()
     }
 
+    function onDestinationKeyDown(ev) {
+        if (ev.key !== 'Escape' || !isDestinationOpen) return
+        ev.preventDefault()
+        ev.stopPropagation()
+        onCloseWithFocus()
+    }
+
+    function onChangeDestination(ev) {
+        setDestination(ev.target.value)
+        onOpenDestination()
+    }
+
     const panel = (
         <div id={panelId} className="destination-panel" role="region" aria-label="Suggested destinations">
             <h3>Suggested destinations</h3>
@@ -93,12 +105,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
         <div
             ref={fieldRef}
             className={`stay-destination-field${isDestinationOpen ? ' active' : ''}`}
-            onKeyDown={ev => {
-                if (ev.key !== 'Escape' || !isDestinationOpen) return
-                ev.preventDefault()
-                ev.stopPropagation()
-                onCloseWithFocus()
-            }}
+            onKeyDown={onDestinationKeyDown}
         >
             <label className={`destination${destination && isDestinationOpen ? ' selected' : ''}`}>
                 <span>Where</span>
@@ -107,10 +114,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
                     type="search"
                     name="destination"
                     value={destination}
-                    onChange={ev => {
-                        setDestination(ev.target.value)
-                        onOpenDestination()
-                    }}
+                    onChange={onChangeDestination}
                     onFocus={onOpenDestination}
                     onClick={onOpenDestination}
                     placeholder="Search destinations"

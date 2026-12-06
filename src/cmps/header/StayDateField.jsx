@@ -36,6 +36,12 @@ export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenC
         triggerRef.current?.focus()
     }
 
+    function onDateFieldKeyDown(ev) {
+        if (ev.key !== 'Escape' || !isCalendarOpen) return
+        ev.stopPropagation()
+        onCloseWithFocus()
+    }
+
     const dateLabel = getStayDateLabel(dateRange)
     const panel = <div ref={calendarRef} id={calendarId} className="calendar-panel">
         <StayCalendar dateRange={dateRange} onSelectDateRange={setDateRange} onCloseCalendar={onCloseWithFocus} isActive={isCalendarOpen} />
@@ -46,12 +52,7 @@ export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenC
             <div
                 ref={datesRef}
                 className={`date-field${isCalendarOpen ? ' active' : ''}${dateRange.checkIn ? ' selected' : ''}`}
-                onKeyDown={ev => {
-                    if (ev.key === 'Escape' && isCalendarOpen) {
-                        ev.stopPropagation()
-                        onCloseWithFocus()
-                    }
-                }}
+                onKeyDown={onDateFieldKeyDown}
             >
                 <button
                     ref={triggerRef}
