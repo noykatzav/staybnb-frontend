@@ -66,4 +66,12 @@ StayPreview.propTypes = {
         price: PropTypes.number.isRequired,
         reviews: PropTypes.arrayOf(PropTypes.shape({ rate: PropTypes.number })),
     }).isRequired,
+    filterBy: PropTypes.shape({
+        checkIn: PropTypes.string.isRequired,
+        checkOut: PropTypes.string.isRequired,
+    }).isRequired,
+    effectiveFilterBy: PropTypes.shape({
+        checkIn: PropTypes.string.isRequired,
+        checkOut: PropTypes.string.isRequired,
+    }).isRequired,
 }

@@ -41,6 +41,9 @@ export function StayList({ stays, filterBy, effectiveFilterBy }) {
 
 StayList.propTypes = {
     stays: PropTypes.arrayOf(PropTypes.shape({ _id: PropTypes.string.isRequired })).isRequired,
-    onRemoveStay: PropTypes.func.isRequired,
-    onUpdateStay: PropTypes.func.isRequired,
+    filterBy: PropTypes.shape({ destination: PropTypes.string.isRequired }).isRequired,
+    effectiveFilterBy: PropTypes.shape({
+        checkIn: PropTypes.string.isRequired,
+        checkOut: PropTypes.string.isRequired,
+    }).isRequired,
 }
