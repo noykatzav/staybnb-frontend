@@ -1,7 +1,4 @@
 .stay-details {
-    inline-size: calc(100% - 48px);
-    max-inline-size: 1120px;
-    margin-inline: auto;
     padding-block: 24px;
 }
 

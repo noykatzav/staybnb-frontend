@@ -1,14 +1,16 @@
 
 .main-container {
+    --main-gutter: 24px;
+
     display: grid;
-    grid-template-columns: 24px 1fr 24px;
+    grid-template-columns: var(--main-gutter) 1fr var(--main-gutter);
 
     @media (width > 950px) {
-        grid-template-columns: 32px 1fr 32px;
+        --main-gutter: 32px;
     }
 
     @media (width > 1127px) {
-        grid-template-columns: 48px 1fr 48px;
+        --main-gutter: 48px;
     }
 
     >* {
@@ -22,6 +24,26 @@
             grid-column: 1 / -1;
             display: grid;
             grid-template-columns: subgrid;
+        }
+
+        &.details-container {
+            --details-gutter: 24px;
+
+            display: grid;
+            grid-template-columns: var(--details-gutter) minmax(0, 1fr) var(--details-gutter);
+
+            @media (width > 750px) {
+                --details-gutter: 40px;
+            }
+
+            @media (width > 1127px) {
+                --details-gutter: 80px;
+            }
+
+            > * {
+                grid-column: 2;
+                min-inline-size: 0;
+            }
         }
     }
 }

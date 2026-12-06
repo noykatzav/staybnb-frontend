@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router'
+import { Routes, Route, Navigate, useMatch } from 'react-router'
 
 import { AboutUs, AboutTeam, AboutVision } from './pages/AboutUs'
 import { StayIndex } from './pages/StayIndex.jsx'
@@ -16,12 +16,14 @@ import { HostIndex } from './pages/HostIndex'
 
 
 export function RootCmp() {
+    const isStayDetails = !!useMatch('/stay/:stayId')
+
     return (
         <div className="main-container">
             <StayHeader />
             <UserMsg />
 
-            <main>
+            <main className={isStayDetails ? 'details-container full' : ''}>
                 <Routes>
                     <Route path="/" element={<Navigate to="/stay" replace />} />
                     <Route path="about" element={<AboutUs />}>
