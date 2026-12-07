@@ -1,4 +1,3 @@
-
 .main-container {
     --main-gutter: 24px;
 
@@ -31,6 +30,7 @@
 
             display: grid;
             grid-template-columns: var(--details-gutter) minmax(0, 1fr) var(--details-gutter);
+            place-items: center;
 
             @media (width > 750px) {
                 --details-gutter: 40px;
@@ -40,7 +40,7 @@
                 --details-gutter: 80px;
             }
 
-            > * {
+            >* {
                 grid-column: 2;
                 min-inline-size: 0;
             }
