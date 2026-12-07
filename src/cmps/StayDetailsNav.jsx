@@ -38,7 +38,7 @@ export function StayDetailsNav({
                                 className={`details-nav-price${hasDates ? ' has-dates' : ''}`}
                             >
                                 {hasDates
-                                    ? `$${totalPrice.toLocaleString('en-US')} total`
+                                    ? `₪${totalPrice.toLocaleString('en-US')} total`
                                     : 'Add dates for prices'}
                             </span>
 
