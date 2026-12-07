@@ -22,8 +22,8 @@ export function StayList({ stays, filterBy, effectiveFilterBy }) {
             ? 'Over 1,000 homes'
             : `${count} homes`
     }
-    
-    return <section className={`stay-list-container ${isEmpty ? 'browse' : 'results'}`}>
+
+    return <section className={`stay-list-container results`}> {/* ${isEmpty ? 'browse' : 'results'} */}
         <h2 className="stay-list-title"> { getStayListTitle() } </h2>
 
         <ul className="stay-list">
