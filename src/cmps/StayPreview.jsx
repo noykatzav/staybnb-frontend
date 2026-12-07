@@ -5,9 +5,17 @@ import { Link, useLocation } from 'react-router-dom'
 import { getStayDateLabel } from '../services/stay/util.service'
 import { getStayDuration } from '../services/stay/util.service'
 
-export function StayPreview({ stay, filterBy, effectiveFilterBy}) {
+export function StayPreview({ stay, filterBy, effectiveFilterBy }) {
     const { search } = useLocation()
-    
+    const detailsParams = new URLSearchParams(search)
+
+    if (effectiveFilterBy.checkIn && effectiveFilterBy.checkOut) {
+        detailsParams.set('checkIn', effectiveFilterBy.checkIn)
+        detailsParams.set('checkOut', effectiveFilterBy.checkOut)
+    }
+
+    const detailsSearch = detailsParams.toString()
+
     const defaultCheckIn = filterBy.checkIn ? null : effectiveFilterBy.checkIn
     const defaultCheckOut = filterBy.checkOut ? null : effectiveFilterBy.checkOut
     const stayDuration = getStayDuration(effectiveFilterBy)
@@ -19,36 +27,36 @@ export function StayPreview({ stay, filterBy, effectiveFilterBy}) {
     var formattedRating = Number(avgRating.toFixed(2)).toString()
     formattedRating = formattedRating.includes('.') ? formattedRating : `${formattedRating}.0`
 
-    return <Link to={`/stay/${stay._id}${search}`} className="stay-preview">
-                <StayCarousel imgUrls={stay.imgUrls} />
-                <h1 className="stay-preview-location">{`${stay.type} in ${stay.loc.city}`}</h1>
-                <p className="stay-preview-rating">
-                    { reviewsCnt > 0 && (
-                        <span>
-                            <img className="stay-rating-icon" src="/icons/star.svg" alt="" />
-                            {`${formattedRating} (${reviewsCnt})`}
-                            </span>
-                    )}
-                </p>
-                <p className="stay-preview-name">{stay.name}</p>
-                <p className="stay-preview-capacity">
-                    { stay.bedrooms && (<span>{`${stay.bedrooms} ${stay.bedrooms === 1 ? 'bedroom' : 'bedrooms'}`}</span>) }
-                    { stay.beds && (<span>{` · ${stay.beds} ${stay.beds === 1 ? 'bed' : 'beds'}`}</span>) }
-                    { stay.bathrooms && (<span>{` · ${stay.bathrooms} ${stay.bathrooms === 1 ? 'bath' : 'baths'}`}</span>) }
-                </p>
-                {defaultCheckIn && defaultCheckOut && (
-                    <p className="stay-preview-dates">
-                        {getStayDateLabel(effectiveFilterBy)}
-                    </p>
-                )}
-                <p className="stay-preview-price">
-                    {
-                        stayDuration > 0 
-                            ? (<>₪<span>{(stay.price * stayDuration).toLocaleString()}</span> total</>) 
-                            : (<>₪<span>{stay.price.toLocaleString()}</span> per night</>)
-                    }
-                </p>
-        </Link>
+    return <Link to={`/stay/${stay._id}${detailsSearch ? `?${detailsSearch}` : ''}`} className="stay-preview">
+        <StayCarousel imgUrls={stay.imgUrls} />
+        <h1 className="stay-preview-location">{`${stay.type} in ${stay.loc.city}`}</h1>
+        <p className="stay-preview-rating">
+            {reviewsCnt > 0 && (
+                <span>
+                    <img className="stay-rating-icon" src="/icons/star.svg" alt="" />
+                    {`${formattedRating} (${reviewsCnt})`}
+                </span>
+            )}
+        </p>
+        <p className="stay-preview-name">{stay.name}</p>
+        <p className="stay-preview-capacity">
+            {stay.bedrooms && (<span>{`${stay.bedrooms} ${stay.bedrooms === 1 ? 'bedroom' : 'bedrooms'}`}</span>)}
+            {stay.beds && (<span>{` · ${stay.beds} ${stay.beds === 1 ? 'bed' : 'beds'}`}</span>)}
+            {stay.bathrooms && (<span>{` · ${stay.bathrooms} ${stay.bathrooms === 1 ? 'bath' : 'baths'}`}</span>)}
+        </p>
+        {defaultCheckIn && defaultCheckOut && (
+            <p className="stay-preview-dates">
+                {getStayDateLabel(effectiveFilterBy)}
+            </p>
+        )}
+        <p className="stay-preview-price">
+            {
+                stayDuration > 0
+                    ? (<>₪<span>{(stay.price * stayDuration).toLocaleString()}</span> total</>)
+                    : (<>₪<span>{stay.price.toLocaleString()}</span> per night</>)
+            }
+        </p>
+    </Link>
 }
 
 StayPreview.propTypes = {
