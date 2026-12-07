@@ -1,15 +1,17 @@
-import { Link, useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams, useNavigate } from 'react-router-dom'
 import { useStay } from '../customHooks/useStay'
 import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
 import { getNightCount, getHostingDuration } from '../services/stay/util.service'
 import { useState } from 'react'
 import { addOrder } from '../store/actions/order.actions'
-import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
+import { showErrorMsg } from '../services/event-bus.service'
 import { BookingSummary } from '../cmps/BookingSummary'
+import { BookingSuccessModal } from '../cmps/BookingSuccessModal'
 
 export function StayBooking() {
     const { stayId } = useParams()
     const [searchParams] = useSearchParams()
+    const navigate = useNavigate()
     const stay = useStay(stayId)
 
     const filterBy = getFilterFromSearchParams(searchParams)
@@ -90,12 +92,15 @@ export function StayBooking() {
             const order = await addOrder(orderToAdd)
 
             setSavedOrder(order)
-            showSuccessMsg('Reservation request sent')
         } catch (err) {
             showErrorMsg(err.message || 'Cannot create order')
         } finally {
             setIsSavingOrder(false)
         }
+    }
+
+    function onGoToTrips() {
+        navigate('/trips', { replace: true })
     }
 
     return (
@@ -373,6 +378,13 @@ export function StayBooking() {
                     />
                 </aside>
             </div>
+            
+            {savedOrder && (
+                <BookingSuccessModal
+                    order={savedOrder}
+                    onGoToTrips={onGoToTrips}
+                />
+            )}
         </section>
     )
 }

@@ -1,0 +1,31 @@
+.booking-success {
+    & .booking-success-message {
+        margin: 0 0 1.5rem;
+        color: var(--clr-text-secondary);
+        line-height: 1.5;
+    }
+
+    & .booking-trips-button {
+        display: block;
+        margin: 1.5rem 0 0;
+        padding: 0.625rem 1.5rem;
+        border: 0;
+        border-radius: 0.5rem;
+        background: linear-gradient(
+            90deg,
+            var(--clr-search-start),
+            var(--clr-search-end)
+        );
+        color: var(--clr-bg);
+        font: inherit;
+        font-weight: 600;
+        font-size: 1rem;
+        line-height: 1.25rem;
+        cursor: pointer;
+        inline-size: fit-content;
+    }
+}
+
+.modal:has(.booking-success) > .modal-title {
+    text-align: start;
+}
