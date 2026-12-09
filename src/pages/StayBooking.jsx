@@ -131,7 +131,7 @@ export function StayBooking() {
                                     <p className="booking-step-summary">
                                         {paymentTiming === 'now'
                                             ? `Pay ${formatPrice(totalPrice)} now`
-                                            : `Pay ${formatPrice(0)} now · ${formatPrice(totalPrice)} before your stay`}
+                                            : `Pay ${formatPrice(0)} now · ${formatPrice(totalPrice)} will be charged before your stay`}
                                     </p>
                                 )}
                             </div>
@@ -146,12 +146,6 @@ export function StayBooking() {
                                 </button>
                             )}
                         </div>
-
-                        {activeStep !== 1 && (
-                            <p className="booking-step-summary">
-                                {paymentTiming === 'now' ? 'Pay now' : 'Pay before your stay'}
-                            </p>
-                        )}
 
                         {activeStep === 1 && (
                             <div className="booking-step-content">
