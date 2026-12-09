@@ -11,9 +11,11 @@ import { ReviewList } from '../cmps/ReviewList'
 import { StayDetailsNav } from '../cmps/StayDetailsNav'
 import { ReviewsModal } from '../cmps/ReviewsModal'
 import { useStay } from '../customHooks/useStay'
+import { useScrollToTop } from '../customHooks/useScrollToTop'
 
 export function StayDetails() {
     const { stayId } = useParams()
+    useScrollToTop(stayId)
     const [searchParams, setSearchParams] = useSearchParams()
     const filterBy = getFilterFromSearchParams(searchParams)
     const navigate = useNavigate()
@@ -93,14 +95,6 @@ export function StayDetails() {
 
         return () => observer.disconnect()
     }, [stay?._id, stayId])
-
-    useEffect(() => {
-        window.scrollTo({
-            top: 0,
-            left: 0,
-            behavior: 'instant',
-        })
-    }, [stayId])
 
     function onUpdateDateRange(nextDateRange) {
         setSearchParams(currentParams => {

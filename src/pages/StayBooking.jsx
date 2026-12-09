@@ -7,9 +7,11 @@ import { addOrder } from '../store/actions/order.actions'
 import { showErrorMsg } from '../services/event-bus.service'
 import { BookingSummary } from '../cmps/BookingSummary'
 import { BookingSuccessModal } from '../cmps/BookingSuccessModal'
+import { useScrollToTop } from '../customHooks/useScrollToTop'
 
 export function StayBooking() {
     const { stayId } = useParams()
+    useScrollToTop(stayId)
     const [searchParams] = useSearchParams()
     const navigate = useNavigate()
     const stay = useStay(stayId)
