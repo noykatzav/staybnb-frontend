@@ -39,22 +39,46 @@
     margin: 0;
     font-size: 2rem;
     font-weight: 600;
+
+    @media (width < 46.5rem) {
+        font-size: 1.5rem;
+    }
 }
 
-.stay-booking .booking-back {
-    position: absolute;
-    inset-inline-start: -4rem;
-    display: grid;
-    place-items: center;
-    inline-size: 2.75rem;
-    block-size: 2.75rem;
-    border-radius: 50%;
-    background: var(--clr-bg--2);
-}
+.stay-booking {
+    & .booking-back-anchor {
+        position: sticky;
+        inset-block-start: 1.5rem;
+        block-size: 0;
+        z-index: 10;
+    }
 
-.stay-booking .booking-back img {
-    inline-size: 1rem;
-    block-size: 1rem;
+    & .booking-back {
+        position: absolute;
+        inset-block-start: 0;
+        inset-inline-start: -4rem;
+        display: grid;
+        place-items: center;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        border-radius: 50%;
+        background: var(--clr-bg--2);
+
+        & img {
+            inline-size: 1rem;
+            block-size: 1rem;
+        }
+    }
+
+    @media (width < 80rem) {
+        & .booking-back {
+            inset-inline-start: 0;
+        }
+
+        & .booking-heading {
+            padding-inline-start: 3.75rem;
+        }
+    }
 }
 
 .stay-booking .booking-steps {
@@ -85,22 +109,8 @@
     box-sizing: border-box;
 }
 
-@media (width < 80rem) {
-    .stay-booking .booking-back {
-        position: static;
-        flex-shrink: 0;
-        margin-inline-end: 1rem;
-    }
-}
-
-@media (width < 46.5rem) {
-
-    .stay-booking .booking-heading h1 {
-        font-size: 1.5rem;
-    }
-}
-
 .stay-booking .booking-step.active {
+    border-color: transparent;
     box-shadow: 0 0.125rem 0.5rem color-mix(in srgb, var(--clr-text) 15%, transparent);
 }
 
@@ -280,11 +290,9 @@
     padding: 0.625rem 1.5rem;
     border: 0;
     border-radius: 0.5rem;
-    background: linear-gradient(
-        90deg,
-        var(--clr-search-start),
-        var(--clr-search-end)
-    );
+    background: linear-gradient(90deg,
+            var(--clr-search-start),
+            var(--clr-search-end));
     color: var(--clr-bg);
     font-family: inherit;
     font-size: 1rem;
@@ -323,7 +331,7 @@
     line-height: 1rem;
     text-decoration: none;
     cursor: pointer;
-    font-weight:500;
+    font-weight: 500;
 }
 
 .stay-booking .booking-step-summary {
@@ -331,7 +339,7 @@
     color: var(--clr-text-secondary);
     font-size: 0.875rem;
     font-weight: 400;
-      line-height: 1.25rem;
+    line-height: 1.25rem;
 }
 
 .stay-booking .booking-message-preview {

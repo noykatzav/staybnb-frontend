@@ -107,7 +107,7 @@ export function StayBooking() {
 
     return (
         <section className="stay-booking">
-            <header className="booking-heading">
+            <div className="booking-back-anchor">
                 <Link
                     to={backTo}
                     className="booking-back"
@@ -115,7 +115,9 @@ export function StayBooking() {
                 >
                     <img src="/icons/arrow-left.svg" alt="" />
                 </Link>
+            </div>
 
+            <header className="booking-heading">
                 <h1>Request to book</h1>
             </header>
 
@@ -374,7 +376,7 @@ export function StayBooking() {
                     />
                 </aside>
             </div>
-            
+
             {savedOrder && (
                 <BookingSuccessModal
                     order={savedOrder}

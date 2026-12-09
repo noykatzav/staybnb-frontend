@@ -6,7 +6,8 @@
     inset-block-start: 0;
     z-index: 2;
 
-    &.details {
+    &.details,
+    .main-container:has(.stay-booking)>& {
         position: relative;
     }
 
@@ -137,6 +138,7 @@
 
     /* 744px–864px at a 16px browser font size */
     @media (min-width: 46.5rem) and (max-width: 54rem) {
+
         &.list .logo span,
         &.details .logo span {
             display: none;
