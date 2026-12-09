@@ -9,7 +9,7 @@ const GUEST_ROWS = [
     { key: 'pets', label: 'Pets', hint: 'Bringing a pet?' },
 ]
 
-export function StayGuestField({ guests, setGuests, isGuestsOpen, onCloseGuests, onToggleGuests }) {
+export function StayGuestField({ guests, setGuests, isGuestsOpen, onCloseGuests, onToggleGuests, minAdults = 0, }) {
     const fieldRef = useRef(null)
     const triggerRef = useRef(null)
     const panelId = useId()
@@ -34,7 +34,13 @@ export function StayGuestField({ guests, setGuests, isGuestsOpen, onCloseGuests,
     }, [isGuestsOpen, onCloseGuests])
 
     function onChangeGuest(key, change) {
-        setGuests(current => changeGuestCount(current, key, change))
+        setGuests(current => {
+            const nextGuests = changeGuestCount(current, key, change)
+
+            if (nextGuests.adults < minAdults) return current
+
+            return nextGuests
+        })
     }
 
     function onCloseWithFocus() {
@@ -69,7 +75,7 @@ export function StayGuestField({ guests, setGuests, isGuestsOpen, onCloseGuests,
                     type="button"
                     className="btn-clear-guests"
                     aria-label="Clear guests"
-                    onClick={() => setGuests({ adults: 0, children: 0, infants: 0, pets: 0 })}
+                    onClick={() => setGuests({ adults: minAdults, children: 0, infants: 0, pets: 0 })}
                 >
                     <img src="/icons/close.svg" alt="" />
                 </button>
@@ -77,7 +83,7 @@ export function StayGuestField({ guests, setGuests, isGuestsOpen, onCloseGuests,
             {isGuestsOpen && (
                 <div id={panelId} className="guest-panel" role="dialog" aria-label="Choose guests">
                     {GUEST_ROWS.map(({ key, label, hint }) => {
-                        const isDecrementDisabled = guests[key] === 0 || (key === 'adults' && guests.adults === 1 && guests.children > 0)
+                        const isDecrementDisabled = guests[key] <= (key === 'adults' ? minAdults : 0) || (key === 'adults' && guests.adults === 1 && guests.children > 0)
                         const isIncrementDisabled = key === 'adults' || key === 'children'
                             ? guests.adults + guests.children >= 16 || (key === 'children' && guests.adults === 0 && guests.children === 15)
                             : guests[key] >= 5
@@ -112,4 +118,5 @@ StayGuestField.propTypes = {
     isGuestsOpen: PropTypes.bool.isRequired,
     onCloseGuests: PropTypes.func.isRequired,
     onToggleGuests: PropTypes.func.isRequired,
+    minAdults: PropTypes.number,
 }

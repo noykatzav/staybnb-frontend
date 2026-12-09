@@ -209,6 +209,7 @@ export function StayOrder({
                 isGuestsOpen={isGuestsOpen}
                 onToggleGuests={onToggleGuests}
                 onCloseGuests={onCloseGuests}
+                minAdults={1}
               />
               <img src="/icons/chevron-down.svg" alt="" />
             </div>
