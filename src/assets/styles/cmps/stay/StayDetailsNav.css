@@ -1,4 +1,6 @@
 .stay-details-nav {
+    --nav-gutter: 24px;
+
     display: none;
     position: fixed;
     inset-block-start: 0;
@@ -7,18 +9,31 @@
 
     border-block-end: 1px solid var(--clr-border);
     background: var(--clr-bg);
-}
 
-.stay-details-nav .details-nav-content {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1.5rem;
+    & .details-nav-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1.5rem;
 
-    box-sizing: border-box;
-    inline-size: 100%;
-    min-block-size: 5rem;
-    padding-inline: var(--details-gutter);
+        box-sizing: border-box;
+        inline-size: calc(100% - var(--nav-gutter) - var(--nav-gutter));
+        max-inline-size: 70rem;
+        min-block-size: 5rem;
+        margin-inline: auto;
+    }
+
+    @media (width >= 46.5rem) {
+        display: block;
+    }
+
+    @media (width > 750px) {
+        --nav-gutter: 40px;
+    }
+
+    @media (width > 1127px) {
+        --nav-gutter: 80px;
+    }
 }
 
 .stay-details-nav .details-nav-links {
@@ -127,10 +142,4 @@
 #stay-amenities,
 #stay-reviews {
     scroll-margin-block-start: 5rem;
-}
-
-@media (width >=750px) {
-    .stay-details-nav {
-        display: block;
-    }
 }

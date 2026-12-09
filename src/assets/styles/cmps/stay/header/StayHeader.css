@@ -7,7 +7,6 @@
     background: var(--clr-bg);
 
     &.detail-page,
-    &.details,
     .main-container:has(.stay-booking)>& {
         position: relative;
     }
