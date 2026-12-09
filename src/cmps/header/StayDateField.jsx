@@ -1,9 +1,11 @@
 import PropTypes from 'prop-types'
 import { useEffect, useId, useRef } from 'react'
+import { createPortal } from 'react-dom'
 import { getStayDateLabel } from '../../services/stay/util.service'
 import { StayCalendar } from './StayCalendar'
+import { StayClearButton } from './StayClearButton'
 
-export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenCalendar, onCloseCalendar, onToggleCalendar }) {
+export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenCalendar, onCloseCalendar, onToggleCalendar, isMobile = false, popoverTarget = null }) {
     const datesRef = useRef(null)
     const calendarRef = useRef(null)
     const triggerRef = useRef(null)
@@ -34,19 +36,23 @@ export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenC
         triggerRef.current?.focus()
     }
 
+    function onDateFieldKeyDown(ev) {
+        if (ev.key !== 'Escape' || !isCalendarOpen) return
+        ev.stopPropagation()
+        onCloseWithFocus()
+    }
+
     const dateLabel = getStayDateLabel(dateRange)
+    const panel = <div ref={calendarRef} id={calendarId} className="calendar-panel">
+        <StayCalendar dateRange={dateRange} onSelectDateRange={setDateRange} onCloseCalendar={onCloseWithFocus} isActive={isCalendarOpen} />
+    </div>
 
     return (
         <div className="stay-date-field">
             <div
                 ref={datesRef}
                 className={`date-field${isCalendarOpen ? ' active' : ''}${dateRange.checkIn ? ' selected' : ''}`}
-                onKeyDown={ev => {
-                    if (ev.key === 'Escape') {
-                        ev.stopPropagation()
-                        onCloseWithFocus()
-                    }
-                }}
+                onKeyDown={onDateFieldKeyDown}
             >
                 <button
                     ref={triggerRef}
@@ -61,15 +67,14 @@ export function StayDateField({ dateRange, setDateRange, isCalendarOpen, onOpenC
                     <span>{dateLabel}</span>
                 </button>
                 {dateRange.checkIn && isCalendarOpen && (
-                    <button type="button" className="btn-clear-dates" onClick={onClearDateRange} aria-label="Clear dates">
-                        <img src="/icons/close.svg" alt="" />
-                    </button>
+                    <StayClearButton label="Clear dates" onClick={onClearDateRange} />
                 )}
             </div>
-            {isCalendarOpen && (
-                <div ref={calendarRef} id={calendarId} className="calendar-panel">
-                    <StayCalendar dateRange={dateRange} onSelectDateRange={setDateRange} onCloseCalendar={onCloseWithFocus} />
-                </div>
+            {isMobile && isCalendarOpen && panel}
+            {!isMobile && popoverTarget && createPortal(
+                <div className={`stay-date-field popover-panel${isCalendarOpen ? ' active' : ''}`} data-panel="dates" aria-hidden={!isCalendarOpen} inert={isCalendarOpen ? undefined : ''}>
+                    {panel}
+                </div>, popoverTarget
             )}
         </div>
     )
@@ -82,4 +87,6 @@ StayDateField.propTypes = {
     onOpenCalendar: PropTypes.func.isRequired,
     onCloseCalendar: PropTypes.func.isRequired,
     onToggleCalendar: PropTypes.func.isRequired,
+    isMobile: PropTypes.bool,
+    popoverTarget: PropTypes.object,
 }

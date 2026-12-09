@@ -13,7 +13,7 @@
     min-inline-size: 0;
 }
 
-@media (width < 46.5rem) {
+@media (width < 750px) {
     .review-list {
         grid-template-columns: 1fr;
     }

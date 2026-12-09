@@ -1,25 +1,25 @@
 .stay-profile {
-    grid-area: profile;
-    display: flex;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
     align-items: center;
     justify-content: end;
     gap: .75rem;
 
     &>.btn-host {
-        padding: .75rem;
-        border-radius: 2rem;
-
-        font-size: .875rem;
-        font-weight: 600;
-        white-space: nowrap;
+        padding: .5rem .9rem;
         inline-size: auto;
         block-size: auto;
-        flex-shrink: 0;
+
+        font-size: .875rem;
+        font-weight: 500;
+        white-space: nowrap;
         background: transparent;
         color: var(--clr-text);
         text-decoration: none;
 
         &:hover {
+            border-radius: 2rem;
             background: var(--clr-bg--3);
         }
     }
@@ -78,12 +78,12 @@
 
             &>a,
             &>button {
-                display: flex;
+                display: grid;
+                grid-template-columns: max-content minmax(0, 1fr);
                 align-items: center;
                 gap: .75rem;
 
                 padding: .75rem 1rem;
-
                 text-decoration: none;
 
                 &:hover {
@@ -109,9 +109,11 @@
         border-radius: 50%;
         object-fit: cover;
     }
+}
 
-    /* Up to 1191px at a 16px browser font size */
-    @media (max-width: 74.4375rem) {
+/* Up to 1191px */
+@media (max-width: 74.4375rem) {
+    .stay-profile {
         &>.btn-host {
             display: none;
         }

@@ -1,13 +1,21 @@
 .stay-mobile-nav {
     display: none;
 
-    /* Below 744px at a 16px browser font size */
-    @media (width < 46.5rem) {
+    .stay-header:has(.mobile-search-dialog) & {
+        display: none;
+    }
+}
+
+/* Below 750px */
+@media (width < 750px) {
+    .stay-mobile-nav {
         position: fixed;
         inset-inline: 0;
         inset-block-end: 0;
         z-index: 40;
-        display: flex;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
         justify-content: center;
         gap: clamp(1.5rem, 10vw, 4rem);
 
@@ -18,16 +26,13 @@
 
         & a,
         & button {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
+            display: grid;
+            justify-items: center;
+            align-content: center;
             gap: .125rem;
 
             min-width: 3.75rem;
-            padding: 0;
             border: 0;
-            margin: 0;
             background: transparent;
 
             color: var(--clr-text-secondary);
@@ -49,11 +54,5 @@
             opacity: .55;
             cursor: not-allowed;
         }
-    }
-}
-
-.stay-mobile-nav {
-    .stay-header:has(.mobile-search-dialog) & {
-        display: none;
     }
 }

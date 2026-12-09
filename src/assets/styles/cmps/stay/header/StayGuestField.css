@@ -1,77 +1,37 @@
 .stay-guest-field {
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
 
     min-width: 0;
     height: 100%;
     border-radius: 4rem;
 
-    &.active {
-        background: var(--clr-bg);
-        box-shadow: 0 .25rem 1rem var(--header-shadow);
-    }
-
-    &.active .guests:hover {
-        background: transparent;
-    }
-
     & .guests {
+        grid-area: 1 / 1;
         width: 100%;
-    }
-
-    &.selected .guests {
-        & > span:last-child {
-            color: var(--clr-text);
-        }
     }
 
     &.active.selected .guests {
         padding-inline-end: 2.5rem;
     }
 
-    & .btn-clear-guests {
-        position: absolute;
-        inset-inline-end: .75rem;
-        inset-block-start: 50%;
-        display: grid;
-        place-items: center;
-        transform: translateY(-50%);
-
-        width: 1.5rem;
-        height: 1.5rem;
-        border-radius: 50%;
-
-        &:hover {
-            background: var(--clr-border);
-        }
-
-        & img {
-            width: .75rem;
-            height: .75rem;
-        }
-    }
-
     & .guest-panel {
-        position: absolute;
-        inset-block-start: calc(100% + .75rem);
-        inset-inline-end: -7.5rem;
-        z-index: 20;
         display: grid;
 
-        width: min(26.5rem, calc(100vw - 2rem));
-        padding: 1rem 2.5rem 1.5rem;
-        border-radius: 1.5rem;
-        background: var(--clr-bg);
-        box-shadow: 0 .25rem 1.5rem var(--header-shadow);
+        padding: .625rem 2rem;
     }
 
     & .guest-row {
-        display: flex;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) max-content;
         align-items: center;
-        justify-content: space-between;
         gap: 1rem;
 
-        min-height: 5.6875rem;
-        padding-block: 1rem;
+        padding-block: 1.34375rem;
+
+        &:last-child {
+            padding-block: 1.375rem;
+        }
 
         &:not(:last-child) {
             border-block-end: 1px solid var(--clr-border);
@@ -94,7 +54,9 @@
     }
 
     & .counter {
-        display: flex;
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: max-content;
         align-items: center;
         gap: .75rem;
 
@@ -108,8 +70,6 @@
             background: var(--clr-bg--4);
 
             color: var(--clr-text);
-            font-size: 1.25rem;
-            line-height: 1;
             text-align: center;
 
             &:hover:not(:disabled) {
@@ -129,20 +89,23 @@
         }
     }
 
-    /* Below 744px at a 16px browser font size */
-    @media (width < 46.5rem) {
-        & .guest-panel {
-            inset-inline-end: -3rem;
+    &.active .guests:hover {
+        background: transparent;
+    }
 
-            padding-inline: 1.5rem;
+    &.selected .guests {
+        & > span:last-child {
+            color: var(--clr-text);
         }
+    }
+}
 
+/* Below 750px */
+@media (width < 750px) {
+    .stay-guest-field {
         &.active.selected .guests {
             padding-inline-end: 1.75rem;
         }
 
-        & .btn-clear-guests {
-            inset-inline-end: .125rem;
-        }
     }
 }

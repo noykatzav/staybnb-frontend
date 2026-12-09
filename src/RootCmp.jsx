@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router'
+import { Routes, Route, Navigate, useMatch } from 'react-router'
 
 import { AboutUs, AboutTeam, AboutVision } from './pages/AboutUs'
 import { StayIndex } from './pages/StayIndex.jsx'
@@ -14,15 +14,19 @@ import { UserMsg } from './cmps/UserMsg.jsx'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 import { HostIndex } from './pages/HostIndex'
 import { StayBooking } from './pages/StayBooking'
+import { HostListings } from './pages/HostListings'
+import { HostListingEdit } from './pages/HostListingEdit'
 
 
 export function RootCmp() {
+    const isStayDetails = !!useMatch('/stay/:stayId')
+
     return (
         <div className="main-container">
             <StayHeader />
             <UserMsg />
 
-            <main>
+            <main className={isStayDetails ? 'details-container full' : ''}>
                 <Routes>
                     <Route path="/" element={<Navigate to="/stay" replace />} />
                     <Route path="about" element={<AboutUs />}>
@@ -36,6 +40,8 @@ export function RootCmp() {
                     <Route path="chat" element={<Chat />} />
                     <Route path="admin" element={<AdminIndex />} />
                     <Route path="hosting" element={<HostIndex />} />
+                    <Route path="hosting/listings" element={<HostListings />} />
+                    <Route path="hosting/listings/:stayId" element={<HostListingEdit />} />
                     <Route path="auth" element={<LoginSignup />}>
                         <Route path="login" element={<Login />} />
                         <Route path="signup" element={<Signup />} />

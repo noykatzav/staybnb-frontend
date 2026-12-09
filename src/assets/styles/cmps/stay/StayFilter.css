@@ -10,7 +10,6 @@
     & h3 {
         grid-column: 1 / -1;
         font-size: .9em;
-        margin: 0;
     }
 
     :not(h3) {
@@ -27,7 +26,6 @@
             background-color: var(--gray1);
         }
     }
-
 
     .btn-clear {
         grid-column: 4;

@@ -52,7 +52,6 @@
     .stay-preview-name {
         grid-column: 1 / -1;
 
-        margin: 0;
         padding-inline: 6px;
 
         color: var(--clr-text-secondary);
@@ -65,7 +64,6 @@
     .stay-preview-capacity {
         grid-column: 1 / -1;
 
-        margin: 0;
         padding-inline: 6px;
 
         font-size: 0.9rem;

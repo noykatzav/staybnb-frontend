@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { dateService } from '../../services/date.service'
 import { StayCalendarMonth } from './StayCalendarMonth'
 
-export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, activeDateField }) {
+export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, activeDateField, isActive = true }) {
     const { getDateKey, getDate, addDays, addMonths, getMonthStart } = dateService
     const todayKey = getDateKey(new Date())
     const initialDate = dateRange.checkIn && dateRange.checkIn >= todayKey ? dateRange.checkIn : todayKey
@@ -11,8 +11,8 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
     const [focusedDate, setFocusedDate] = useState(initialDate)
     const [previewDate, setPreviewDate] = useState('')
     const [isMovingBackward, setIsMovingBackward] = useState(false)
-    // Below 744px at a 16px browser font size
-    const [isCompact, setIsCompact] = useState(() => window.matchMedia('(width < 46.5rem)').matches)
+    // Below 750px
+    const [isCompact, setIsCompact] = useState(() => window.matchMedia('(width < 750px)').matches)
     const calendarRef = useRef(null)
     const shouldFocusDate = useRef(true)
     const shouldScrollDate = useRef(false)
@@ -22,8 +22,8 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
     const monthLabel = month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
 
     useEffect(() => {
-        // Below 744px at a 16px browser font size
-        const media = window.matchMedia('(width < 46.5rem)')
+        // Below 750px
+        const media = window.matchMedia('(width < 750px)')
         function onResizeCalendar(ev) {
             setIsCompact(ev.matches)
         }
@@ -32,13 +32,18 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
     }, [])
 
     useEffect(() => {
+        if (isActive) shouldFocusDate.current = true
+    }, [isActive])
+
+    useEffect(() => {
+        if (!isActive) return
         if (!shouldFocusDate.current) return
         const dateBtn = calendarRef.current?.querySelector(`[data-date="${focusedDate}"]`)
         dateBtn?.focus({ preventScroll: true })
         if (shouldScrollDate.current) dateBtn?.scrollIntoView({ block: 'nearest' })
         shouldFocusDate.current = false
         shouldScrollDate.current = false
-    }, [focusedDate, month, isCompact])
+    }, [focusedDate, month, isCompact, isActive])
 
     useEffect(() => {
         const focusedMonth = getMonthStart(getDate(focusedDate))
@@ -109,7 +114,8 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
             default: return
         }
         ev.preventDefault()
-        const nextKey = getDateKey(nextDate) < todayKey ? todayKey : getDateKey(nextDate)
+        const dateKey = getDateKey(nextDate)
+        const nextKey = dateKey < todayKey ? todayKey : dateKey
         const nextMonth = getMonthStart(getDate(nextKey))
         if (nextMonth < month || nextMonth >= addMonths(month, monthCount)) {
             setIsMovingBackward(nextMonth < month)
@@ -124,9 +130,18 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
         return getDate(key).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
     }
 
-    const selectionLabel = dateRange.checkOut
-        ? `Check-in ${formatDate(dateRange.checkIn)}. Check-out ${formatDate(dateRange.checkOut)}.`
-        : dateRange.checkIn ? `Check-in ${formatDate(dateRange.checkIn)}. Choose a check-out date.` : 'Choose your check-in date.'
+    function onCalendarKeyDown(ev) {
+        if (ev.key !== 'Escape') return
+        ev.stopPropagation()
+        onCloseCalendar()
+    }
+
+    let selectionLabel = 'Choose your check-in date.'
+    if (dateRange.checkOut) {
+        selectionLabel = `Check-in ${formatDate(dateRange.checkIn)}. Check-out ${formatDate(dateRange.checkOut)}.`
+    } else if (dateRange.checkIn) {
+        selectionLabel = `Check-in ${formatDate(dateRange.checkIn)}. Choose a check-out date.`
+    }
 
     return (
         <div
@@ -134,11 +149,7 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
             className="stay-calendar"
             role="dialog"
             aria-label="Choose stay dates"
-            onKeyDown={ev => {
-                if (ev.key !== 'Escape') return
-                ev.stopPropagation()
-                onCloseCalendar()
-            }}
+            onKeyDown={onCalendarKeyDown}
         >
             <div className="calendar-heading">
                 <h2>Choose your dates</h2>
@@ -153,10 +164,11 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
                     </button>
                 </div>
                 <div key={firstMonthKey} className={`months${isMovingBackward ? ' backward' : ''}`}>
-                    {Array.from({ length: monthCount }, (_, idx) => (
-                        <StayCalendarMonth
-                            key={getDateKey(addMonths(month, idx))}
-                            month={addMonths(month, idx)}
+                    {Array.from({ length: monthCount }, (_, idx) => {
+                        const displayedMonth = addMonths(month, idx)
+                        return <StayCalendarMonth
+                            key={getDateKey(displayedMonth)}
+                            month={displayedMonth}
                             todayKey={todayKey}
                             dateRange={dateRange}
                             previewDate={previewDate}
@@ -166,7 +178,7 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
                             onSelectDate={onSelectDate}
                             onNavigateDate={onNavigateDate}
                         />
-                    ))}
+                    })}
                 </div>
                 <p className="selection-hint" aria-live="polite" aria-atomic="true">{selectionLabel}</p>
             </div>
@@ -180,4 +192,5 @@ StayCalendar.propTypes = {
     onSelectDateRange: PropTypes.func.isRequired,
     onCloseCalendar: PropTypes.func.isRequired,
     activeDateField: PropTypes.oneOf(['checkIn', 'checkOut']),
+    isActive: PropTypes.bool,
 }

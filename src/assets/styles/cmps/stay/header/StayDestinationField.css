@@ -1,5 +1,6 @@
 .stay-destination-field {
-    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
 
     min-width: 0;
     height: 100%;
@@ -9,6 +10,7 @@
     }
 
     & .destination {
+        grid-area: 1 / 1;
         width: 100%;
 
         &.selected {
@@ -16,83 +18,43 @@
         }
     }
 
-    & input:focus-visible {
-        outline: none;
-    }
-
     & input::-webkit-search-cancel-button {
         display: none;
     }
 
     &.active .destination {
-        background: var(--clr-bg);
-        box-shadow: 0 .25rem 1rem var(--header-shadow);
-
-        &:hover {
-            background: var(--clr-bg);
-        }
 
         &::after {
             display: none;
         }
-    }
-
-    & .btn-clear-destination {
-        position: absolute;
-        inset-inline-end: .75rem;
-        inset-block-start: 50%;
-        display: grid;
-        place-items: center;
-        transform: translateY(-50%);
-
-        width: 1.5rem;
-        height: 1.5rem;
-        border-radius: 50%;
-
         &:hover {
-            background: var(--clr-border);
-        }
-
-        & img {
-            width: .75rem;
-            height: .75rem;
+            background: transparent;
         }
     }
 
     & .destination-panel {
-        position: absolute;
-        inset-block-start: calc(100% + .75rem);
-        inset-inline-start: 0;
-
-        width: min(26.5rem, calc(100vw - 2rem));
         max-height: min(30rem, calc(100vh - 12rem));
         overflow-y: auto;
         padding: 1.5rem;
-        border-radius: 1.5rem;
-        background: var(--clr-bg);
-        box-shadow: 0 .25rem 1.5rem var(--header-shadow);
+        padding-block-start: 2rem;
 
         & h3 {
             margin-block-end: .75rem;
+            padding-inline-start: .5rem;
 
             font-size: .875rem;
             font-weight: 600;
         }
 
-        & ul {
-            margin: 0;
-        }
-
         & button {
-            display: flex;
+            display: grid;
+            grid-template-columns: 3rem minmax(0, 1fr);
             align-items: center;
             gap: .75rem;
 
             width: 100%;
             padding: .5rem;
-            border: 0;
             border-radius: .75rem;
-            margin: 0;
             background: transparent;
 
             color: var(--clr-text);
@@ -101,12 +63,11 @@
             &:hover,
             &:focus-visible {
                 background: var(--clr-bg--4);
+
             }
         }
 
         & img {
-            flex: none;
-
             width: 3rem;
             height: 3rem;
             border-radius: .75rem;
@@ -123,7 +84,7 @@
                 font-weight: 600;
             }
 
-            & > span {
+            &>span {
                 color: var(--clr-text-secondary);
             }
         }
@@ -136,14 +97,15 @@
         }
     }
 
-    /* Below 744px at a 16px browser font size */
-    @media (width < 46.5rem) {
+    & input:focus-visible {
+        outline: none;
+    }
+}
+
+@media (width < 750px) {
+    .stay-destination-field {
         & .destination.selected {
             padding-inline-end: 1.75rem;
-        }
-
-        & .btn-clear-destination {
-            inset-inline-end: .125rem;
         }
 
         & .destination-panel {

@@ -6,6 +6,8 @@
 @import url('./base/basics.css');
 @import url('./base/helpers.css');
 @import url('./base/layout.css');
+
+/* Forms */
 @import url('./base/forms.css');
 
 /* Swiper */
@@ -24,11 +26,9 @@
 @import url('./cmps/Chat.css');
 @import url('./cmps/HomePage.css');
 @import url('./cmps/LoginSignup.css');
-@import url('./cmps/review/ReviewEdit.css');
 @import url('./cmps/review/ReviewList.css');
 @import url('./cmps/review/ReviewPreview.css');
 @import url('./cmps/RootCmp.css');
-@import url('./cmps/UserDetails.css');
 @import url('./cmps/UserMsg.css');
 @import url('./cmps/stay/StayDetails.css');
 @import url('./cmps/stay/StayGallery.css');
@@ -36,6 +36,8 @@
 @import url('./cmps/stay/StayOrder.css');
 @import url('./cmps/stay/StayHighlights.css');
 @import url('./cmps/HostIndex.css');
+@import url('./cmps/HostListings.css');
+@import url('./cmps/HostListingEdit.css');
 @import url('./cmps/stay/StayDetailsNav.css');
 @import url('./cmps/review/ReviewsModal.css');
 @import url('./cmps/stay/StayBooking.css');
@@ -51,12 +53,10 @@
 @import "cmps/stay/header/StayCategories";
 @import "cmps/stay/header/StayProfile";
 @import "cmps/stay/header/StaySearch";
+@import "cmps/stay/header/StayClearButton";
 @import "cmps/stay/header/StayMobileSearch";
 @import "cmps/stay/header/StayDestinationField";
 @import "cmps/stay/header/StayGuestField";
 @import "cmps/stay/header/StayDateField";
 @import "cmps/stay/header/StayCalendar";
 @import "cmps/stay/header/StayCalendarMonth";
-
-/* Media queries */
-@import url('./setup/mq.css');

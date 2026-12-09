@@ -1,4 +1,4 @@
-import { dateService } from '../date.service'
+import { dateService } from '../date.service.js'
 
 export function getStayDuration(filterBy) {
     if (!filterBy.checkIn || !filterBy.checkOut) return 0

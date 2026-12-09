@@ -1,15 +1,6 @@
 .stay-details {
-    inline-size: calc(100% - 48px);
-    max-inline-size: 1120px;
-    margin-inline: auto;
     padding-block: 24px;
-
-    /* Below 744px at a 16px browser font size */
-    @media (width < 46.5rem) {
-        & .back-to-list {
-            display: none;
-        }
-    }
+    max-width: 1120px;
 }
 
 .stay-details-header {
@@ -22,7 +13,6 @@
 }
 
 .stay-details-header h1 {
-    margin-block: 0;
     font-size: 1.625rem;
     line-height: 1.3;
     font-weight: 500;
@@ -49,7 +39,6 @@
 }
 
 .stay-overview p {
-    margin-block: 0;
     font-size: 1rem;
     line-height: 1.25;
 }
@@ -70,7 +59,6 @@
 }
 
 .stay-host h3 {
-    margin-block: 0;
     font-size: 1rem;
     font-weight: 500;
 }
@@ -100,7 +88,6 @@
 }
 
 .stay-description p {
-    margin-block: 0;
     font-size: 1rem;
     line-height: 1.5;
     white-space: pre-line;
@@ -139,8 +126,10 @@
 }
 
 .stay-reviews .btn-show-reviews {
-    margin-block-start: 2rem;
-    padding: 0.875rem 1.5rem;
+    display: block;
+    margin-block: 2rem 0;
+    margin-inline: 0;
+    padding: 0.75rem 1.5rem;
     border: 0;
     border-radius: 0.75rem;
     background: var(--clr-bg--4);
@@ -148,12 +137,8 @@
     font-family: inherit;
     font-size: 1rem;
     font-weight: 500;
-    cursor: pointer;
-    display: block;
-    margin-block: 2rem 0;
-    margin-inline: 0;
-    padding: 0.75rem 1.5rem;
     line-height: 1.5rem;
+    cursor: pointer;
 }
 
 .stay-reviews .btn-show-reviews:hover {

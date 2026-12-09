@@ -1,6 +1,6 @@
 .stay-list-container {
     width: 100%;
-    padding: 24px 16px;
+    padding-block: 24px;
 
     .stay-list-title {
         margin: 0 0 24px;
@@ -10,8 +10,15 @@
 
     .stay-list {
         display: grid;
-        grid-template-columns: 1fr;
         gap: 28px;
+    }
+
+    &.browse .stay-list {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    &.results .stay-list {
+        grid-template-columns: 1fr;
     }
 
     .stay-list-item {
@@ -19,8 +26,8 @@
         position: relative;
     }
 
-    /* Up to 743px at a 16px browser font size */
-    @media (max-width: 46.4375rem) {
+    /* Below 750px */
+    @media (width < 750px) {
         & li {
             grid-template-columns: minmax(0, 1fr) auto;
         }
@@ -28,6 +35,40 @@
         & .stay-preview {
             width: 100%;
             min-width: 0;
+        }
+    }
+
+    @media (min-width: 750px) {
+        & .stay-list {
+            gap: 32px 20px;
+        }
+
+        &.browse .stay-list {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        &.results .stay-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+
+    @media (min-width: 950px) {
+        &.browse .stay-list {
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+        }
+
+        &.results .stay-list {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+    }
+
+    @media (width > 1127px) {
+        & .stay-list {
+            gap: 40px 24px;
+        }
+
+        &.results .stay-list {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
         }
     }
 }

@@ -4,12 +4,14 @@ import { stayReducer } from './reducers/stay.reducer'
 import { userReducer } from './reducers/user.reducer'
 import { orderReducer } from './reducers/order.reducer'
 import { systemReducer } from './reducers/system.reducer'
+import { hostReducer } from './reducers/host.reducer'
 
 const rootReducer = combineReducers({
     stayModule: stayReducer,
     userModule: userReducer,
     systemModule: systemReducer,
     orderModule: orderReducer,
+    hostModule: hostReducer,
 })
 
 

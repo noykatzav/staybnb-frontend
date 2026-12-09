@@ -1,7 +1,8 @@
 .stay-calendar {
     position: relative;
-    display: flex;
-    flex-direction: column;
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    row-gap: 1.5rem;
 
     max-height: min(46rem, calc(100dvh - 11.25rem));
     padding: 2rem;
@@ -12,23 +13,16 @@
     animation: stay-calendar-open .15s ease-out;
 
     & button {
-        padding: 0;
-        border: 0;
-        margin: 0;
         background: transparent;
 
         color: var(--clr-text);
     }
 
     & .calendar-heading {
-        display: flex;
-        flex-shrink: 0;
+        display: grid;
         align-items: center;
 
-        margin-block-end: 1.5rem;
-
         & h2 {
-            margin: 0;
 
             font-size: 1rem;
             font-weight: 500;
@@ -36,7 +30,10 @@
     }
 
     & .calendar-body {
-        position: relative;
+        display: grid;
+        grid-template-rows: auto auto;
+        align-content: start;
+        row-gap: 1.25rem;
 
         min-height: 0;
         overflow-y: auto;
@@ -74,11 +71,12 @@
     }
 
     & .month-navigation {
-        position: absolute;
-        inset-inline: 0;
-        inset-block-start: 0;
+        grid-row: 1;
+        grid-column: 1;
+        align-self: start;
         z-index: 2;
-        display: flex;
+        display: grid;
+        grid-template-columns: auto auto;
         justify-content: space-between;
 
         pointer-events: none;
@@ -95,12 +93,13 @@
     & .months {
         --month-offset: .75rem;
 
+        grid-row: 1;
+        grid-column: 1;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 3.375rem;
 
         max-width: 48.4375rem;
-        padding-block: .1875rem;
 
         animation: stay-calendar-months .2s ease-in-out;
 
@@ -110,7 +109,8 @@
     }
 
     & .selection-hint {
-        margin: 1.25rem 0 0;
+        grid-row: 2;
+        grid-column: 1;
 
         color: var(--clr-text-secondary);
         font-size: .8125rem;
@@ -125,31 +125,7 @@
         clip-path: inset(50%);
         white-space: nowrap;
     }
-
-    /* Below 744px at a 16px browser font size */
-    @media (width < 46.5rem) {
-        max-height: calc(100dvh - 14rem);
-        padding: 1rem;
-        border-radius: 1.5rem;
-
-        & .months {
-            grid-template-columns: minmax(0, 1fr);
-        }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        &,
-        & .months {
-            animation: none;
-        }
-
-        & button {
-            transition: none;
-        }
-    }
 }
-
-
 
 @keyframes stay-calendar-open {
     from {
@@ -172,5 +148,31 @@
     to {
         opacity: 1;
         transform: translateX(0);
+    }
+}
+
+/* Below 750px */
+@media (width < 750px) {
+    .stay-calendar {
+        max-height: calc(100dvh - 14rem);
+        padding: 1rem;
+        border-radius: 1.5rem;
+
+        & .months {
+            grid-template-columns: minmax(0, 1fr);
+        }
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stay-calendar {
+        &,
+        & .months {
+            animation: none;
+        }
+
+        & button {
+            transition: none;
+        }
     }
 }

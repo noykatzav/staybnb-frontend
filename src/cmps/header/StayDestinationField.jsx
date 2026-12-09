@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types'
 import { useEffect, useId, useRef } from 'react'
+import { createPortal } from 'react-dom'
+import { StayClearButton } from './StayClearButton'
 
 const DESTINATIONS = [
     { city: 'Copenhagen', country: 'Denmark', image: 'copenhagen.avif' },
@@ -24,7 +26,7 @@ const DESTINATIONS = [
     { city: 'Vienna', country: 'Austria', image: 'vienna.avif' },
 ]
 
-export function StayDestinationField({ destination, setDestination, isDestinationOpen, onOpenDestination, onCloseDestination }) {
+export function StayDestinationField({ destination, setDestination, isDestinationOpen, onOpenDestination, onCloseDestination, onSelectDestination, isMobile = false, popoverTarget = null }) {
     const fieldRef = useRef(null)
     const inputRef = useRef(null)
     const panelId = useId()
@@ -34,7 +36,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
         : DESTINATIONS).slice(0, 6)
 
     useEffect(() => {
-        if (isDestinationOpen) inputRef.current?.focus()
+        if (isDestinationOpen) inputRef.current?.focus({ preventScroll: true })
     }, [isDestinationOpen])
 
     useEffect(() => {
@@ -51,31 +53,59 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
     }, [isDestinationOpen, onCloseDestination])
 
     function onCloseWithFocus() {
-        inputRef.current?.focus()
+        inputRef.current?.focus({ preventScroll: true })
         onCloseDestination()
     }
 
-    function onSelectDestination(city) {
+    function onChooseDestination(city) {
         setDestination(city)
-        onCloseWithFocus()
+        onSelectDestination()
     }
 
     function onClearDestination() {
         setDestination('')
-        inputRef.current?.focus()
+        inputRef.current?.focus({ preventScroll: true })
         onOpenDestination()
     }
+
+    function onDestinationKeyDown(ev) {
+        if (ev.key !== 'Escape' || !isDestinationOpen) return
+        ev.preventDefault()
+        ev.stopPropagation()
+        onCloseWithFocus()
+    }
+
+    function onChangeDestination(ev) {
+        setDestination(ev.target.value)
+        onOpenDestination()
+    }
+
+    const panel = (
+        <div id={panelId} className="destination-panel" role="region" aria-label="Suggested destinations">
+            <h3>Suggested destinations</h3>
+            {suggestions.length ? (
+                <ul>
+                    {suggestions.map(({ city, country, image }) => (
+                        <li key={city}>
+                            <button type="button" onClick={() => onChooseDestination(city)}>
+                                <img src={`/icons/destination-${image}`} alt="" />
+                                <span className="place">
+                                    <strong>{city}</strong>
+                                    <span>{country}</span>
+                                </span>
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            ) : <p>No destinations found</p>}
+        </div>
+    )
 
     return (
         <div
             ref={fieldRef}
             className={`stay-destination-field${isDestinationOpen ? ' active' : ''}`}
-            onKeyDown={ev => {
-                if (ev.key !== 'Escape' || !isDestinationOpen) return
-                ev.preventDefault()
-                ev.stopPropagation()
-                onCloseWithFocus()
-            }}
+            onKeyDown={onDestinationKeyDown}
         >
             <label className={`destination${destination && isDestinationOpen ? ' selected' : ''}`}>
                 <span>Where</span>
@@ -84,10 +114,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
                     type="search"
                     name="destination"
                     value={destination}
-                    onChange={ev => {
-                        setDestination(ev.target.value)
-                        onOpenDestination()
-                    }}
+                    onChange={onChangeDestination}
                     onFocus={onOpenDestination}
                     onClick={onOpenDestination}
                     placeholder="Search destinations"
@@ -97,29 +124,13 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
                 />
             </label>
             {destination && isDestinationOpen && (
-                <button type="button" className="btn-clear-destination" onClick={onClearDestination} aria-label="Clear destination">
-                    <img src="/icons/close.svg" alt="" />
-                </button>
+                <StayClearButton label="Clear destination" onClick={onClearDestination} />
             )}
-            {isDestinationOpen && (
-                <div id={panelId} className="destination-panel" role="region" aria-label="Suggested destinations">
-                    <h3>Suggested destinations</h3>
-                    {suggestions.length ? (
-                        <ul>
-                            {suggestions.map(({ city, country, image }) => (
-                                <li key={city}>
-                                    <button type="button" onClick={() => onSelectDestination(city)}>
-                                        <img src={`/icons/destination-${image}`} alt="" />
-                                        <span className="place">
-                                            <strong>{city}</strong>
-                                            <span>{country}</span>
-                                        </span>
-                                    </button>
-                                </li>
-                            ))}
-                        </ul>
-                    ) : <p>No destinations found</p>}
-                </div>
+            {isMobile && isDestinationOpen && panel}
+            {!isMobile && popoverTarget && createPortal(
+                <div className={`stay-destination-field popover-panel${isDestinationOpen ? ' active' : ''}`} data-panel="destination" aria-hidden={!isDestinationOpen} inert={isDestinationOpen ? undefined : ''}>
+                    {panel}
+                </div>, popoverTarget
             )}
         </div>
     )
@@ -131,4 +142,7 @@ StayDestinationField.propTypes = {
     isDestinationOpen: PropTypes.bool.isRequired,
     onOpenDestination: PropTypes.func.isRequired,
     onCloseDestination: PropTypes.func.isRequired,
+    onSelectDestination: PropTypes.func.isRequired,
+    isMobile: PropTypes.bool,
+    popoverTarget: PropTypes.object,
 }

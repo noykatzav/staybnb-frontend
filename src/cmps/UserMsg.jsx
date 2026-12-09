@@ -1,42 +1,42 @@
-import { eventBus, showSuccessMsg } from '../services/event-bus.service'
-import { useState, useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
+
+import { eventBus, SHOW_MSG, showSuccessMsg } from '../services/event-bus.service'
 import { socketService, SOCKET_EVENT_REVIEW_ABOUT_YOU } from '../services/socket.service'
 
 export function UserMsg() {
-	const [msg, setMsg] = useState(null)
-	const timeoutIdRef = useRef()
+    const [msg, setMsg] = useState(null)
+    const timeoutIdRef = useRef(null)
 
-	useEffect(() => {
-		const unsubscribe = eventBus.on('show-msg', msg => {
-			setMsg(msg)
-			if (timeoutIdRef.current) {
-				timeoutIdRef.current = null
-				clearTimeout(timeoutIdRef.current)
-			}
-			timeoutIdRef.current = setTimeout(closeMsg, 3000)
-		})
+    useEffect(() => {
+        function onShowMsg(nextMsg) {
+            clearTimeout(timeoutIdRef.current)
+            setMsg(nextMsg)
+            timeoutIdRef.current = setTimeout(() => setMsg(null), 3000)
+        }
 
-		socketService.on(SOCKET_EVENT_REVIEW_ABOUT_YOU, review => {
-			showSuccessMsg(`New review about me ${review.txt}`)
-		})
+        function onReviewAboutYou(review) {
+            showSuccessMsg(`New review about me ${review.txt}`)
+        }
 
-		return () => {
-			unsubscribe()
-			socketService.off(SOCKET_EVENT_REVIEW_ABOUT_YOU)
-		}
-	}, [])
+        const unsubscribe = eventBus.on(SHOW_MSG, onShowMsg)
+        socketService.on(SOCKET_EVENT_REVIEW_ABOUT_YOU, onReviewAboutYou)
 
-	function closeMsg() {
-		setMsg(null)
-	}
+        return () => {
+            clearTimeout(timeoutIdRef.current)
+            unsubscribe()
+            socketService.off(SOCKET_EVENT_REVIEW_ABOUT_YOU, onReviewAboutYou)
+        }
+    }, [])
 
-    function msgClass() {
-        return msg ? 'visible' : ''
+    function onCloseMsg() {
+        clearTimeout(timeoutIdRef.current)
+        setMsg(null)
     }
-	return (
-		<section className={`user-msg ${msg?.type} ${msgClass()}`}>
-			<button onClick={closeMsg}>x</button>
-			{msg?.txt}
-		</section>
-	)
+
+    return (
+        <section className={`user-msg ${msg?.type || ''}${msg ? ' visible' : ''}`}>
+            <button onClick={onCloseMsg}>x</button>
+            {msg?.txt}
+        </section>
+    )
 }

@@ -3,10 +3,10 @@
 *::after {
     box-sizing: border-box;
 }
-   
+
 body {
     margin: 0 auto;
-    
+
     font-family: var(--font-family);
     font-size: 1rem;
     line-height: 1.5;
@@ -14,12 +14,18 @@ body {
     background-color: var(--clr-bg);
 }
 
-h1, h2, h3, h4, h5, h6 {
-    margin: 0 0 0.6em;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
 }
 
 p {
-    margin: 0 0 1em;
+    padding: 0;
+    margin: 0;
 }
 
 a {
@@ -27,23 +33,34 @@ a {
     color: unset;
 }
 
-a:hover {
-    text-decoration: underline;
-}
-
 ul {
     list-style: none;
+    margin: 0;
     padding: 0;
 }
 
 input {
-      max-width: 100%;
+    max-width: 100%;
+    padding: 0;
+}
+
+th,
+td {
+    padding: 0;
 }
 
 img,
 embed,
 video,
 object {
+    aspect-ratio: 1 / 1;
     max-width: 100%;
     display: block;
+}
+
+button, a {
+    padding: 0;
+    border: 0;
+    margin: 0;
+    cursor: pointer;
 }
