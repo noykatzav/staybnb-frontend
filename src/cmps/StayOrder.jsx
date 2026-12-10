@@ -154,7 +154,7 @@ export function StayOrder({
       }}
     >
       <form className="stay-order-form" onSubmit={ev => ev.preventDefault()}>
-        <h2>
+        <h2 className={hasDates ? 'has-dates' : ''}>
           {hasDates
             ? `₪${totalPrice.toLocaleString('en-US')} total`
             : 'Add dates for prices'}
