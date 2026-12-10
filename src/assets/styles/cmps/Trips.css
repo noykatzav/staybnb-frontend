@@ -83,6 +83,8 @@
             display: block;
             inline-size: min(100%, 18rem);
             margin-block-end: 2rem;
+            aspect-ratio: auto;
+            block-size: auto;
         }
 
         & h2 {
