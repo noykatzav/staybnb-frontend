@@ -16,6 +16,7 @@ import { HostIndex } from './pages/HostIndex'
 import { StayBooking } from './pages/StayBooking'
 import { HostListings } from './pages/HostListings'
 import { HostListingEdit } from './pages/HostListingEdit'
+import { Trips } from './pages/Trips'
 
 
 export function RootCmp() {
@@ -36,6 +37,7 @@ export function RootCmp() {
                     <Route path="stay" element={<StayIndex />} />
                     <Route path="stay/:stayId" element={<StayDetails />} />
                     <Route path="book/stays/:stayId" element={<StayBooking />} />
+                    <Route path="trips" element={<Trips />} />
                     <Route path="user/:id" element={<UserDetails />} />
                     <Route path="chat" element={<Chat />} />
                     <Route path="admin" element={<AdminIndex />} />
