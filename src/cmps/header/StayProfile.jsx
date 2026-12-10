@@ -50,6 +50,14 @@ export function StayProfile() {
                         <span>Languages &amp; currency</span>
                     </button>
                     <a href="https://www.airbnb.com/help">Help Center</a>
+                    {user && (
+                        <NavLink
+                            to="/trips"
+                            onClick={() => menuRef.current.open = false}
+                        >
+                            Trips
+                        </NavLink>
+                    )}
                     <NavLink to="/hosting" className="btn-host">
                         <span>Switch to hosting</span>
                         <span>It&apos;s easy to start hosting and earn extra income.</span>
