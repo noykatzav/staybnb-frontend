@@ -8,9 +8,9 @@
     & button.booking-trips-button {
         display: block;
         margin: 1.5rem 0 0;
-        padding: 0.625rem 1.5rem;
+        padding: 0.75rem 1.5rem;
         border: 0;
-        border-radius: 0.5rem;
+        border-radius: 0.75rem;
         background: linear-gradient(
             90deg,
             var(--clr-search-start),
@@ -20,7 +20,7 @@
         font: inherit;
         font-weight: 600;
         font-size: 1rem;
-        line-height: 1.25rem;
+        line-height: 1.5rem;
         cursor: pointer;
         inline-size: fit-content;
     }
