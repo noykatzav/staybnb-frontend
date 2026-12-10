@@ -5,6 +5,19 @@ import { Link } from 'react-router-dom'
 import { loadOrders, updateOrderStatus } from '../store/actions/order.actions'
 import { getStayGuestLabel } from '../services/stay/stay-search.service'
 import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
+import { ConfirmBookingModal } from '../cmps/ConfirmBookingModal'
+
+const STATUS_FILTERS = ['all', 'pending', 'approved', 'declined']
+
+const COLUMN_HEADINGS = [
+    'Status',
+    'Guests',
+    'Check-in',
+    'Checkout',
+    'Booked',
+    'Listing',
+    'Total payout',
+]
 
 export function HostIndex() {
     const user = useSelector(storeState => storeState.userModule.user)
@@ -12,12 +25,15 @@ export function HostIndex() {
 
     const [isLoading, setIsLoading] = useState(true)
     const [error, setError] = useState('')
-    const [selectedOrderId, setSelectedOrderId] = useState(null)
     const [isSavingStatus, setIsSavingStatus] = useState(false)
     const [statusFilter, setStatusFilter] = useState('all')
+    const [pendingDecision, setPendingDecision] = useState(null)
 
     const userId = user?._id
-    const hostOrders = orders.filter(order => order.hostId === userId)
+
+    const hostOrders = userId
+        ? orders.filter(order => order.hostId === userId)
+        : []
 
     const approvedOrders = hostOrders.filter(order =>
         order.status === 'approved'
@@ -35,35 +51,59 @@ export function HostIndex() {
         ? hostOrders
         : hostOrders.filter(order => order.status === statusFilter)
 
-    const selectedOrder = displayedOrders.find(order =>
-        order._id === selectedOrderId
-    ) || displayedOrders[0]
-
     useEffect(() => {
-        if (!userId) return
+        if (!userId) {
+            setIsLoading(false)
+            return
+        }
+
+        let isCurrent = true
 
         async function onLoadOrders() {
+            setIsLoading(true)
+            setError('')
+
             try {
-                setIsLoading(true)
-                setError('')
                 await loadOrders({ hostId: userId })
             } catch (err) {
-                setError('Cannot load reservations')
+                if (isCurrent) setError('Cannot load reservations')
             } finally {
-                setIsLoading(false)
+                if (isCurrent) setIsLoading(false)
             }
         }
 
         onLoadOrders()
+
+        return () => {
+            isCurrent = false
+        }
     }, [userId])
 
-    async function onUpdateOrderStatus(orderId, status) {
+    function onRequestDecision(order, status) {
+        if (isSavingStatus || order.status !== 'pending') return
+        if (!['approved', 'declined'].includes(status)) return
+
+        setPendingDecision({ order, status })
+    }
+
+    function onCloseDecision() {
+        if (isSavingStatus) return
+
+        setPendingDecision(null)
+    }
+
+    async function onConfirmDecision() {
+        if (!pendingDecision || isSavingStatus) return
+
+        const { order, status } = pendingDecision
+
         try {
             setIsSavingStatus(true)
-            await updateOrderStatus(orderId, status)
+            await updateOrderStatus(order._id, status)
+            setPendingDecision(null)
             showSuccessMsg(`Reservation ${status}`)
         } catch (err) {
-            showErrorMsg('Cannot update reservation status')
+            showErrorMsg(err.message || 'Cannot update reservation status')
         } finally {
             setIsSavingStatus(false)
         }
@@ -72,7 +112,12 @@ export function HostIndex() {
     function formatDate(value) {
         if (!value) return '—'
 
-        return new Date(value).toLocaleDateString('en-US', {
+        const date = typeof value === 'string' &&
+            /^\d{4}-\d{2}-\d{2}$/.test(value)
+            ? new Date(`${value}T12:00:00`)
+            : new Date(value)
+
+        return date.toLocaleDateString('en-US', {
             month: 'short',
             day: 'numeric',
             year: 'numeric',
@@ -81,8 +126,7 @@ export function HostIndex() {
 
     return (
         <section className="host-index">
-
-            {!user ? (
+            {!userId ? (
                 <p>
                     <Link to="/auth/login">Log in</Link>
                     {' '}to view your reservations.
@@ -93,7 +137,7 @@ export function HostIndex() {
                         <article>
                             <span>Approved reservations total</span>
                             <strong>
-                                ${approvedTotal.toLocaleString('en-US')}
+                                ₪{approvedTotal.toLocaleString('en-US')}
                             </strong>
                         </article>
 
@@ -118,12 +162,13 @@ export function HostIndex() {
                         Manage reservations for your listings.
                     </p>
 
-                    <div className="host-filters">
-                        {['all', 'pending', 'approved', 'declined', 'cancelled'].map(status => (
+                    <div className="host-filters" aria-label="Reservation status">
+                        {STATUS_FILTERS.map(status => (
                             <button
                                 key={status}
                                 type="button"
                                 className={statusFilter === status ? 'active' : ''}
+                                aria-pressed={statusFilter === status}
                                 onClick={() => setStatusFilter(status)}
                             >
                                 {status}
@@ -131,106 +176,131 @@ export function HostIndex() {
                         ))}
                     </div>
 
-                    {error && <p>{error}</p>}
+                    {isLoading ? (
+                        <p className="host-empty" role="status">
+                            Loading reservations...
+                        </p>
+                    ) : error ? (
+                        <p className="host-empty" role="alert">
+                            {error}
+                        </p>
+                    ) : !displayedOrders.length ? (
+                        <p className="host-empty">
+                            No reservations found.
+                        </p>
+                    ) : (
+                        <div className="host-orders-scroll">
+                            <div
+                                className="host-orders-grid"
+                                role="table"
+                                aria-label="Reservations"
+                            >
+                                <div role="rowgroup">
+                                    <div
+                                        className="host-orders-row host-orders-heading"
+                                        role="row"
+                                    >
+                                        {COLUMN_HEADINGS.map(heading => (
+                                            <div role="columnheader" key={heading}>
+                                                {heading}
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
 
-                    <div className="host-table-container">
-                        <table className="host-orders-table">
-                            <thead>
-                                <tr>
-                                    <th>Status</th>
-                                    <th>Guests</th>
-                                    <th>Check-in</th>
-                                    <th>Checkout</th>
-                                    <th>Booked</th>
-                                    <th>Listing</th>
-                                    <th>Total Payout</th>
-                                    <th>Action</th>
-                                    <th>Details</th>
-                                </tr>
-                            </thead>
+                                <div className="host-orders-body" role="rowgroup">
+                                    {displayedOrders.map(order => (
+                                        <div
+                                            className="host-orders-row"
+                                            role="row"
+                                            key={order._id}
+                                        >
+                                            <div role="cell">
+                                                {order.status === 'pending' ? (
+                                                    <select
+                                                        className="host-status-select"
+                                                        aria-label={`Decision for ${order.stay.name}`}
+                                                        value="pending"
+                                                        disabled={isSavingStatus}
+                                                        onChange={ev =>
+                                                            onRequestDecision(
+                                                                order,
+                                                                ev.target.value
+                                                            )
+                                                        }
+                                                    >
+                                                        <option value="pending" disabled>
+                                                            Pending
+                                                        </option>
+                                                        <option value="approved">
+                                                            Approve
+                                                        </option>
+                                                        <option value="declined">
+                                                            Decline
+                                                        </option>
+                                                    </select>
+                                                ) : (
+                                                    <span
+                                                        className="host-status"
+                                                        data-status={order.status}
+                                                    >
+                                                        {order.status}
+                                                    </span>
+                                                )}
+                                            </div>
 
-                            <tbody>
-                                {isLoading ? (
-                                    <tr>
-                                        <td colSpan={9} className="host-empty">
-                                            Loading reservations...
-                                        </td>
-                                    </tr>
-                                ) : !displayedOrders.length ? (
-                                    <tr>
-                                        <td colSpan={9} className="host-empty">
-                                            {error
-                                                ? 'Reservations could not be loaded.'
-                                                : 'No reservations found.'}
-                                        </td>
-                                    </tr>
-                                ) : displayedOrders.map(order => {
-                                    return (
-                                        <tr key={order._id}>
-                                            <td>
-                                                <span
-                                                    className="host-status"
-                                                    data-status={order.status}
+                                            <div role="cell">
+                                                <div
+                                                    className="host-guest"
+                                                    title={order.buyer.fullname}
                                                 >
-                                                    {order.status}
-                                                </span>
-                                            </td>
-
-                                            <td>
-                                                <div className="host-guest" title={order.buyer.fullname}>
                                                     {order.buyer.imgUrl && (
-                                                        <img src={order.buyer.imgUrl} alt="" />
+                                                        <img
+                                                            src={order.buyer.imgUrl}
+                                                            alt=""
+                                                        />
                                                     )}
 
-                                                    <span>{getStayGuestLabel(order.guests)}</span>
+                                                    <span>
+                                                        {getStayGuestLabel(order.guests)}
+                                                    </span>
                                                 </div>
-                                            </td>
+                                            </div>
 
-                                            <td>{formatDate(order.checkIn)}</td>
-                                            <td>{formatDate(order.checkOut)}</td>
-                                            <td>{formatDate(order.createdAt)}</td>
-                                            <td>{order.stay.name}</td>
+                                            <div role="cell">
+                                                {formatDate(order.checkIn)}
+                                            </div>
 
-                                            <td>
-                                                ${order.totalPrice.toLocaleString('en-US')}
-                                            </td>
+                                            <div role="cell">
+                                                {formatDate(order.checkOut)}
+                                            </div>
 
-                                            <td>
-                                                <select
-                                                    aria-label={`Action for ${order.stay.name} reservation`}
-                                                    value={order.status || 'pending'}
-                                                    disabled={isSavingStatus}
-                                                    onChange={ev => onUpdateOrderStatus(order._id, ev.target.value)}
-                                                >
-                                                    <option value="pending">Pending</option>
-                                                    <option value="approved">Approved</option>
-                                                    <option value="declined">Declined</option>
-                                                    {order.status === 'cancelled' && (
-                                                        <option value="cancelled" disabled>Cancelled</option>
-                                                    )}
-                                                </select>
-                                            </td>
+                                            <div role="cell">
+                                                {formatDate(order.createdAt)}
+                                            </div>
 
-                                            <td>
-                                                <button
-                                                    type="button"
-                                                    onClick={() => setSelectedOrderId(order._id)}
-                                                >
-                                                    Details
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    )
-                                })}
-                            </tbody>
-                        </table>
-                    </div>
+                                            <div role="cell">
+                                                {order.stay.name}
+                                            </div>
 
-                    {!isLoading && !error && selectedOrder && (
-                        <div className="host-order-details">
-                            <h2>Order details</h2>
-                            <pre>{JSON.stringify(selectedOrder, null, 2)}</pre>
+                                            <div role="cell">
+                                                ₪{order.totalPrice.toLocaleString('en-US')}
+                                            </div>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
                         </div>
+                    )}
+
+                    {pendingDecision && (
+                        <ConfirmBookingModal
+                            order={pendingDecision.order}
+                            status={pendingDecision.status}
+                            isSaving={isSavingStatus}
+                            onClose={onCloseDecision}
+                            onConfirm={onConfirmDecision}
+                        />
                     )}
                 </>
             )}

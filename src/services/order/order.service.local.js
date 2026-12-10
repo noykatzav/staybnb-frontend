@@ -55,13 +55,15 @@ async function add(order) {
 }
 
 async function updateStatus(orderId, status) {
-    const validStatuses = ['pending', 'approved', 'declined']
-
-    if (!validStatuses.includes(status)) {
+    if (!['approved', 'declined'].includes(status)) {
         throw new Error('Invalid order status')
     }
 
     const order = await _getHostOrder(orderId)
+
+    if (order.status !== 'pending') {
+        throw new Error('This reservation has already been processed')
+    }
 
     return storageService.put(STORAGE_KEY, {
         ...order,
