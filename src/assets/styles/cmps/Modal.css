@@ -15,32 +15,44 @@
 
     display: grid;
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr);
     justify-items: center;
+    box-sizing: border-box;
 
     width: 100%;
     max-width: 568px;
     max-height: calc(100vh - 48px);
-    overflow-y: auto;
+    overflow: hidden;
 
-    padding: 48px 32px 36px;
+    padding: 48px 0 0;
     background-color: var(--clr-bg);
     border-radius: 24px;
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28);
 
     font-family: inherit;
 
-    & .modal-title {
-        width: 100%;
-        text-align: center;
+    &:not(:has(> .modal-title)) {
+        grid-template-rows: minmax(0, 1fr);
+    }
 
+    & .modal-title {
+        box-sizing: border-box;
+        width: 100%;
+        padding-inline: 32px;
         margin: 0 0 24px;
+        text-align: center;
         font-size: 24px;
         font-weight: 600;
     }
 
     & .modal-content {
+        box-sizing: border-box;
         width: 100%;
         min-width: 0;
+        min-height: 0;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        padding: 0 32px 36px;
     }
 
     & .modal-close-btn {
@@ -68,6 +80,12 @@
 
         &:hover {
             background-color: var(--clr-bg--2);
+        }
+
+        & img {
+            display: block;
+            inline-size: 1rem;
+            block-size: 1rem;
         }
     }
 

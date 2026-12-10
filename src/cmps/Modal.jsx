@@ -36,7 +36,7 @@ export function Modal({ children, onClose, title }) {
                     aria-label="Close modal"
                     type="button"
                 >
-                    ×
+                   <img src="/icons/close.svg" alt="" />
                 </button>
 
                 {title && <h2 className="modal-title">{title}</h2>}
