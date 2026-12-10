@@ -24,9 +24,9 @@
 
     --clr-input-border: #8c8c8c;
 
-    --host-status-pending: #9b7000;
-    --host-status-approved: #28764b;
-    --host-status-declined: #b23838;
+    --host-status-pending:  #ec9a01;
+    --host-status-approved: #00a884;
+    --host-status-declined: #fc2d53;
 
     /* Typography */
     --font-family: 'Airbnb Cereal VF', system-ui, sans-serif;

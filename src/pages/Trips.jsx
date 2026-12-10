@@ -89,6 +89,23 @@ export function Trips() {
                 </button>
             </div>
         )
+
+    } else if (!userOrders.length) {
+        content = (
+            <div className="trips-message trips-empty">
+                <img src="/icons/trips-empty.png" alt="" />
+
+                <h2>Map out your next trip</h2>
+
+                <p>
+                    After you book a stay, come back here to view
+                    your reservation details and status.
+                </p>
+
+                <Link to="/stay">Get started</Link>
+            </div>
+        )
+
     } else if (!displayedOrders.length) {
         content = (
             <div className="trips-message">
@@ -123,7 +140,7 @@ export function Trips() {
         <section className="trips-page">
             <h1>Trips</h1>
 
-            {userId && (
+            {userId && userOrders.length > 0 && !isLoading && !hasError && (
                 <nav className="trips-tabs" aria-label="Trip dates">
                     <button
                         type="button"
