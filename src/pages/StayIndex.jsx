@@ -9,6 +9,7 @@ import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
 import { dateService } from '../services/date.service'
 
 import { StayList } from '../cmps/StayList'
+import { StayIndexMap } from '../cmps/StayIndexMap'
 
 export function StayIndex() {
     const { search: queryString } = useLocation()
@@ -42,6 +43,8 @@ export function StayIndex() {
                 stays={stays}
                 filterBy={filterBy}
                 effectiveFilterBy={effectiveFilterBy} />
+
+            <StayIndexMap></StayIndexMap>
         </section>
     )
 }
