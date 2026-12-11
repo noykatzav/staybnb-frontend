@@ -5,37 +5,64 @@
     & .host-stats {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: 1rem;
-        margin-block-end: 2.5rem;
+        gap: 3.5rem;
+        margin-block-end: 3rem;
 
         & article {
-            display: grid;
-            gap: 0.5rem;
-            padding: 1.25rem;
-            border: 1px solid var(--clr-border);
-            border-radius: 0.75rem;
-            box-shadow: 0 0.125rem 0.375rem rgb(0 0 0 / 5%);
+            display: flex;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            min-inline-size: 0;
+            min-block-size: 9rem;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            background: var(--clr-bg);
+            box-shadow:
+                0 0.25rem 0.75rem rgb(0 0 0 / 4%),
+                0 0.75rem 2rem rgb(0 0 0 / 6%);
+        }
 
-            &>span {
+        & .stat-icon {
+            display: block;
+            flex-shrink: 0;
+            inline-size: 2rem;
+            block-size: 2rem;
+            object-fit: contain;
+        }
+
+        & .stat-content {
+            display: grid;
+            gap: 0.375rem;
+            min-inline-size: 0;
+            text-align: start;
+
+            & strong {
+                font-size: 1.75rem;
+                font-weight: 600;
+                line-height: 1.2;
+            }
+
+            & span {
                 color: var(--clr-text-secondary);
-                font-size: 0.8125rem;
+                font-size: 1rem;
+                line-height: 1.4;
             }
         }
 
-        & strong {
-            font-size: 1.5rem;
+        @media (max-width: 64rem) {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        @media (max-width: 32rem) {
+            grid-template-columns: 1fr;
         }
     }
 
     & h1 {
-        margin-block: 0 0.5rem;
-        font-size: 1.75rem;
-    }
-
-    & .host-subtitle {
         margin-block: 0 1.5rem;
-        color: var(--clr-text-secondary);
-        font-size: 0.875rem;
+        font-size: 1.75rem;
     }
 
     & .host-filters {
@@ -64,12 +91,8 @@
         }
     }
 
-    & .host-orders-scroll {
-        overflow-x: auto;
-    }
-
     & .host-orders-grid {
-        min-inline-size: 68rem;
+        min-inline-size: 0;
         font-size: 0.875rem;
     }
 
@@ -204,10 +227,59 @@
         }
     }
 
-    @media (max-width: 48rem) {
+    @media (max-width: 68rem) {
+    & .host-orders-row {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr)
+            minmax(0, 1fr)
+            minmax(0, 1.4fr)
+            minmax(0, 0.9fr);
 
-        & .host-stats {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+        /* Checkout and Booked */
+        & > :nth-child(4),
+        & > :nth-child(5) {
+            display: none;
         }
     }
+}
+
+@media (max-width: 48rem) {
+    & .host-orders-row {
+        grid-template-columns:
+            5rem
+            minmax(0, 0.9fr)
+            minmax(0, 1fr)
+            minmax(0, 1.35fr)
+            minmax(0, 0.8fr);
+
+        & > [role="cell"],
+        & > [role="columnheader"] {
+            justify-content: center;
+            padding: 1rem 0.125rem;
+            font-size: 0.75rem;
+            text-align: center;
+            white-space: normal;
+            overflow-wrap: normal;
+
+            &:first-child,
+            &:last-child {
+                padding-inline: 0.125rem;
+            }
+        }
+    }
+
+    & .host-guest {
+        flex-direction: column;
+        gap: 0.375rem;
+        text-align: center;
+    }
+
+    & .host-status-select {
+        inline-size: 100%;
+        min-inline-size: 0;
+        padding: 0.375rem 0.125rem;
+        font-size: 0.75rem;
+    }
+}
 }

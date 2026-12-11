@@ -133,35 +133,42 @@ export function HostIndex() {
                 </p>
             ) : (
                 <>
-                    <div className="host-stats">
+                    <section className="host-stats" aria-label="Reservations overview">
                         <article>
-                            <span>Approved reservations total</span>
-                            <strong>
-                                ₪{approvedTotal.toLocaleString('en-US')}
-                            </strong>
+                            <img className="stat-icon" src="/icons/coins.png" alt="" />
+                            <div className="stat-content">
+                                <strong>₪{approvedTotal.toLocaleString('en-US')}</strong>
+                                <span>Approved reservations total</span>
+                            </div>
                         </article>
 
                         <article>
-                            <span>Total reservations</span>
-                            <strong>{hostOrders.length}</strong>
+                            <img className="stat-icon" src="/icons/calendar-date.svg" alt="" />
+                            <div className="stat-content">
+                                <strong>{hostOrders.length}</strong>
+                                <span>Total reservations</span>
+                            </div>
                         </article>
 
                         <article>
-                            <span>Pending requests</span>
-                            <strong>{pendingCount}</strong>
+                            <img className="stat-icon" src="/icons/clock.svg" alt="" />
+                            <div className="stat-content">
+                                <strong>{pendingCount}</strong>
+                                <span>Pending requests</span>
+                            </div>
                         </article>
 
                         <article>
-                            <span>Approved reservations</span>
-                            <strong>{approvedOrders.length}</strong>
+                            <img className="stat-icon" src="/icons/check-circle.svg" alt="" />
+                            <div className="stat-content">
+                                <strong>{approvedOrders.length}</strong>
+                                <span>Approved reservations</span>
+                            </div>
                         </article>
-                    </div>
+                    </section>
 
                     <h1>Reservations</h1>
-                    <p className="host-subtitle">
-                        Manage reservations for your listings.
-                    </p>
-
+            
                     <div className="host-filters" aria-label="Reservation status">
                         {STATUS_FILTERS.map(status => (
                             <button
