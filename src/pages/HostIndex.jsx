@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom'
 
 import { loadOrders, updateOrderStatus } from '../store/actions/order.actions'
 import { getStayGuestLabel } from '../services/stay/stay-search.service'
-import { showErrorMsg, showSuccessMsg } from '../services/event-bus.service'
+import { showErrorMsg } from '../services/event-bus.service'
 import { ConfirmBookingModal } from '../cmps/ConfirmBookingModal'
 
 const STATUS_FILTERS = ['all', 'pending', 'approved', 'declined']
@@ -101,7 +101,6 @@ export function HostIndex() {
             setIsSavingStatus(true)
             await updateOrderStatus(order._id, status)
             setPendingDecision(null)
-            showSuccessMsg(`Reservation ${status}`)
         } catch (err) {
             showErrorMsg(err.message || 'Cannot update reservation status')
         } finally {
