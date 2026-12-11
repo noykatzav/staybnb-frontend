@@ -29,7 +29,7 @@ export function StayProfile() {
         <nav className="stay-profile" aria-label="Profile">
             <NavLink
                 className="btn-host"
-                to={isHosting ? '/stay' : '/hosting'}
+                to={isHosting ? '/stay' : '/hosting/reservations'}
             >
                 {isHosting ? 'Switch to traveling' : 'Switch to hosting'}
             </NavLink>
@@ -58,7 +58,7 @@ export function StayProfile() {
                             Trips
                         </NavLink>
                     )}
-                    <NavLink to="/hosting" className="btn-host">
+                    <NavLink to="/hosting/reservations" className="btn-host">
                         <span>Switch to hosting</span>
                         <span>It&apos;s easy to start hosting and earn extra income.</span>
                     </NavLink>

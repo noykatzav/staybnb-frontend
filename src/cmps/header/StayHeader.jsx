@@ -82,7 +82,7 @@ export function StayHeader() {
 
                     {isHosting && (
                         <nav className="host-navigation" aria-label="Hosting">
-                            <NavLink to="/hosting" end>Reservations</NavLink>
+                            <NavLink to="/hosting/reservations" end>Reservations</NavLink>
                             <NavLink to="/hosting/listings">Listings</NavLink>
                         </nav>
                     )}

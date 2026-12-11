@@ -41,7 +41,8 @@ export function RootCmp() {
                     <Route path="user/:id" element={<UserDetails />} />
                     <Route path="chat" element={<Chat />} />
                     <Route path="admin" element={<AdminIndex />} />
-                    <Route path="hosting" element={<HostIndex />} />
+                    <Route path="/hosting" element={<Navigate to="/hosting/reservations" replace />} />
+                    <Route path="/hosting/reservations" element={<HostIndex />} />
                     <Route path="hosting/listings" element={<HostListings />} />
                     <Route path="hosting/listings/:stayId" element={<HostListingEdit />} />
                     <Route path="auth" element={<LoginSignup />}>
