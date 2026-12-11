@@ -1,6 +1,6 @@
-import { useMemo, useEffect } from 'react'
+import { useMemo, useEffect, useState } from 'react'
 import { useSelector } from 'react-redux'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 import { loadStays } from '../store/actions/stay.actions'
 
@@ -12,8 +12,14 @@ import { StayList } from '../cmps/StayList'
 
 export function StayIndex() {
     const { search: queryString } = useLocation()
+    const navigate = useNavigate()
     const filterBy = useMemo(() => getFilterFromSearchParams(new URLSearchParams(queryString)), [queryString])
+    const requestedPageIdx = Number(new URLSearchParams(queryString).get('pageIdx') ?? 0)
+    const pageIdx = Number.isSafeInteger(requestedPageIdx) && requestedPageIdx >= 0 ? requestedPageIdx : 0
     const stays = useSelector(storeState => storeState.stayModule.stays)
+    const [pageInfo, setPageInfo] = useState({ total: 0, pageCount: 0 })
+    const [isLoading, setIsLoading] = useState(true)
+    const [hasError, setHasError] = useState(false)
     const effectiveFilterBy = useMemo(() => {
         if (filterBy.checkIn || filterBy.checkOut) return filterBy
 
@@ -28,20 +34,55 @@ export function StayIndex() {
 
     useEffect(() => {
         let isCurrentRequest = true
+        setIsLoading(true)
+        setHasError(false)
 
-        loadStays(effectiveFilterBy).catch(() => {
-            if (isCurrentRequest) showErrorMsg('Cannot load stays')
+        loadStays({ ...effectiveFilterBy, pageIdx }).then(pageInfo => {
+            if (!isCurrentRequest || pageInfo === null) return
+
+            const lastPageIdx = Math.max(0, pageInfo.pageCount - 1)
+            if (pageIdx > lastPageIdx) {
+                const params = new URLSearchParams(queryString)
+                if (lastPageIdx) params.set('pageIdx', String(lastPageIdx))
+                else params.delete('pageIdx')
+                navigate({ search: params.toString() ? `?${params}` : '' }, { replace: true })
+                return
+            }
+
+            setPageInfo(pageInfo)
+            setIsLoading(false)
+        }).catch(() => {
+            if (isCurrentRequest) {
+                setHasError(true)
+                setIsLoading(false)
+                showErrorMsg('Cannot load stays')
+            }
         })
 
         return () => { isCurrentRequest = false }
-    }, [effectiveFilterBy])
+    }, [effectiveFilterBy, pageIdx, navigate, queryString])
+
+    function onPageChange(nextPageIdx) {
+        if (nextPageIdx === pageIdx) return
+        const params = new URLSearchParams(queryString)
+        if (nextPageIdx) params.set('pageIdx', String(nextPageIdx))
+        else params.delete('pageIdx')
+        navigate({ search: params.toString() ? `?${params}` : '' })
+        window.scrollTo({ top: 0, behavior: 'smooth' })
+    }
 
     return (
         <section className="stay-index">
-            <StayList 
+            {isLoading && <p className="stay-list-status" role="status">Loading stays...</p>}
+            {hasError && <p className="stay-list-status">Stays could not be loaded.</p>}
+            {!isLoading && !hasError && <StayList
                 stays={stays}
+                total={pageInfo.total}
+                pageIdx={pageIdx}
+                pageCount={pageInfo.pageCount}
+                onPageChange={onPageChange}
                 filterBy={filterBy}
-                effectiveFilterBy={effectiveFilterBy} />
+                effectiveFilterBy={effectiveFilterBy} />}
         </section>
     )
 }

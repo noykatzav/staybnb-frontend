@@ -22,3 +22,10 @@
     }
 
 }
+
+.stay-index .stay-list-status {
+    min-height: 30vh;
+    padding-block: 48px;
+    text-align: center;
+    color: var(--clr-text-secondary);
+}
