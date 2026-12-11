@@ -5,6 +5,7 @@ import { userService } from '../user'
 import demoStays from '../../data/demo-stays.json'
 
 const STORAGE_KEY = 'stay'
+const PAGE_SIZE = 20
 
 export const stayService = {
     query,
@@ -45,6 +46,11 @@ async function query(filterBy = {}) {
             (_getAvgRating(stay1) - _getAvgRating(stay2)) * -1)
     }
     stays = stays.map(({ _id, name, type, summary, price, bedrooms, beds, bathrooms, loc, imgUrls, reviews }) => ({ _id, name, type, summary, price, bedrooms, beds, bathrooms, loc, imgUrls, reviews }))
+    if (filterBy.pageInfo) {
+        const pageIdx = Number(filterBy.pageIdx) || 0
+        const total = stays.length
+        return { stays: stays.slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE), total, pageCount: Math.ceil(total / PAGE_SIZE) }
+    }
     return stays
 }
 

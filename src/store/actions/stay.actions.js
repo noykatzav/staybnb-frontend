@@ -7,8 +7,12 @@ let latestStaysRequestId = 0
 export async function loadStays(filterBy) {
     const requestId = ++latestStaysRequestId
     try {
-        const stays = await stayService.query(filterBy)
-        if (requestId === latestStaysRequestId) store.dispatch(getCmdSetStays(stays))
+        const { stays, total, pageCount } = await stayService.query({ ...filterBy, pageInfo: true })
+        if (requestId === latestStaysRequestId) {
+            store.dispatch(getCmdSetStays(stays))
+            return { total, pageCount }
+        }
+        return null
     } catch (err) {
         console.log('Cannot load stays', err)
         throw err

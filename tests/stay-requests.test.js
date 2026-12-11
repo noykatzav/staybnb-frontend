@@ -50,6 +50,19 @@ describe('stay requests', () => {
         assert.deepEqual(await remoteService.query(filterBy), { endpoint: 'stay', params: filterBy })
     })
 
+    it('requests a numbered page and returns its filtered total', async () => {
+        let queryParams
+        stayService.query = params => {
+            queryParams = params
+            return { stays: [{ _id: 'page-2' }], total: 41, pageCount: 3 }
+        }
+
+        const pageInfo = await loadStays({ pageIdx: 1, destination: 'Lisbon' })
+        assert.deepEqual(queryParams, { pageIdx: 1, destination: 'Lisbon', pageInfo: true })
+        assert.deepEqual(pageInfo, { total: 41, pageCount: 3 })
+        assert.deepEqual(store.getState().stayModule.stays, [{ _id: 'page-2' }])
+    })
+
     it('keeps the newest results when an older request finishes last', async () => {
         let resolveParis
         let resolveLondon
@@ -60,9 +73,9 @@ describe('stay requests', () => {
 
         const parisRequest = loadStays({ destination: 'Paris' })
         const londonRequest = loadStays({ destination: 'London' })
-        resolveLondon([{ _id: 'london' }])
+        resolveLondon({ stays: [{ _id: 'london' }], total: 1, pageCount: 1 })
         await londonRequest
-        resolveParis([{ _id: 'paris' }])
+        resolveParis({ stays: [{ _id: 'paris' }], total: 1, pageCount: 1 })
         await parisRequest
 
         assert.deepEqual(store.getState().stayModule.stays, [{ _id: 'london' }])
