@@ -2,9 +2,9 @@ import { hostService } from '../../services/host'
 import { store } from '../store'
 import { SET_HOST_LISTINGS, SET_HOST_LISTING, UPDATE_HOST_LISTING } from '../reducers/host.reducer'
 
-export async function loadHostListings() {
+export async function loadHostListings(hostId) {
     try {
-        const listings = await hostService.queryListings()
+        const listings = await hostService.queryListings(hostId)
         store.dispatch(getCmdSetHostListings(listings))
     } catch (err) {
         console.log('Cannot load host listings', err)

@@ -6,8 +6,7 @@ const STORAGE_KEY = 'stay'
 
 export const hostService = { queryListings, getListingById, saveListing }
 
-async function queryListings() {
-    const hostId = userService.getLoggedinUser()?._id
+async function queryListings(hostId) {
     if (!hostId) return []
 
     await stayService.query()

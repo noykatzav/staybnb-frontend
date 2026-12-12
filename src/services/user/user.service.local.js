@@ -7,8 +7,8 @@ const STORAGE_KEY_LOGGEDIN_USER = 'loggedinUser'
 
 const DEFAULT_LOGGEDIN_USER =     {
         "_id": "u103",
-        "username": "host103@email.com",
-        "password": "123456",
+        "username": "lucas.weber.103@staybnb-demo.test",
+        "password": "DemoOnly!Lucas103",
         "fullname": "Lucas Weber",
         "imgUrl": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200",
         "isHost": true,

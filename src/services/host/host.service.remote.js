@@ -1,10 +1,8 @@
 import { httpService } from '../http.service'
-import { userService } from '../user'
 
 export const hostService = { queryListings, getListingById, saveListing }
 
-async function queryListings() {
-    const hostId = userService.getLoggedinUser()?._id
+async function queryListings(hostId) {
     if (!hostId) return []
 
     return httpService.get('stay', { hostId })

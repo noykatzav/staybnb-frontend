@@ -11,28 +11,29 @@ export function HostListings() {
     const listings = useSelector(storeState => storeState.hostModule.listings)
     const [view, setView] = useState('gallery')
     const [isLoading, setIsLoading] = useState(true)
+    const [loadedUserId, setLoadedUserId] = useState(null)
     const [hasError, setHasError] = useState(false)
     const isGallery = view === 'gallery'
 
     useEffect(() => {
-        if (!user?._id) {
-            setIsLoading(false)
-            return
-        }
+        if (!user?._id) return
 
         let isCurrent = true
         async function onLoadListings() {
             try {
                 setIsLoading(true)
                 setHasError(false)
-                await loadHostListings()
+                await loadHostListings(user._id)
             } catch (err) {
                 if (isCurrent) {
                     setHasError(true)
                     showErrorMsg('Cannot load listings')
                 }
             } finally {
-                if (isCurrent) setIsLoading(false)
+                if (isCurrent) {
+                    setLoadedUserId(user._id)
+                    setIsLoading(false)
+                }
             }
         }
         onLoadListings()
@@ -42,7 +43,7 @@ export function HostListings() {
     let content
     if (!user) {
         content = <p><Link to="/auth/login">Log in</Link> to view your listings.</p>
-    } else if (isLoading) {
+    } else if (isLoading || loadedUserId !== user._id) {
         content = <p>Loading listings...</p>
     } else if (hasError) {
         content = <p>Listings could not be loaded.</p>
