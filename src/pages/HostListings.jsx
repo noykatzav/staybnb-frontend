@@ -77,7 +77,7 @@ function HostListingGallery({ listings }) {
                         <img src={listing.imgUrls?.[0]} alt="" />
                         <h2>{listing.name}</h2>
                         <p>{listing.type} in {listing.loc?.city}, {listing.loc?.country}</p>
-                        <p>${listing.price} per night</p>
+                        <p>₪{listing.price} per night</p>
                     </Link>
                 </li>
             ))}

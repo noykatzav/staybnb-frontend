@@ -1,60 +1,59 @@
-import { APIProvider, Map } from '@vis.gl/react-google-maps'
+import { APIProvider, Map, AdvancedMarker, useMap } from '@vis.gl/react-google-maps'
+
+import { useEffect } from 'react'
 
 const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY
+const MAP_ID = import.meta.env.VITE_GOOGLE_MAP_ID
 
-export function StayMap() {
-    const mapStyles =[
-        // Background / land
-        {
-            elementType: 'geometry',
-            stylers: [{ color: '#f5f5f2' }],
-        },
+function StayMapContent({ stays }) {
+    const map = useMap()
 
-        // Water – sea, lakes
-        {
-            featureType: 'water',
-            elementType: 'geometry',
-            stylers: [{ color: '#dceef3' }],
-        },
+    const validStays = stays.filter(stay =>
+        Number.isFinite(stay.loc?.lat) &&
+        Number.isFinite(stay.loc?.lng)
+    )
 
-        // Parks and green areas
-        {
-            featureType: 'poi.park',
-            elementType: 'geometry',
-            stylers: [{ color: '#e4eee2' }],
-        },
+    useEffect(() => {
+        if (!map || !validStays.length) return
 
-        // Roads
-        {
-            featureType: 'road',
-            elementType: 'geometry',
-            stylers: [{ color: '#ffffff' }],
-        },
-        {
-            featureType: 'road',
-            elementType: 'geometry.stroke',
-            stylers: [{ color: '#e8e8e5' }],
-        },
+        const bounds = new google.maps.LatLngBounds()
 
-        // Labels
-        {
-            elementType: 'labels.text.fill',
-            stylers: [{ color: '#777777' }],
-        },
-        {
-            elementType: 'labels.text.stroke',
-            stylers: [{ color: '#ffffff' }],
-        },
-    ]
+        validStays.forEach(stay => {
+            bounds.extend({
+                lat: stay.loc.lat,
+                lng: stay.loc.lng
+            })
+        })
 
+        map.fitBounds(bounds, 50)
+
+    }, [map, stays])
+
+    return (
+        <>
+            {validStays.map(stay => (
+                <AdvancedMarker
+                    key={stay._id}
+                    position={{
+                        lat: stay.loc.lat,
+                        lng: stay.loc.lng
+                    }}
+                />
+            ))}
+        </>
+    )
+}
+
+export function StayMap({ stays }) {
     return (
         <APIProvider apiKey={API_KEY}>
             <Map
-                style={{ width: '100%', height: '400px' }}
+                mapId={MAP_ID}
                 defaultCenter={{ lat: 32.0853, lng: 34.7818 }}
                 defaultZoom={12}
-                styles={mapStyles}
-            />
+            >
+                <StayMapContent stays={stays} />
+            </Map>
         </APIProvider>
     )
 }

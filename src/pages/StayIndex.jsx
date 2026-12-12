@@ -44,7 +44,9 @@ export function StayIndex() {
                 filterBy={filterBy}
                 effectiveFilterBy={effectiveFilterBy} />
 
-            <StayIndexMap></StayIndexMap>
+            <StayIndexMap
+                stays={stays}
+                filterBy={filterBy}/>
         </section>
     )
 }

@@ -1,10 +1,11 @@
 
 import { StayMap } from './StayMap'
 
-export function StayIndexMap() {
+export function StayIndexMap( { stays, filterBy } ) {
     return (
         <div className="stay-index-map">
-            <StayMap />
+            <StayMap 
+                stays={stays} />
         </div>
     )
 }
