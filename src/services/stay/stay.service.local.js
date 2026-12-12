@@ -105,14 +105,17 @@ async function save(stay) {
     return savedStay
 }
 
-async function addStayReview(stayId, txt) {
+async function addStayReview(stayId, txt, rate) {
+    if (!Number.isInteger(rate) || rate < 1 || rate > 5) throw new Error('Rate must be a whole number from 1 to 5')
+    if (typeof txt !== 'string' || !txt.trim()) throw new Error('Review text is required')
     // Later, this is all done by the backend
     const stay = await getById(stayId)
 
     const review = {
         id: makeId(),
         by: userService.getLoggedinUser(),
-        txt
+        txt,
+        rate
     }
     stay.reviews.push(review)
     await storageService.put(STORAGE_KEY, stay)

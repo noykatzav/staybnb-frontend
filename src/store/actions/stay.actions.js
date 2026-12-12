@@ -61,9 +61,9 @@ export async function updateStay(stay) {
     }
 }
 
-export async function addStayReview(stayId, txt) {
+export async function addStayReview(stayId, txt, rate) {
     try {
-        const review = await stayService.addStayReview(stayId, txt)
+        const review = await stayService.addStayReview(stayId, txt, rate)
         store.dispatch(getCmdAddStayReview(review))
         return review
     } catch (err) {

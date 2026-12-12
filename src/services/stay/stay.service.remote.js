@@ -29,7 +29,7 @@ async function save(stay) {
     return savedStay
 }
 
-async function addStayReview(stayId, txt) {
-    const savedReview = await httpService.post(`stay/${stayId}/review`, {txt})
+async function addStayReview(stayId, txt, rate) {
+    const savedReview = await httpService.post(`stay/${stayId}/review`, { txt, rate })
     return savedReview
 }

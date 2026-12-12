@@ -14,6 +14,9 @@ export const httpService = {
     post(endpoint, data) {
         return ajax(endpoint, 'POST', data)
     },
+    postFile(endpoint, file) {
+        return ajax(endpoint, 'POST', file, { 'Content-Type': file.type })
+    },
     put(endpoint, data) {
         return ajax(endpoint, 'PUT', data)
     },
@@ -22,11 +25,11 @@ export const httpService = {
     }
 }
 
-async function ajax(endpoint, method = 'GET', data = null) {
+async function ajax(endpoint, method = 'GET', data = null, headers = undefined) {
     const url = `${BASE_URL}${endpoint}`
     const params = (method === 'GET') ? data : null
     
-    const options = { url, method, data, params }
+    const options = { url, method, data, params, headers }
 
     try {
         const res = await axios(options)

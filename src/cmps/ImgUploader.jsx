@@ -29,7 +29,7 @@ export function ImgUploader({ onUploaded = null }) {
         <div className="img-uploader">
             {imgData.imgUrl && <img src={imgData.imgUrl} alt="Uploaded preview" />}
             <label htmlFor="imgUpload">{getUploadLabel()}</label>
-            <input type="file" onChange={onUploadImg} accept="image/*" id="imgUpload" disabled={isUploading} />
+            <input type="file" onChange={onUploadImg} accept="image/jpeg,image/png,image/webp,image/gif" id="imgUpload" disabled={isUploading} />
         </div>
     )
 }

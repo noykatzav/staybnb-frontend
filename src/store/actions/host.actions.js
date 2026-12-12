@@ -12,9 +12,9 @@ export async function loadHostListings(hostId) {
     }
 }
 
-export async function loadHostListing(stayId) {
+export async function loadHostListing(stayId, hostId) {
     try {
-        const listing = await hostService.getListingById(stayId)
+        const listing = await hostService.getListingById(stayId, hostId)
         store.dispatch(getCmdSetHostListing(listing))
     } catch (err) {
         console.log('Cannot load host listing', err)
@@ -22,9 +22,9 @@ export async function loadHostListing(stayId) {
     }
 }
 
-export async function updateHostListing(stay) {
+export async function updateHostListing(stay, hostId) {
     try {
-        const savedListing = await hostService.saveListing(stay)
+        const savedListing = await hostService.saveListing(stay, hostId)
         store.dispatch(getCmdUpdateHostListing(savedListing))
         return savedListing
     } catch (err) {
