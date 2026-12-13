@@ -46,6 +46,18 @@ describe('local stay query', () => {
         assert.deepEqual((await stayService.query({ destination: '', adults: 1, children: 0, pets: 0 })).map(stay => stay._id), ['a', 'b', 'c'])
     })
 
+    it('combines advanced filters', async () => {
+        const original = stays.map(stay => ({ ...stay, amenities: [...stay.amenities] }))
+        Object.assign(stays[0], { price: 100, bedrooms: 2, beds: 3, bathrooms: 1, type: 'Hotel suite', labels: ['Guest favorite'], amenities: ['Kitchen', 'Wifi'] })
+        Object.assign(stays[1], { price: 200, bedrooms: 1, beds: 1, bathrooms: 1, type: 'Apartment', amenities: ['Kitchen'] })
+        try {
+            const result = await stayService.query({ minPrice: 100, maxPrice: 100, bedrooms: 2, beds: 3, bathrooms: 1, type: 'Hotel suite', label: 'Guest favorite', amenities: ['Kitchen', 'Wifi'] })
+            assert.deepEqual(result.map(stay => stay._id), ['a'])
+        } finally {
+            stays.forEach((stay, idx) => Object.assign(stay, original[idx]))
+        }
+    })
+
     it('excludes blocked dates', async () => {
         assert.deepEqual((await stayService.query({ checkIn: '2026-12-12', checkOut: '2026-12-13' })).map(stay => stay._id), ['b', 'c', 'd'])
         assert.deepEqual((await stayService.query({ checkIn: '2026-12-13', checkOut: '2026-12-14' })).map(stay => stay._id), ['a', 'b', 'c', 'd'])

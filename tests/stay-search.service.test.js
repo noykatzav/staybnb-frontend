@@ -2,6 +2,8 @@ import assert from 'node:assert/strict'
 import { describe, it } from 'node:test'
 import {
     changeGuestCount,
+    getAdvancedFilterDefaults,
+    getNightlyPriceBounds,
     getStaySearchLabels,
     getFilterFromSearchParams,
     getSearchParamsFromFilter,
@@ -24,21 +26,34 @@ describe('stay search values', () => {
         const params = getSearchParamsFromFilter({ destination: ' Lisbon ', checkIn: '2026-12-31', checkOut: '', ...emptyGuests })
         assert.equal(params.toString(), 'destination=Lisbon&checkIn=2026-12-31&checkOut=2027-01-01')
         assert.deepEqual(getFilterFromSearchParams(params), {
-            destination: 'Lisbon', checkIn: '2026-12-31', checkOut: '2027-01-01', ...emptyGuests,
+            destination: 'Lisbon', checkIn: '2026-12-31', checkOut: '2027-01-01', ...emptyGuests, ...getAdvancedFilterDefaults(),
         })
     })
 
     it('restores a URL search and normalizes invalid values', () => {
         const filter = getFilterFromSearchParams(new URLSearchParams('destination=Porto&checkIn=2026-02-30&checkOut=2026-03-04&adults=-2&children=17&infants=9&pets=x'))
         assert.deepEqual(filter, {
-            destination: 'Porto', checkIn: '', checkOut: '', adults: 1, children: 15, infants: 5, pets: 0,
+            destination: 'Porto', checkIn: '', checkOut: '', adults: 1, children: 15, infants: 5, pets: 0, ...getAdvancedFilterDefaults(),
         })
     })
 
     it('preserves submitted guest counts in the URL', () => {
-        const params = getSearchParamsFromFilter({ destination: '', checkIn: '', checkOut: '', adults: 2, children: 1, infants: 1, pets: 1 })
+        const params = getSearchParamsFromFilter({ destination: '', checkIn: '', checkOut: '', adults: 2, children: 1, infants: 1, pets: 1, ...getAdvancedFilterDefaults() })
         assert.equal(params.toString(), 'adults=2&children=1&infants=1&pets=1')
-        assert.deepEqual(getFilterFromSearchParams(params), { destination: '', checkIn: '', checkOut: '', adults: 2, children: 1, infants: 1, pets: 1 })
+        assert.deepEqual(getFilterFromSearchParams(params), { destination: '', checkIn: '', checkOut: '', adults: 2, children: 1, infants: 1, pets: 1, ...getAdvancedFilterDefaults() })
+    })
+    it('round trips amenities revealed by Show more', () => {
+        const filter = getFilterFromSearchParams(new URLSearchParams('amenities=Balcony&amenities=Pets+allowed&amenities=Sea+view'))
+        assert.deepEqual(filter.amenities, ['Balcony', 'Pets allowed', 'Sea view'])
+        assert.deepEqual(getSearchParamsFromFilter(filter).getAll('amenities'), ['Balcony', 'Pets allowed', 'Sea view'])
+    })
+
+    it('round trips advanced filters and converts total prices', () => {
+        const filter = { destination: '', checkIn: '', checkOut: '', ...emptyGuests, ...getAdvancedFilterDefaults(), minPrice: 300, maxPrice: 900, priceMode: 'total', bedrooms: 2, amenities: ['Wifi', 'Kitchen'], label: 'Guest favorite' }
+        const parsed = getFilterFromSearchParams(getSearchParamsFromFilter(filter))
+        assert.equal(parsed.priceMode, 'total')
+        assert.deepEqual(parsed.amenities, ['Kitchen', 'Wifi'])
+        assert.deepEqual(getNightlyPriceBounds(parsed, 3), { minPrice: 100, maxPrice: 300 })
     })
 })
 describe('guest counters', () => {

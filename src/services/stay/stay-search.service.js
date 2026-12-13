@@ -2,6 +2,22 @@ import { dateService } from '../date.service.js'
 import { getStayDateLabel } from '../stay/util.service.js'
 
 const GUEST_KEYS = ['adults', 'children', 'infants', 'pets']
+export const FILTER_AMENITIES = ['Kitchen', 'Wifi', 'Free parking', 'Washer', 'Heating', 'Air conditioning', 'Workspace', 'Pool', 'Hot tub', 'Self check-in', 'Balcony', 'Fireplace', 'Garden', 'Mountain view', 'Pets allowed', 'Sea view']
+export const ADVANCED_KEYS = ['minPrice', 'maxPrice', 'priceMode', 'bedrooms', 'beds', 'bathrooms', 'amenities', 'label', 'type']
+
+function validNumber(value) {
+    const number = Number(value)
+    return value !== null && value !== '' && Number.isFinite(number) && number >= 0 ? number : 0
+}
+
+export function getNightlyPriceBounds(filterBy, duration) {
+    const divisor = filterBy.priceMode === 'total' ? Math.max(1, duration) : 1
+    return { minPrice: filterBy.minPrice / divisor, maxPrice: filterBy.maxPrice / divisor }
+}
+
+export function getAdvancedFilterDefaults() {
+    return { minPrice: 0, maxPrice: 0, priceMode: 'nightly', bedrooms: 0, beds: 0, bathrooms: 0, amenities: [], label: '', type: '' }
+}
 
 export function getFilterFromSearchParams(searchParams) {
     const filterBy = {
@@ -17,6 +33,19 @@ export function getFilterFromSearchParams(searchParams) {
             ? Math.min(value, key === 'adults' || key === 'children' ? 16 : 5)
             : 0
     }
+
+    Object.assign(filterBy, {
+        minPrice: validNumber(searchParams.get('minPrice')),
+        maxPrice: validNumber(searchParams.get('maxPrice')),
+        priceMode: searchParams.get('priceMode') === 'total' ? 'total' : 'nightly',
+        bedrooms: Math.floor(validNumber(searchParams.get('bedrooms'))),
+        beds: Math.floor(validNumber(searchParams.get('beds'))),
+        bathrooms: Math.floor(validNumber(searchParams.get('bathrooms'))),
+        amenities: FILTER_AMENITIES.filter(value => searchParams.getAll('amenities').includes(value)),
+        label: searchParams.get('label') === 'Guest favorite' ? 'Guest favorite' : '',
+        type: searchParams.get('type') === 'Hotel suite' ? 'Hotel suite' : '',
+    })
+    if (filterBy.maxPrice && filterBy.minPrice > filterBy.maxPrice) filterBy.maxPrice = 0
 
     if (filterBy.children && !filterBy.adults) filterBy.adults = 1
     if (filterBy.adults + filterBy.children > 16) filterBy.children = 16 - filterBy.adults
@@ -44,6 +73,15 @@ export function getSearchParamsFromFilter(filterBy) {
     for (const key of GUEST_KEYS) {
         if (filterBy[key] > 0) searchParams.set(key, String(filterBy[key]))
     }
+    for (const key of ['minPrice', 'maxPrice', 'bedrooms', 'beds', 'bathrooms']) {
+        if (filterBy[key] > 0) searchParams.set(key, String(filterBy[key]))
+    }
+    if (filterBy.priceMode === 'total') searchParams.set('priceMode', 'total')
+    for (const amenity of FILTER_AMENITIES) {
+        if (filterBy.amenities?.includes(amenity)) searchParams.append('amenities', amenity)
+    }
+    if (filterBy.label === 'Guest favorite') searchParams.set('label', filterBy.label)
+    if (filterBy.type === 'Hotel suite') searchParams.set('type', filterBy.type)
     return searchParams
 }
 
