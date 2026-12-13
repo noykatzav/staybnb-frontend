@@ -5,8 +5,9 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { loadStays } from '../store/actions/stay.actions'
 
 import { showErrorMsg } from '../services/event-bus.service'
-import { getFilterFromSearchParams } from '../services/stay/stay-search.service'
+import { getFilterFromSearchParams, getNightlyPriceBounds } from '../services/stay/stay-search.service'
 import { dateService } from '../services/date.service'
+import { getStayDuration } from '../services/stay/util.service'
 
 import { StayList } from '../cmps/StayList'
 
@@ -37,7 +38,7 @@ export function StayIndex() {
         setIsLoading(true)
         setHasError(false)
 
-        loadStays({ ...effectiveFilterBy, pageIdx }).then(pageInfo => {
+        loadStays({ ...effectiveFilterBy, ...getNightlyPriceBounds(filterBy, getStayDuration(effectiveFilterBy)), pageIdx }).then(pageInfo => {
             if (!isCurrentRequest || pageInfo === null) return
 
             const lastPageIdx = Math.max(0, pageInfo.pageCount - 1)
@@ -60,7 +61,7 @@ export function StayIndex() {
         })
 
         return () => { isCurrentRequest = false }
-    }, [effectiveFilterBy, pageIdx, navigate, queryString])
+    }, [effectiveFilterBy, filterBy, pageIdx, navigate, queryString])
 
     function onPageChange(nextPageIdx) {
         if (nextPageIdx === pageIdx) return

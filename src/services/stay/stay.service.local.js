@@ -59,6 +59,14 @@ function _filterStays(stays, filterBy) {
     const guestCount = (filterBy.adults || 0) + (filterBy.children || 0)
 
     return stays.filter(stay => {
+        if (filterBy.minPrice && stay.price < filterBy.minPrice) return false
+        if (filterBy.maxPrice && stay.price > filterBy.maxPrice) return false
+        for (const key of ['bedrooms', 'beds', 'bathrooms']) {
+            if (filterBy[key] > 0 && (stay[key] || 0) < filterBy[key]) return false
+        }
+        if (filterBy.type && stay.type !== filterBy.type) return false
+        if (filterBy.label && !stay.labels?.includes(filterBy.label)) return false
+        if (filterBy.amenities?.some(amenity => !stay.amenities?.includes(amenity))) return false
         if (destination && ![stay.loc?.city, stay.loc?.country].some(value => value?.toLocaleLowerCase().includes(destination))) return false
         if (guestCount && (!Number.isFinite(stay.capacity) || stay.capacity < guestCount)) return false
         if (filterBy.pets > 0 && !stay.amenities?.includes('Pets allowed')) return false

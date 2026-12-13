@@ -1,0 +1,377 @@
+.stay-filters-row {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    overflow-x: auto;
+    padding-block: 10px;
+    scrollbar-width: none;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity .22s ease .4s, transform .22s ease .4s, visibility 0s .4s;
+
+    @media (width < 875px) {
+        justify-content: start;
+    }
+}
+
+/* The expanded search form occupies the filter row's space. */
+.stay-header.search.has-filters:has(.stay-search.open, .mobile-search-dialog) .stay-filters-row {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    transition: opacity .22s ease, transform .22s ease, visibility 0s .22s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .stay-filters-row,
+    .stay-header.search.has-filters:has(.stay-search.open, .mobile-search-dialog) .stay-filters-row {
+        transition: none;
+        transform: none;
+    }
+}
+
+.stay-filters-row::-webkit-scrollbar {
+    display: none;
+}
+
+.stay-filters-row>button,
+.amenity-options button {
+    min-height: 34px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 24px;
+    background: #fff;
+    color: #222;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 16px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.stay-filters-row>.filters-trigger {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    align-items: center;
+    gap: 7px;
+    margin-inline-end: 12px;
+    font-weight: 500;
+}
+
+.stay-filters-row button:hover,
+.amenity-options button:hover {
+    border-color: #222;
+}
+
+.stay-filters-row button.selected,
+.amenity-options button[aria-pressed="true"] {
+    border: 2px solid #222;
+    padding: 7px 11px;
+}
+
+.stay-filters-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #0008;
+}
+
+.stay-filters-modal {
+    font-family: "Airbnb Cereal VF", Circular, -apple-system, system-ui, Roboto, sans-serif;
+    font-size: 14px;
+    display: grid;
+    grid-template-rows: 64px minmax(0, 1fr) 88px;
+    width: min(100%, 568px);
+    max-height: min(calc(100dvh - 48px), 720px);
+    overflow: hidden;
+    border-radius: 32px;
+    background: #fff;
+    color: #222;
+    box-shadow: 0 8px 28px #0003;
+}
+
+.stay-filters-modal>header {
+    display: grid;
+    grid-template-columns: 40px 1fr 40px;
+    align-items: center;
+    padding-inline: 24px;
+    border-bottom: 1px solid #ddd;
+}
+
+.stay-filters-modal>header h2 {
+    grid-column: 2;
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+    text-align: center;
+}
+
+.stay-filters-modal>header button {
+    grid-column: 3;
+    border: 0;
+    background: transparent;
+    color: #222;
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.stay-filters-content {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-inline: 24px;
+}
+
+.stay-filters-content section {
+    padding-block: 32px;
+    border-bottom: 1px solid #ddd;
+}
+
+.stay-filters-content h3 {
+    margin: 0 0 24px;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 24px;
+}
+
+.stay-filters-content h4 {
+    margin: 28px 0 16px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.price-modes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 4px;
+    border-radius: 40px;
+    background: #f2f2f2;
+}
+
+.price-modes button {
+    min-height: 48px;
+    border: 0;
+    border-radius: 32px;
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
+}
+
+.price-modes button[aria-pressed="true"] {
+    background: #fff;
+    box-shadow: 0 2px 8px #0002;
+}
+
+.price-range {
+    position: relative;
+    height: 32px;
+    margin-top: 32px;
+}
+
+.price-track {
+    position: absolute;
+    top: 15px;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: #e51d5a;
+}
+
+.price-range input {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 32px;
+    margin: 0;
+    appearance: none;
+    background: transparent;
+    pointer-events: none;
+}
+
+.price-range input::-webkit-slider-thumb {
+    width: 32px;
+    height: 32px;
+    appearance: none;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px #0001;
+    pointer-events: auto;
+    cursor: grab;
+}
+
+.price-range input::-moz-range-thumb {
+    width: 30px;
+    height: 30px;
+    border: 1px solid #ddd;
+    border-radius: 50%;
+    background: #fff;
+    pointer-events: auto;
+    cursor: grab;
+}
+
+.price-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.price-fields label {
+    display: grid;
+    gap: 8px;
+    color: #6a6a6a;
+    font-size: 14px;
+}
+
+.price-fields label span {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    align-items: center;
+    gap: 4px;
+    min-height: 48px;
+    padding-inline: 16px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    color: #222;
+}
+
+.price-fields input {
+    min-width: 0;
+    width: 100%;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    font: inherit;
+    color: inherit;
+}
+
+.room-stepper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 32px 48px 32px;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+}
+
+.room-stepper button {
+    width: 32px;
+    height: 32px;
+    border: 0;
+    border-radius: 50%;
+    background: #f2f2f2;
+    font-family: inherit;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.room-stepper button:disabled {
+    opacity: .4;
+    cursor: default;
+}
+
+.room-stepper output {
+    text-align: center;
+}
+
+.amenity-options {
+    display: block;
+}
+
+.amenity-options button {
+    display: inline-grid;
+    grid-template-columns: 24px max-content;
+    align-items: center;
+    gap: 8px;
+    min-height: 48px;
+    margin: 0 8px 12px 0;
+    padding: 11px 16px;
+    font-size: 14px;
+    line-height: 18px;
+}
+
+.more-amenities { margin-top: 12px; }
+.amenities-show-more { display: inline-grid; grid-auto-flow: column; align-items: center; gap: 8px; margin-top: 16px; padding: 0; border: 0; background: transparent; color: #222; font: inherit; font-size: 14px; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.amenities-show-more span { display: inline-block; font-size: 22px; line-height: 12px; text-decoration: none; }
+.amenities-show-more[aria-expanded="true"] span { transform: rotate(180deg); }
+.amenity-options button img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+}
+
+.stay-filters-modal>footer {
+    display: grid;
+    grid-template-columns: 1fr max-content;
+    align-items: center;
+    gap: 16px;
+    padding-inline: 24px;
+    border-top: 1px solid #ddd;
+    box-shadow: 0 -4px 12px #0001;
+}
+
+.stay-filters-modal>footer button {
+    width: max-content;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.stay-filters-modal>footer button:last-child {
+    min-height: 48px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: #222;
+    color: #fff;
+    font-weight: 500;
+}
+
+.stay-filters-modal :focus-visible,
+.stay-filters-row :focus-visible {
+    outline: 2px solid #222;
+    outline-offset: 2px;
+}
+
+@media (min-width: 750px) {
+    .stay-header.search.has-filters .header-content { height: 9.75rem; }
+    .stay-header.search.has-filters::before { height: 9.75rem; }
+    .stay-header.search.has-filters .stay-filters-row {
+        position: absolute;
+        top: 6rem;
+        left: 0;
+        right: 0;
+    }
+}
+
+@media (width < 750px) {
+    .stay-filters-backdrop {
+        padding: 0;
+        place-items: end stretch;
+    }
+
+    .stay-filters-modal {
+        width: 100%;
+        max-height: 95dvh;
+        border-radius: 24px 24px 0 0;
+    }
+
+    .stay-filters-row {
+        margin-inline: -1rem;
+        padding-inline: 1rem;
+    }
+}

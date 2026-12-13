@@ -98,7 +98,7 @@ export function StaySearch({ filterBy, onSearch, isMobile = false }) {
     function onSubmitSearch(ev) {
         ev.preventDefault()
         restoreFocusFieldRef.current = ''
-        const searchParams = getSearchParamsFromFilter(filterToEdit)
+        const searchParams = getSearchParamsFromFilter({ ...filterBy, ...filterToEdit })
         setFilterToEdit(getFilterFromSearchParams(searchParams))
         setActiveField(null)
         setIsMobileSearchOpen(false)

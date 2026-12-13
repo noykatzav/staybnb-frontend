@@ -26,7 +26,7 @@ Services can use local browser storage or a remote backend.
 
 | Command | Mode |
 | --- | --- |
-| `npm run dev` | Local browser-storage services (default) |
+| `npm run dev` | Remote services (default) |
 | `npm run dev:local` | Local browser-storage services |
 | `npm run dev:remote` | Remote services |
 
@@ -36,7 +36,7 @@ When running against the backend, the API base URL is `http://localhost:3030/api
 
 | Command | Purpose |
 | --- | --- |
-| `npm run dev` | Start Vite using local browser-storage services (default) |
+| `npm run dev` | Start Vite using remote services (default) |
 | `npm run dev:local` | Start Vite using local browser-storage services |
 | `npm run dev:remote` | Start Vite using remote services |
 | `npm run build` | Create a production build in `dist/` |
