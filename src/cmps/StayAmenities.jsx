@@ -9,7 +9,7 @@ const amenityIcons = {
     Washer: '/icons/washer.svg',
     Dryer: '/icons/dryer.svg',
     Pool: '/icons/pool.svg',
-    'Hot tub': '/icons/hot-tub.svg',
+    'Hot tub': '/icons/pool.svg',
     Gym: '/icons/gym.svg',
     Workspace: '/icons/workspace.svg',
     'Pets allowed': '/icons/pets.svg',
@@ -19,6 +19,10 @@ const amenityIcons = {
     Dishwasher: '/icons/dishwasher.svg',
     'Coffee maker': '/icons/coffee-maker.svg',
     'BBQ grill': '/icons/bbq-grill.svg',
+    Fireplace: '/icons/flame.svg',
+    'Self check-in': '/icons/self-check-in.svg',
+    'Mountain view': '/icons/mountain-view.svg',
+    'Sea view': '/icons/sea-view.svg',
 }
 
 export function StayAmenities({ amenities }) {
