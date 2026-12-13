@@ -89,7 +89,11 @@ function StayMapContent({ stays, destination, onBoundsChange }) {
                         lat: stay.loc.lat,
                         lng: stay.loc.lng
                     }}
-                />
+                >                    
+                    <div className="stay-map-marker">
+                        ₪{stay.price}
+                    </div>
+                </AdvancedMarker>
             ))}
         </>
     )
@@ -103,6 +107,8 @@ export function StayMap({ stays, destination, onBoundsChange }) {
                 defaultCenter={{ lat: 32.0853, lng: 34.7818 }}
                 defaultZoom={10}
                 style={{ width: '100%', height: '100%' }}
+                disableDefaultUI={true}
+                gestureHandling="greedy"
             >
 
                 <StayMapContent 
