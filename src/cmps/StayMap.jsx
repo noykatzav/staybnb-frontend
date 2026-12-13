@@ -10,6 +10,7 @@ function StayMapContent({ stays, destination, onBoundsChange }) {
 
     const isProgrammaticFit = useRef(false)
     const hasMapInitialized = useRef(false)
+    const isUserInteraction = useRef(false)
 
     const validStays = stays.filter(stay =>
         Number.isFinite(stay.loc?.lat) &&
@@ -20,7 +21,11 @@ function StayMapContent({ stays, destination, onBoundsChange }) {
     useEffect(() => {
         if (!map) return
 
-        const listener = map.addListener('idle', () => {            
+        const dragListener = map.addListener('dragstart', () => {
+            isUserInteraction.current = true
+        })
+
+        const idleListener = map.addListener('idle', () => {
             if (isProgrammaticFit.current) {
                 isProgrammaticFit.current = false
                 hasMapInitialized.current = true
@@ -31,6 +36,10 @@ function StayMapContent({ stays, destination, onBoundsChange }) {
                 hasMapInitialized.current = true
                 return
             }
+
+            if (!isUserInteraction.current) return
+
+            isUserInteraction.current = false
 
             const bounds = map.getBounds()
             if (!bounds) return
@@ -46,7 +55,10 @@ function StayMapContent({ stays, destination, onBoundsChange }) {
             })
         })
 
-        return () => listener.remove()
+        return () => {
+            dragListener.remove()
+            idleListener.remove()
+        }
     }, [map, onBoundsChange])
 
     // Fit map to stays when destination changes

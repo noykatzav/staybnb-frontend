@@ -26,7 +26,7 @@ export function StaySearch({ filterBy, onSearch, isMobile = false, navigationTyp
     const hasGuestFilter = adults + children + infants + pets > 0
     const hasSearchFilter = Boolean(destination || checkIn || hasGuestFilter)
     const compactFields = [
-        { field: 'destination', label: 'Where', value: bounds ? 'Homes in map area' : compactLabels.destination },
+        { field: 'destination', label: 'Where', value: bounds ? 'Map area' : compactLabels.destination },
         { field: 'dates', label: 'When', value: compactLabels.dates },
         { field: 'guests', label: 'Who', value: compactLabels.guests },
     ]
@@ -73,7 +73,6 @@ export function StaySearch({ filterBy, onSearch, isMobile = false, navigationTyp
 
     function onOpenField(field) {
         restoreFocusFieldRef.current = ''
-        console.log('OPEN FIELD:', field)
         setActiveField(field)
     }
 
@@ -151,7 +150,11 @@ export function StaySearch({ filterBy, onSearch, isMobile = false, navigationTyp
         isMobile={isMobile}
         popoverTarget={popoverTarget}
         destination={destination}
-        setDestination={destination => onChangeFilter({ destination })}
+        bounds={bounds}
+        setDestination={destination => onChangeFilter({
+            destination,
+            bounds: null,
+        })}
         isDestinationOpen={activeField === 'destination'}
         onOpenDestination={() => onOpenField('destination')}
         onCloseDestination={() => onCloseField('destination')}

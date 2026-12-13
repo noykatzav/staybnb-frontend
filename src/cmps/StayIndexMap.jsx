@@ -1,4 +1,3 @@
-
 import { StayMap } from './StayMap'
 
 export function StayIndexMap( { stays, destination, onMapBoundsChange } ) {
