@@ -1,6 +1,6 @@
 import { useMemo, useEffect } from 'react'
 import { useSelector } from 'react-redux'
-import { useLocation } from 'react-router-dom'
+import { useLocation, useNavigate } from 'react-router-dom'
 
 import { loadStays } from '../store/actions/stay.actions'
 
@@ -12,7 +12,9 @@ import { StayList } from '../cmps/StayList'
 import { StayIndexMap } from '../cmps/StayIndexMap'
 
 export function StayIndex() {
+    const navigate = useNavigate()
     const { search: queryString } = useLocation()
+
     const filterBy = useMemo(() => getFilterFromSearchParams(new URLSearchParams(queryString)), [queryString])
     const stays = useSelector(storeState => storeState.stayModule.stays)
     const effectiveFilterBy = useMemo(() => {
@@ -27,6 +29,8 @@ export function StayIndex() {
         }
     }, [filterBy])
 
+    const showMap = Boolean(filterBy.destination || filterBy.bounds)
+
     useEffect(() => {
         let isCurrentRequest = true
 
@@ -37,6 +41,22 @@ export function StayIndex() {
         return () => { isCurrentRequest = false }
     }, [effectiveFilterBy])
 
+    function onMapBoundsChange(bounds) {
+        const searchParams = new URLSearchParams(queryString)
+
+        searchParams.delete('destination')
+
+        searchParams.set('north', bounds.north)
+        searchParams.set('south', bounds.south)
+        searchParams.set('east', bounds.east)
+        searchParams.set('west', bounds.west)
+
+        navigate({
+            pathname: '/stay',
+            search: searchParams.toString()
+        }, { replace: true })
+    }
+
     return (
         <section className="stay-index">
             <StayList 
@@ -44,9 +64,12 @@ export function StayIndex() {
                 filterBy={filterBy}
                 effectiveFilterBy={effectiveFilterBy} />
 
-            <StayIndexMap
-                stays={stays}
-                filterBy={filterBy}/>
+            {showMap && (
+                <StayIndexMap
+                    stays={stays}
+                    destination={filterBy.destination}
+                    onMapBoundsChange={onMapBoundsChange} />
+            )}
         </section>
     )
 }
