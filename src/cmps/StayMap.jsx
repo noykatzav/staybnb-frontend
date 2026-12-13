@@ -101,7 +101,8 @@ export function StayMap({ stays, destination, onBoundsChange }) {
             <Map
                 mapId={MAP_ID}
                 defaultCenter={{ lat: 32.0853, lng: 34.7818 }}
-                defaultZoom={12}
+                defaultZoom={10}
+                style={{ width: '100%', height: '100%' }}
             >
 
                 <StayMapContent 

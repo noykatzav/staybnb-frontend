@@ -58,7 +58,7 @@ export function StayIndex() {
     }
 
     return (
-        <section className="stay-index">
+        <section className={`stay-index ${showMap ? 'with-map' : ''}`}>
             <StayList 
                 stays={stays}
                 filterBy={filterBy}
