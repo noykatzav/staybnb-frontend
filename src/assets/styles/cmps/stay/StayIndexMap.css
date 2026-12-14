@@ -1,9 +1,9 @@
 .stay-index-map {
     width: 100%;
-    height: calc(100vh - 64px - 96px);
+    height: calc(100vh - 64px - 150px);
     
     position: sticky;
-    top: calc(96px + 40px);
+    top: calc(150px + 40px);
     align-self: start;
     margin-block: 20px;
 
