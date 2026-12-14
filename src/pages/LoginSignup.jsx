@@ -26,7 +26,7 @@ export function LoginSignup() {
             showErrorMsg('Could not log out')
         }
     }
-    
+
     function onClose() {
         if (location.state?.backgroundLocation) {
             navigate(-1)
@@ -42,8 +42,8 @@ export function LoginSignup() {
                     <h3>Hello {user.fullname}</h3>
                     <button onClick={onLogout}>Logout</button>
                 </div>
-                ) : (
-                    <>
+            ) : (
+                <>
                     <nav className="loginsignup-tabs">
                         <NavLink to="login" state={location.state}>
                             Log in
@@ -67,6 +67,7 @@ export function Login() {
     const [credentials, setCredentials] = useState({ username: '', password: '' })
 
     const navigate = useNavigate()
+    const location = useLocation()
 
     async function onLogin(ev = null) {
         if (ev) ev.preventDefault()
@@ -74,7 +75,7 @@ export function Login() {
         if (!credentials.username || !credentials.password) return
         try {
             await login(credentials)
-            navigate('/')
+            navigate(location.state?.returnTo || '/', { replace: true })
         } catch (err) {
             showErrorMsg('Invalid username or password')
         }
@@ -85,7 +86,7 @@ export function Login() {
         const value = ev.target.value
         setCredentials({ ...credentials, [field]: value })
     }
-    
+
     return (
         <form className="login-form" onSubmit={onLogin}>
             <div className="loginsignup-form-field">
@@ -101,7 +102,7 @@ export function Login() {
                 />
                 <label>Email</label>
             </div>
-            
+
             <div className="loginsignup-form-field">
                 <input
                     type="password"
@@ -133,7 +134,7 @@ export function Signup() {
         const value = ev.target.value
         setCredentials({ ...credentials, [field]: value })
     }
-    
+
     async function onSignup(ev = null) {
         if (ev) ev.preventDefault()
 
@@ -151,7 +152,7 @@ export function Signup() {
         setCredentials(prevCredentials => ({
             ...prevCredentials,
             imgUrl
-        }))    
+        }))
     }
 
     return (

@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from 'react'
-import { useParams, useSearchParams, useNavigate } from 'react-router-dom'
+import { useSelector } from 'react-redux'
+import { useParams, useSearchParams, useNavigate, useLocation } from 'react-router-dom'
 import { showErrorMsg } from '../services/event-bus.service'
 import { StayGallery } from '../cmps/StayGallery'
 import { StayAmenities } from '../cmps/StayAmenities'
@@ -19,6 +20,8 @@ export function StayDetails() {
     const [searchParams, setSearchParams] = useSearchParams()
     const filterBy = getFilterFromSearchParams(searchParams)
     const navigate = useNavigate()
+    const location = useLocation()
+    const user = useSelector(storeState => storeState.userModule.user)
 
     const dateRange = {
         checkIn: filterBy.checkIn,
@@ -116,34 +119,45 @@ export function StayDetails() {
         }, { replace: true, preventScrollReset: true })
     }
 
-   function onReserve(selectedGuests) {
-         if (!Number.isFinite(nightCount) || nightCount <= 0) {
-        showErrorMsg('Please select valid dates')
-        return
-    }
+    function onReserve(selectedGuests) {
+        if (!Number.isFinite(nightCount) || nightCount <= 0) {
+            showErrorMsg('Please select valid dates')
+            return
+        }
 
-    if (selectedGuests.adults < 1) {
-        showErrorMsg('Please select at least one adult')
-        return
-    }
+        if (selectedGuests.adults < 1) {
+            showErrorMsg('Please select at least one adult')
+            return
+        }
 
-    const guestCount = selectedGuests.adults + selectedGuests.children
+        const guestCount = selectedGuests.adults + selectedGuests.children
 
-    if (guestCount > stay.capacity) {
-        showErrorMsg(`This stay allows up to ${stay.capacity} guests`)
-        return
-    }
+        if (guestCount > stay.capacity) {
+            showErrorMsg(`This stay allows up to ${stay.capacity} guests`)
+            return
+        }
 
-    const bookingParams = new URLSearchParams(searchParams)
+        const bookingParams = new URLSearchParams(searchParams)
 
-    bookingParams.set('checkIn', dateRange.checkIn)
-    bookingParams.set('checkOut', dateRange.checkOut)
+        bookingParams.set('checkIn', dateRange.checkIn)
+        bookingParams.set('checkOut', dateRange.checkOut)
 
-    for (const field of ['adults', 'children', 'infants', 'pets']) {
-        bookingParams.set(field, String(selectedGuests[field] || 0))
-    }
+        for (const field of ['adults', 'children', 'infants', 'pets']) {
+            bookingParams.set(field, String(selectedGuests[field] || 0))
+        }
 
-    navigate(`/book/stays/${stayId}?${bookingParams.toString()}`)
+        const bookingUrl = `/book/stays/${stayId}?${bookingParams.toString()}`
+
+        if (!user) {
+            navigate('/auth/login', {
+                state: {
+                    backgroundLocation: location,
+                    returnTo: bookingUrl,
+                },
+            })
+            return
+        }
+        navigate(bookingUrl)
     }
 
     function onNavBooking() {
