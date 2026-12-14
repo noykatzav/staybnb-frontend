@@ -13,6 +13,7 @@ export function StayOrder({
   onReserve,
   bookingButtonRef,
   isSaving = false,
+  onUpdateGuests,
 }) {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
   const [activeDateField, setActiveDateField] = useState('checkIn')
@@ -20,9 +21,6 @@ export function StayOrder({
     () => structuredClone(dateRange)
   )
   const [isGuestsOpen, setIsGuestsOpen] = useState(false)
-  const [guestsToEdit, setGuestsToEdit] = useState(
-    () => structuredClone(guests)
-  )
 
   const orderRef = useRef(null)
   const checkInRef = useRef(null)
@@ -115,6 +113,14 @@ export function StayOrder({
     checkInRef.current?.focus()
   }
 
+  function onChangeGuests(value) {
+    const nextGuests = typeof value === 'function'
+      ? value(guests)
+      : value
+
+    onUpdateGuests(nextGuests)
+  }
+
   function onToggleGuests() {
     setIsCalendarOpen(false)
     setIsGuestsOpen(isOpen => !isOpen)
@@ -204,8 +210,8 @@ export function StayOrder({
               <span className="stay-order-label">GUESTS</span>
 
               <StayGuestField
-                guests={guestsToEdit}
-                setGuests={setGuestsToEdit}
+                guests={guests}
+                setGuests={onChangeGuests}
                 isGuestsOpen={isGuestsOpen}
                 onToggleGuests={onToggleGuests}
                 onCloseGuests={onCloseGuests}
@@ -238,7 +244,7 @@ export function StayOrder({
         </div>
 
         <button ref={bookingButtonRef} type="button" className="stay-order-button" disabled={isSaving}
-          onClick={hasDates ? () => onReserve(guestsToEdit) : onOpenCalendar}>
+          onClick={hasDates ? () => onReserve(guests) : onOpenCalendar}>
           {hasDates ? 'Reserve' : 'Check availability'}
         </button>
 
@@ -266,4 +272,5 @@ StayOrder.propTypes = {
   onReserve: PropTypes.func.isRequired,
   isSaving: PropTypes.bool,
   bookingButtonRef: PropTypes.object.isRequired,
+  onUpdateGuests: PropTypes.func.isRequired,
 }

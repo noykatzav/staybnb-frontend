@@ -119,6 +119,18 @@ export function StayDetails() {
         }, { replace: true, preventScrollReset: true })
     }
 
+    function onUpdateGuests(nextGuests) {
+        setSearchParams(currentParams => {
+            const nextParams = new URLSearchParams(currentParams)
+
+            for (const field of ['adults', 'children', 'infants', 'pets']) {
+                nextParams.set(field, String(nextGuests[field] || 0))
+            }
+
+            return nextParams
+        }, { replace: true, preventScrollReset: true })
+    }
+
     function onReserve(selectedGuests) {
         if (!Number.isFinite(nightCount) || nightCount <= 0) {
             showErrorMsg('Please select valid dates')
@@ -270,6 +282,7 @@ export function StayDetails() {
                             dateRange={dateRange}
                             guests={guests}
                             onUpdateDateRange={onUpdateDateRange}
+                            onUpdateGuests={onUpdateGuests}
                             onReserve={onReserve}
                             bookingButtonRef={bookingButtonRef}
                         />
