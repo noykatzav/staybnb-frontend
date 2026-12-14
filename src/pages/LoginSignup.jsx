@@ -124,6 +124,7 @@ export function Login() {
 export function Signup() {
     const [credentials, setCredentials] = useState(userService.getEmptyUser())
     const navigate = useNavigate()
+    const location = useLocation()
 
     function clearState() {
         setCredentials({ username: '', password: '', fullname: '', imgUrl: '' })
@@ -142,7 +143,7 @@ export function Signup() {
         try {
             await signup(credentials)
             clearState()
-            navigate('/')
+            navigate(location.state?.returnTo || '/', { replace: true })
         } catch (err) {
             showErrorMsg(err.message === 'Username already exists' ? err.message : 'Cannot sign up')
         }
