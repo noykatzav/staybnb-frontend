@@ -2,10 +2,17 @@ import { httpService } from '../http.service'
 
 export const stayService = {
     query,
+    getPriceRange,
     getById,
     save,
     remove,
     addStayReview
+}
+
+function getPriceRange(filterBy) {
+    const ignoredKeys = ['minPrice', 'maxPrice', 'priceMode', 'pageIdx', 'pageInfo', 'sortField', 'sortDir']
+    const nonpriceFilter = Object.fromEntries(Object.entries(filterBy).filter(([key]) => !ignoredKeys.includes(key)))
+    return httpService.get('stay/price-range', nonpriceFilter)
 }
 
 async function query(filterBy) {

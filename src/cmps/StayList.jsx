@@ -1,7 +1,7 @@
 import PropTypes from 'prop-types'
 import { StayPreview } from './StayPreview'
 
-export function StayList({ stays, total, pageIdx, pageCount, onPageChange, filterBy, effectiveFilterBy }) {
+export function StayList({ stays, total, pageIdx, pageCount, onPageChange, filterBy, filterWithDefaultDates }) {
     const visiblePageCount = Math.min(pageCount, 7)
     const firstPage = Math.min(Math.max(0, pageIdx - 3), pageCount - visiblePageCount)
     const visiblePages = Array.from({ length: visiblePageCount }, (_, idx) => firstPage + idx)
@@ -22,7 +22,7 @@ export function StayList({ stays, total, pageIdx, pageCount, onPageChange, filte
                     <StayPreview
                         stay={stay}
                         filterBy={filterBy}
-                        effectiveFilterBy={effectiveFilterBy} />
+                        filterWithDefaultDates={filterWithDefaultDates} />
                 </li>)
             }
         </ul>
@@ -56,7 +56,7 @@ StayList.propTypes = {
     pageCount: PropTypes.number.isRequired,
     onPageChange: PropTypes.func.isRequired,
     filterBy: PropTypes.shape({ destination: PropTypes.string.isRequired }).isRequired,
-    effectiveFilterBy: PropTypes.shape({
+    filterWithDefaultDates: PropTypes.shape({
         checkIn: PropTypes.string.isRequired,
         checkOut: PropTypes.string.isRequired,
     }).isRequired,

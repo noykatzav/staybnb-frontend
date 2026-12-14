@@ -62,4 +62,18 @@ describe('local stay query', () => {
         assert.deepEqual((await stayService.query({ checkIn: '2026-12-12', checkOut: '2026-12-13' })).map(stay => stay._id), ['b', 'c', 'd'])
         assert.deepEqual((await stayService.query({ checkIn: '2026-12-13', checkOut: '2026-12-14' })).map(stay => stay._id), ['a', 'b', 'c', 'd'])
     })
+
+    it('finds priced endpoints using nonprice filters and ignores price bounds', async () => {
+        const originalPrices = stays.map(stay => stay.price)
+        stays[0].price = 100
+        stays[1].price = 200
+        stays[2].price = 300
+        try {
+            assert.deepEqual(await stayService.getPriceRange({ destination: 'Lisbon', minPrice: 250, maxPrice: 260 }), { minPrice: 100, maxPrice: 300 })
+            assert.deepEqual(await stayService.getPriceRange({ destination: 'Lisbon', checkIn: '2026-12-12', checkOut: '2026-12-13' }), { minPrice: 300, maxPrice: 300 })
+            assert.deepEqual(await stayService.getPriceRange({ destination: 'Nowhere' }), { minPrice: null, maxPrice: null })
+        } finally {
+            stays.forEach((stay, idx) => { if (originalPrices[idx] === undefined) delete stay.price; else stay.price = originalPrices[idx] })
+        }
+    })
 })
