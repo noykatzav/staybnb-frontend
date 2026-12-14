@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
 const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY
 const MAP_ID = import.meta.env.VITE_GOOGLE_MAP_ID
 
-function StayMapContent({ stays, destination, onBoundsChange }) {
+function StayMapContent({ stays, destination, mapView, onBoundsChange }) {
     const map = useMap()
 
     const isProgrammaticFit = useRef(false)
@@ -46,12 +46,17 @@ function StayMapContent({ stays, destination, onBoundsChange }) {
 
             const northEast = bounds.getNorthEast()
             const southWest = bounds.getSouthWest()
+            const center = map.getCenter()
+            const zoom = map.getZoom()
 
             onBoundsChange({
                 north: northEast.lat(),
                 east: northEast.lng(),
                 south: southWest.lat(),
-                west: southWest.lng()
+                west: southWest.lng(),
+                centerLat: center.lat(),
+                centerLng: center.lng(),
+                zoom
             })
         })
 
@@ -63,8 +68,14 @@ function StayMapContent({ stays, destination, onBoundsChange }) {
 
     // Fit map to stays when destination changes
     useEffect(() => {
-        if (!map || !destination || !validStays.length) return
+        console.log({
+            destination,
+            mapView,
+            staysLength: stays.length,
+            validStaysLength: validStays.length
+        })
 
+        if (!map || !destination || mapView || !validStays.length) return
         const bounds = new google.maps.LatLngBounds()
 
         validStays.forEach(stay => {
@@ -78,7 +89,24 @@ function StayMapContent({ stays, destination, onBoundsChange }) {
 
         map.fitBounds(bounds, 50)
 
-    }, [map, stays, destination])
+    }, [map, stays, destination, mapView])
+
+    useEffect(() => {
+        if (!map || !mapView) return
+
+        const currentCenter = map.getCenter()
+        const currentZoom = map.getZoom()
+
+        const isSameCenter =
+            Math.abs(currentCenter.lat() - mapView.center.lat) < 0.000001 &&
+            Math.abs(currentCenter.lng() - mapView.center.lng) < 0.000001
+
+        if (isSameCenter && currentZoom === mapView.zoom) return
+
+        map.setCenter(mapView.center)
+        map.setZoom(mapView.zoom)
+
+    }, [map, mapView])
 
     return (
         <>
@@ -99,21 +127,22 @@ function StayMapContent({ stays, destination, onBoundsChange }) {
     )
 }
 
-export function StayMap({ stays, destination, onBoundsChange }) {
+export function StayMap({ stays, destination, mapView, onBoundsChange }) {
     return (
         <APIProvider apiKey={API_KEY}>
             <Map
                 mapId={MAP_ID}
                 defaultCenter={{ lat: 32.0853, lng: 34.7818 }}
                 defaultZoom={10}
+                gestureHandling="greedy"
                 style={{ width: '100%', height: '100%' }}
                 disableDefaultUI={true}
-                gestureHandling="greedy"
             >
 
                 <StayMapContent 
                     stays={stays} 
                     destination={destination}
+                    mapView={mapView}
                     onBoundsChange={onBoundsChange} />
             </Map>
         </APIProvider>

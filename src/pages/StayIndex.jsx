@@ -44,18 +44,44 @@ export function StayIndex() {
     function onMapBoundsChange(bounds) {
         const searchParams = new URLSearchParams(queryString)
 
-        searchParams.delete('destination')
-
         searchParams.set('north', bounds.north)
         searchParams.set('south', bounds.south)
         searchParams.set('east', bounds.east)
         searchParams.set('west', bounds.west)
+        searchParams.set('centerLat', bounds.centerLat)
+        searchParams.set('centerLng', bounds.centerLng)
+        searchParams.set('zoom', bounds.zoom)
 
         navigate({
             pathname: '/stay',
             search: searchParams.toString()
         }, { replace: true })
     }
+
+    const mapView = useMemo(() => {
+        const searchParams = new URLSearchParams(queryString)
+
+        const centerLat = Number(searchParams.get('centerLat'))
+        const centerLng = Number(searchParams.get('centerLng'))
+        const zoom = Number(searchParams.get('zoom'))
+
+        if (
+            !searchParams.has('centerLat') ||
+            !searchParams.has('centerLng') ||
+            !searchParams.has('zoom') ||
+            !Number.isFinite(centerLat) ||
+            !Number.isFinite(centerLng) ||
+            !Number.isFinite(zoom) ||
+            zoom < 1
+        ) {
+            return null
+        }
+
+        return {
+            center: { lat: centerLat, lng: centerLng },
+            zoom
+        }
+    }, [queryString])
 
     return (
         <section className={`stay-index ${showMap ? 'with-map' : ''}`}>
@@ -68,6 +94,7 @@ export function StayIndex() {
                 <StayIndexMap
                     stays={stays}
                     destination={filterBy.destination}
+                    mapView={mapView}
                     onMapBoundsChange={onMapBoundsChange} />
             )}
         </section>
