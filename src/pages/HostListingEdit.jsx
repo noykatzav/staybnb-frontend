@@ -17,6 +17,7 @@ const NUMBER_FIELDS = [
 export function HostListingEdit() {
     const { stayId } = useParams()
     const listing = useSelector(storeState => storeState.hostModule.listing)
+    const userId = useSelector(storeState => storeState.userModule.user?._id)
     const [stayToEdit, setStayToEdit] = useState(null)
     const [amenitiesTxt, setAmenitiesTxt] = useState('')
     const [isLoading, setIsLoading] = useState(true)
@@ -28,10 +29,15 @@ export function HostListingEdit() {
     useEffect(() => {
         let isCurrent = true
         async function onLoadListing() {
+            if (!userId) {
+                setHasError(true)
+                setIsLoading(false)
+                return
+            }
             try {
                 setIsLoading(true)
                 setHasError(false)
-                await loadHostListing(stayId)
+                await loadHostListing(stayId, userId)
             } catch (err) {
                 if (isCurrent) setHasError(true)
             } finally {
@@ -40,7 +46,7 @@ export function HostListingEdit() {
         }
         onLoadListing()
         return () => { isCurrent = false }
-    }, [stayId])
+    }, [stayId, userId])
 
     useEffect(() => {
         if (isLoading || hasError || listing?._id !== stayId) return
@@ -81,7 +87,7 @@ export function HostListingEdit() {
             const savedListing = await updateHostListing({
                 ...stayToEdit,
                 amenities
-            })
+            }, userId)
             setStayToEdit(structuredClone(savedListing))
             showSuccessMsg('Listing saved')
         } catch (err) {

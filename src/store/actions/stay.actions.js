@@ -7,8 +7,12 @@ let latestStaysRequestId = 0
 export async function loadStays(filterBy) {
     const requestId = ++latestStaysRequestId
     try {
-        const stays = await stayService.query(filterBy)
-        if (requestId === latestStaysRequestId) store.dispatch(getCmdSetStays(stays))
+        const { stays, total, pageCount } = await stayService.query({ ...filterBy, pageInfo: true })
+        if (requestId === latestStaysRequestId) {
+            store.dispatch(getCmdSetStays(stays))
+            return { total, pageCount }
+        }
+        return null
     } catch (err) {
         console.log('Cannot load stays', err)
         throw err
@@ -57,9 +61,9 @@ export async function updateStay(stay) {
     }
 }
 
-export async function addStayReview(stayId, txt) {
+export async function addStayReview(stayId, txt, rate) {
     try {
-        const review = await stayService.addStayReview(stayId, txt)
+        const review = await stayService.addStayReview(stayId, txt, rate)
         store.dispatch(getCmdAddStayReview(review))
         return review
     } catch (err) {

@@ -1,13 +1,11 @@
 import { storageService } from '../async-storage.service'
 import { stayService } from '../stay'
-import { userService } from '../user'
 
 const STORAGE_KEY = 'stay'
 
 export const hostService = { queryListings, getListingById, saveListing }
 
-async function queryListings() {
-    const hostId = userService.getLoggedinUser()?._id
+async function queryListings(hostId) {
     if (!hostId) return []
 
     await stayService.query()
@@ -15,16 +13,16 @@ async function queryListings() {
     return stays.filter(stay => stay.host?._id === hostId)
 }
 
-async function getListingById(stayId) {
+async function getListingById(stayId, hostId) {
     const stay = await stayService.getById(stayId)
-    if (stay.host?._id !== userService.getLoggedinUser()?._id) {
+    if (stay.host?._id !== hostId) {
         throw new Error('Listing not found')
     }
     return stay
 }
 
-async function saveListing(stayToEdit) {
-    await getListingById(stayToEdit._id)
+async function saveListing(stayToEdit, hostId) {
+    await getListingById(stayToEdit._id, hostId)
     if (!Array.isArray(stayToEdit.imgUrls) || stayToEdit.imgUrls.length < 5) {
         throw new Error('A listing needs at least 5 photos')
     }

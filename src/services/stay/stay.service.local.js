@@ -5,6 +5,7 @@ import { userService } from '../user'
 import demoStays from '../../data/demo-stays.json'
 
 const STORAGE_KEY = 'stay'
+const PAGE_SIZE = 20
 
 export const stayService = {
     query,
@@ -45,6 +46,11 @@ async function query(filterBy = {}) {
             (_getAvgRating(stay1) - _getAvgRating(stay2)) * -1)
     }
     stays = stays.map(({ _id, name, type, summary, price, bedrooms, beds, bathrooms, loc, imgUrls, reviews }) => ({ _id, name, type, summary, price, bedrooms, beds, bathrooms, loc, imgUrls, reviews }))
+    if (filterBy.pageInfo) {
+        const pageIdx = Number(filterBy.pageIdx) || 0
+        const total = stays.length
+        return { stays: stays.slice(pageIdx * PAGE_SIZE, (pageIdx + 1) * PAGE_SIZE), total, pageCount: Math.ceil(total / PAGE_SIZE) }
+    }
     return stays
 }
 
@@ -53,6 +59,14 @@ function _filterStays(stays, filterBy) {
     const guestCount = (filterBy.adults || 0) + (filterBy.children || 0)
 
     return stays.filter(stay => {
+        if (filterBy.minPrice && stay.price < filterBy.minPrice) return false
+        if (filterBy.maxPrice && stay.price > filterBy.maxPrice) return false
+        for (const key of ['bedrooms', 'beds', 'bathrooms']) {
+            if (filterBy[key] > 0 && (stay[key] || 0) < filterBy[key]) return false
+        }
+        if (filterBy.type && stay.type !== filterBy.type) return false
+        if (filterBy.label && !stay.labels?.includes(filterBy.label)) return false
+        if (filterBy.amenities?.some(amenity => !stay.amenities?.includes(amenity))) return false
         if (destination && ![stay.loc?.city, stay.loc?.country].some(value => value?.toLocaleLowerCase().includes(destination))) return false
         if (guestCount && (!Number.isFinite(stay.capacity) || stay.capacity < guestCount)) return false
         if (filterBy.pets > 0 && !stay.amenities?.includes('Pets allowed')) return false
@@ -99,14 +113,17 @@ async function save(stay) {
     return savedStay
 }
 
-async function addStayReview(stayId, txt) {
+async function addStayReview(stayId, txt, rate) {
+    if (!Number.isInteger(rate) || rate < 1 || rate > 5) throw new Error('Rate must be a whole number from 1 to 5')
+    if (typeof txt !== 'string' || !txt.trim()) throw new Error('Review text is required')
     // Later, this is all done by the backend
     const stay = await getById(stayId)
 
     const review = {
         id: makeId(),
         by: userService.getLoggedinUser(),
-        txt
+        txt,
+        rate
     }
     stay.reviews.push(review)
     await storageService.put(STORAGE_KEY, stay)

@@ -64,3 +64,5 @@
 @import "cmps/stay/header/StayDateField";
 @import "cmps/stay/header/StayCalendar";
 @import "cmps/stay/header/StayCalendarMonth";
+
+@import 'cmps/stay/header/StayFilters';

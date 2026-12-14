@@ -40,6 +40,13 @@ test('seeds the complete stays from JSON when storage is empty', async () => {
         const availableStays = await stayService.query({ checkIn, checkOut })
         assert.ok(availableStays.length > 0 && availableStays.length < demoStays.length)
         assert.ok(!availableStays.some(stay => stay._id === demoStays[0]._id))
+        const firstPage = await stayService.query({ pageInfo: true, pageIdx: 0 })
+        const secondPage = await stayService.query({ pageInfo: true, pageIdx: 1 })
+        assert.equal(firstPage.total, demoStays.length)
+        assert.equal(firstPage.pageCount, 5)
+        assert.equal(firstPage.stays.length, 20)
+        assert.equal(secondPage.stays.length, 20)
+        assert.ok(!firstPage.stays.some(stay => secondPage.stays.some(next => next._id === stay._id)))
     } finally {
         await vite.close()
     }

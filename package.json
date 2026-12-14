@@ -6,7 +6,7 @@
   "scripts": {
     "test": "node --test",
     "test:watch": "node --test --watch",
-    "dev": "export VITE_LOCAL=true && vite",
+    "dev": "vite",
     "dev:local": "export VITE_LOCAL=true && vite",
     "dev:remote": "vite",
     "build": "vite build",

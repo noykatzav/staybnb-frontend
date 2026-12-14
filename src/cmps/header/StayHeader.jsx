@@ -4,6 +4,7 @@ import { NavLink, useLocation, useMatch, useNavigate } from 'react-router-dom'
 
 import { getFilterFromSearchParams } from '../../services/stay/stay-search.service'
 
+import { StayFilters } from './StayFilters'
 import { StayCategories } from './StayCategories'
 import { StayProfile } from './StayProfile'
 import { StaySearch } from './StaySearch'
@@ -32,7 +33,8 @@ export function StayHeader() {
     )
 
     const isCompact = isStayDetails || (isStayList && !!search) || isScrolled
-    const headerClasses = ` search ${isCompact ? 'compact' : 'expanded'}${isScrolled ? ' scrolled' : ''}${isStayDetails ? ' detail-page' : ''}`
+    const showFilters = isStayList && !!search && isCompact
+    const headerClasses = ` search ${isCompact ? 'compact' : 'expanded'}${isScrolled ? ' scrolled' : ''}${isStayDetails ? ' detail-page' : ''}${showFilters ? ' has-filters' : ''}`
 
     useEffect(() => {
         const mediaQuery = window.matchMedia(DESKTOP_QUERY)
@@ -80,6 +82,7 @@ export function StayHeader() {
                                 navigationType={navigationType}
                             />
                             <StayCategories isMobile={isMobile} />
+                            {showFilters && <StayFilters filterBy={filterBy} onApply={onSearch} />}
                         </>
                     )}
 

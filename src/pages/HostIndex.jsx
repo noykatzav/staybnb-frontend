@@ -32,7 +32,7 @@ export function HostIndex() {
     const userId = user?._id
 
     const hostOrders = userId
-        ? orders.filter(order => order.hostId === userId)
+        ? orders.filter(order => order.host?._id === userId)
         : []
 
     const approvedOrders = hostOrders.filter(order =>
