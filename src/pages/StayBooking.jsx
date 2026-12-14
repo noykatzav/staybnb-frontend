@@ -8,6 +8,7 @@ import { showErrorMsg } from '../services/event-bus.service'
 import { BookingSummary } from '../cmps/BookingSummary'
 import { BookingSuccessModal } from '../cmps/BookingSuccessModal'
 import { useScrollToTop } from '../customHooks/useScrollToTop'
+import { useSelector } from 'react-redux'
 
 export function StayBooking() {
     const { stayId } = useParams()
@@ -26,6 +27,7 @@ export function StayBooking() {
     const [isSavingOrder, setIsSavingOrder] = useState(false)
     const [savedOrder, setSavedOrder] = useState(null)
     const [activeStep, setActiveStep] = useState(3)
+    const user = useSelector(storeState => storeState.userModule.user)
 
     if (!stay) return <p>Loading...</p>
 
@@ -53,6 +55,11 @@ export function StayBooking() {
 
     async function onConfirmBooking() {
         if (isSavingOrder || savedOrder) return
+
+        if (!user) {
+            showErrorMsg('Please log in before booking')
+            return
+        }
 
         const guestCount = filterBy.adults + filterBy.children
 
