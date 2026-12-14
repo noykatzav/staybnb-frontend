@@ -316,7 +316,7 @@ export function StayBooking() {
                         {activeStep === 3 && (
                             <div className="booking-step-content">
                                 <p className="booking-host-intro">
-                                    Share why you're traveling, who's coming with you,
+                                    Share why you&apos;re traveling, who&apos;s coming with you,
                                     and what you love about the space.
                                 </p>
 

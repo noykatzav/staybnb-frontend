@@ -1,0 +1,16 @@
+.stay-index-map {
+    width: 100%;
+    height: calc(100vh - 64px - 150px);
+    
+    position: sticky;
+    top: calc(150px + 40px);
+    align-self: start;
+    margin-block: 20px;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    @media (width < 750px) {
+        height: 500px;
+    }
+}

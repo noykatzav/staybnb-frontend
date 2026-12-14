@@ -1,7 +1,9 @@
 import PropTypes from 'prop-types'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { FILTER_AMENITIES, getAdvancedFilterDefaults, getSearchParamsFromFilter } from '../../services/stay/stay-search.service'
+import { FILTER_AMENITIES, getAdvancedFilterDefaults, getFilterWithDefaultDates, getSearchParamsFromFilter } from '../../services/stay/stay-search.service'
+import { stayService } from '../../services/stay'
+import { getStayDuration } from '../../services/stay/util.service'
 
 const CHIPS = [
     { label: 'Hotel', key: 'type', value: 'Hotel suite' },
@@ -20,7 +22,6 @@ const GROUPS = [
 ]
 const MORE_AMENITIES = ['Balcony', 'Fireplace', 'Garden', 'Mountain view', 'Pets allowed', 'Sea view', 'Self check-in']
 const LABELS = { Workspace: 'Dedicated workspace' }
-const DEFAULT_PRICE = { minPrice: 0, maxPrice: 1800 }
 const ICONS = { Kitchen: 'kitchen', Wifi: 'wifi', 'Free parking': 'parking', Washer: 'washer', Heating: 'heating', 'Air conditioning': 'air-conditioning', Workspace: 'workspace', Pool: 'pool', 'Hot tub': 'hot-tub', Balcony: 'balcony', Fireplace: 'flame', Garden: 'garden', 'Mountain view': 'mountain-view', 'Pets allowed': 'paw-print', 'Sea view': 'sea-view', 'Self check-in': 'self-check-in' }
 
 function toggle(filter, key, value) {
@@ -32,12 +33,45 @@ export function StayFilters({ filterBy, onApply }) {
     const [isOpen, setIsOpen] = useState(false)
     const [showAllAmenities, setShowAllAmenities] = useState(false)
     const [draft, setDraft] = useState(filterBy)
+    const [priceRange, setPriceRange] = useState(null)
+    const [isPriceLoading, setIsPriceLoading] = useState(false)
+    const priceRequestRef = useRef(0)
     const triggerRef = useRef(null)
     const dialogRef = useRef(null)
-    const priceCeiling = DEFAULT_PRICE.maxPrice
-    const visibleMinPrice = draft.minPrice
-    const sliderMin = Math.min(visibleMinPrice, priceCeiling)
-    const sliderMax = Math.min(draft.maxPrice || DEFAULT_PRICE.maxPrice, priceCeiling)
+    const duration = Math.max(1, getStayDuration(getFilterWithDefaultDates(draft)))
+    const multiplier = draft.priceMode === 'total' ? duration : 1
+    const hasPrices = priceRange?.minPrice !== null && priceRange?.maxPrice !== null && !!priceRange
+    const rangeMin = hasPrices ? Math.round(priceRange.minPrice * multiplier) : 0
+    const rangeMax = hasPrices ? Math.round(priceRange.maxPrice * multiplier) : 0
+    const sliderFloor = Math.min(rangeMin, draft.minPrice || rangeMin, draft.maxPrice || rangeMin)
+    const sliderCeiling = Math.max(rangeMax, draft.minPrice || rangeMax, draft.maxPrice || rangeMax, sliderFloor + 1)
+    const sliderMin = draft.minPrice || rangeMin
+    const sliderMax = draft.maxPrice || rangeMax
+    const sliderSpan = sliderCeiling - sliderFloor
+    const selectedStart = ((sliderMin - sliderFloor) / sliderSpan) * 1000
+    const selectedEnd = ((sliderMax - sliderFloor) / sliderSpan) * 1000
+    const hasInvalidPriceBounds = !!draft.minPrice && !!draft.maxPrice && draft.minPrice > draft.maxPrice
+
+    const rangeFilter = JSON.stringify({ ...getFilterWithDefaultDates(draft), minPrice: 0, maxPrice: 0, priceMode: undefined })
+    useEffect(() => {
+        if (!isOpen) return
+        const requestId = ++priceRequestRef.current
+        let isCurrent = true
+        setIsPriceLoading(true)
+        setPriceRange(null)
+        async function loadPriceRange() {
+            try {
+                const range = await stayService.getPriceRange(JSON.parse(rangeFilter))
+                if (isCurrent && requestId === priceRequestRef.current) setPriceRange(range)
+            } catch (err) {
+                if (isCurrent && requestId === priceRequestRef.current) setPriceRange({ minPrice: null, maxPrice: null })
+            } finally {
+                if (isCurrent && requestId === priceRequestRef.current) setIsPriceLoading(false)
+            }
+        }
+        loadPriceRange()
+        return () => { isCurrent = false }
+    }, [isOpen, rangeFilter])
 
     useEffect(() => {
         if (!isOpen) return
@@ -53,10 +87,8 @@ export function StayFilters({ filterBy, onApply }) {
     }
 
     function apply(next) {
-        const price = next.minPrice || next.maxPrice
-            ? { minPrice: next.minPrice, maxPrice: next.maxPrice || DEFAULT_PRICE.maxPrice }
-            : {}
-        onApply(getSearchParamsFromFilter({ ...next, ...price }))
+        if (next.minPrice && next.maxPrice && next.minPrice > next.maxPrice) return
+        onApply(getSearchParamsFromFilter(next))
         close()
     }
 
@@ -82,13 +114,21 @@ export function StayFilters({ filterBy, onApply }) {
             <div ref={dialogRef} className="stay-filters-modal" role="dialog" aria-modal="true" aria-labelledby="stay-filters-title" onKeyDown={onKeyDown}>
                 <header><h2 id="stay-filters-title">Filters</h2><button type="button" onClick={close} aria-label="Close filters">×</button></header>
                 <div className="stay-filters-content">
-                    <section><h3>Price</h3><div className="price-modes">{['total', 'nightly'].map(mode => <button key={mode} type="button" aria-pressed={draft.priceMode === mode} onClick={() => setDraft({ ...draft, priceMode: mode })}>{mode === 'total' ? 'Total' : 'Nightly'}</button>)}</div>
+                    <section><h3>Price</h3><div className="price-modes">{['total', 'nightly'].map(mode => <button key={mode} type="button" aria-pressed={draft.priceMode === mode} onClick={() => {
+                        if (mode === draft.priceMode) return
+                        const ratio = mode === 'total' ? duration : 1 / duration
+                        setDraft({ ...draft, priceMode: mode, minPrice: draft.minPrice ? draft.minPrice * ratio : 0, maxPrice: draft.maxPrice ? draft.maxPrice * ratio : 0 })
+                    }}>{mode === 'total' ? 'Total' : 'Nightly'}</button>)}</div>
                         <div className="price-range">
-                            <div className="price-track" />
-                            <input type="range" min="0" max={priceCeiling} value={sliderMin} aria-label="Minimum price" onChange={ev => setDraft({ ...draft, minPrice: Math.min(Number(ev.target.value), sliderMax) })} />
-                            <input type="range" min="0" max={priceCeiling} value={sliderMax} aria-label="Maximum price" onChange={ev => setDraft({ ...draft, maxPrice: Math.max(Number(ev.target.value), sliderMin) })} />
+                            <svg className="price-track" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true">
+                                <line x1="0" x2="1000" y1="1" y2="1" className="available" />
+                                <line x1={selectedStart} x2={selectedEnd} y1="1" y2="1" className="selected" />
+                            </svg>
+                            <input type="range" min={sliderFloor} max={sliderCeiling} step="5" value={sliderMin} disabled={!hasPrices} aria-label="Minimum price" onChange={ev => setDraft({ ...draft, minPrice: Math.min(Number(ev.target.value), sliderMax) })} />
+                            <input type="range" min={sliderFloor} max={sliderCeiling} step="5" value={sliderMax} disabled={!hasPrices} aria-label="Maximum price" onChange={ev => setDraft({ ...draft, maxPrice: Math.max(Number(ev.target.value), sliderMin) })} />
                         </div>
-                        <div className="price-fields">{[['minPrice', 'Minimum'], ['maxPrice', 'Maximum']].map(([key, label]) => <label key={key}>{label}<span>₪ <input type="number" min="0" inputMode="numeric" value={key === 'minPrice' ? visibleMinPrice : (draft[key] || DEFAULT_PRICE[key])} onChange={ev => { setDraft({ ...draft, [key]: ev.target.value === '' ? 0 : Math.max(0, Number(ev.target.value) || 0) }) }} /></span></label>)}</div>
+                        {(hasInvalidPriceBounds || isPriceLoading || !hasPrices) && <p className="price-status" role="status">{hasInvalidPriceBounds ? 'Minimum price must not exceed maximum price.' : isPriceLoading ? 'Loading prices...' : 'No prices available'}</p>}
+                        <div className="price-fields">{[['minPrice', 'Minimum', sliderMin], ['maxPrice', 'Maximum', sliderMax]].map(([key, label, value]) => <div className="price-field" key={key}><span>{label}</span><output aria-label={`${label} price`}>{hasPrices ? `₪${value.toLocaleString()}` : '—'}</output></div>)}</div>
                     </section>
                     <section><h3>Rooms and beds</h3>{[['bedrooms', 'Bedrooms'], ['beds', 'Beds'], ['bathrooms', 'Bathrooms']].map(([key, label]) => <div className="room-stepper" key={key}><span>{label}</span><button type="button" aria-label={`Decrease ${label}`} disabled={!draft[key]} onClick={() => setDraft({ ...draft, [key]: draft[key] - 1 })}>−</button><output>{draft[key] || 'Any'}</output><button type="button" aria-label={`Increase ${label}`} onClick={() => setDraft({ ...draft, [key]: draft[key] + 1 })}>+</button></div>)}</section>
                     <section><h3>Amenities</h3>{GROUPS.map(([group, items]) => <div key={group}><h4>{group}</h4><div className="amenity-options">{items.filter(item => FILTER_AMENITIES.includes(item)).map(item => <button key={item} type="button" aria-pressed={draft.amenities.includes(item)} onClick={() => setDraft(toggle(draft, 'amenities', item))}><img src={`/icons/${ICONS[item]}.svg`} alt="" />{LABELS[item] || item}</button>)}</div></div>)}
@@ -96,7 +136,7 @@ export function StayFilters({ filterBy, onApply }) {
                         <button type="button" className="amenities-show-more" aria-expanded={showAllAmenities} onClick={() => setShowAllAmenities(current => !current)}>{showAllAmenities ? 'Show less' : 'Show more'} <span aria-hidden="true">⌄</span></button>
                     </section>
                 </div>
-                <footer><button type="button" onClick={() => setDraft({ ...draft, ...getAdvancedFilterDefaults() })}>Clear all</button><button type="button" onClick={() => apply(draft)}>Show places</button></footer>
+                <footer><button type="button" onClick={() => setDraft({ ...draft, ...getAdvancedFilterDefaults() })}>Clear all</button><button type="button" disabled={hasInvalidPriceBounds} onClick={() => apply(draft)}>Show places</button></footer>
             </div>
         </div>, document.body)}
     </>

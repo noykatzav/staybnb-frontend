@@ -26,7 +26,7 @@ const DESTINATIONS = [
     { city: 'Vienna', country: 'Austria', image: 'vienna.avif' },
 ]
 
-export function StayDestinationField({ destination, setDestination, isDestinationOpen, onOpenDestination, onCloseDestination, onSelectDestination, isMobile = false, popoverTarget = null }) {
+export function StayDestinationField({ destination, bounds, setDestination, isDestinationOpen, onOpenDestination, onCloseDestination, onSelectDestination, isMobile = false, popoverTarget = null }) {
     const fieldRef = useRef(null)
     const inputRef = useRef(null)
     const panelId = useId()
@@ -34,6 +34,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
     const suggestions = (query
         ? DESTINATIONS.filter(({ city, country }) => `${city} ${country}`.toLocaleLowerCase().includes(query))
         : DESTINATIONS).slice(0, 6)
+    const displayValue = bounds && !destination ? 'Map area' : destination
 
     useEffect(() => {
         if (isDestinationOpen) inputRef.current?.focus({ preventScroll: true })
@@ -107,13 +108,13 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
             className={`stay-destination-field${isDestinationOpen ? ' active' : ''}`}
             onKeyDown={onDestinationKeyDown}
         >
-            <label className={`destination${destination && isDestinationOpen ? ' selected' : ''}`}>
+            <label className={`destination${(destination || bounds) && isDestinationOpen ? ' selected' : ''}`}>
                 <span>Where</span>
                 <input
                     ref={inputRef}
                     type="search"
                     name="destination"
-                    value={destination}
+                    value={displayValue}
                     onChange={onChangeDestination}
                     onFocus={onOpenDestination}
                     onClick={onOpenDestination}
@@ -138,6 +139,7 @@ export function StayDestinationField({ destination, setDestination, isDestinatio
 
 StayDestinationField.propTypes = {
     destination: PropTypes.string.isRequired,
+    bounds: PropTypes.object,
     setDestination: PropTypes.func.isRequired,
     isDestinationOpen: PropTypes.bool.isRequired,
     onOpenDestination: PropTypes.func.isRequired,

@@ -15,8 +15,38 @@ export function getNightlyPriceBounds(filterBy, duration) {
     return { minPrice: filterBy.minPrice / divisor, maxPrice: filterBy.maxPrice / divisor }
 }
 
+export function getFilterWithDefaultDates(filterBy, today = new Date()) {
+    if (filterBy.checkIn || filterBy.checkOut) return filterBy
+    return {
+        ...filterBy,
+        checkIn: dateService.getDateKey(dateService.addDays(today, 1)),
+        checkOut: dateService.getDateKey(dateService.addDays(today, 3)),
+    }
+}
+
 export function getAdvancedFilterDefaults() {
     return { minPrice: 0, maxPrice: 0, priceMode: 'nightly', bedrooms: 0, beds: 0, bathrooms: 0, amenities: [], label: '', type: '' }
+}
+
+function getValidBounds(bounds) {
+    if (!bounds) return null
+
+    const north = Number(bounds.north)
+    const south = Number(bounds.south)
+    const east = Number(bounds.east)
+    const west = Number(bounds.west)
+
+    if (
+        ![north, south, east, west].every(Number.isFinite) ||
+        north < -90 || north > 90 ||
+        south < -90 || south > 90 ||
+        east < -180 || east > 180 ||
+        west < -180 || west > 180 ||
+        north <= south ||
+        east <= west
+    ) return null
+
+    return { north, south, east, west }
 }
 
 export function getFilterFromSearchParams(searchParams) {
@@ -24,6 +54,12 @@ export function getFilterFromSearchParams(searchParams) {
         destination: searchParams.get('destination')?.trim() || '',
         checkIn: getValidDateKey(searchParams.get('checkIn')),
         checkOut: getValidDateKey(searchParams.get('checkOut')),
+        bounds: getValidBounds({
+            north: searchParams.get('north'),
+            south: searchParams.get('south'),
+            east: searchParams.get('east'),
+            west: searchParams.get('west'),
+        }),
     }
 
     for (const key of GUEST_KEYS) {
@@ -62,6 +98,8 @@ export function getSearchParamsFromFilter(filterBy) {
     if (filterBy.destination.trim()) searchParams.set('destination', filterBy.destination.trim())
 
     const checkIn = getValidDateKey(filterBy.checkIn)
+    const bounds = getValidBounds(filterBy.bounds)
+
     if (checkIn) {
         const checkOut = getValidDateKey(filterBy.checkOut)
         searchParams.set('checkIn', checkIn)
@@ -82,6 +120,15 @@ export function getSearchParamsFromFilter(filterBy) {
     }
     if (filterBy.label === 'Guest favorite') searchParams.set('label', filterBy.label)
     if (filterBy.type === 'Hotel suite') searchParams.set('type', filterBy.type)
+
+    if (!filterBy.destination.trim() && bounds) {
+        const { north, south, east, west } = bounds
+        searchParams.set('north', String(north))
+        searchParams.set('south', String(south))
+        searchParams.set('east', String(east))
+        searchParams.set('west', String(west))
+    }
+
     return searchParams
 }
 

@@ -1,9 +1,9 @@
 import PropTypes from 'prop-types'
 import { StayPreview } from './StayPreview'
 
-export function StayList({ stays, total, pageIdx, pageCount, onPageChange, filterBy, effectiveFilterBy }) {
-    const visiblePageCount = Math.min(pageCount, 7)
-    const firstPage = Math.min(Math.max(0, pageIdx - 3), pageCount - visiblePageCount)
+export function StayList({ stays, total, pageIdx, pageCount, onPageChange, filterBy, filterWithDefaultDates, isMapView }) {
+    const visiblePageCount = Math.min(pageCount, isMapView ? 5 : 7)
+    const firstPage = Math.min(Math.max(0, pageIdx - Math.floor(visiblePageCount / 2)), pageCount - visiblePageCount)
     const visiblePages = Array.from({ length: visiblePageCount }, (_, idx) => firstPage + idx)
 
     function getStayListTitle() {
@@ -22,7 +22,7 @@ export function StayList({ stays, total, pageIdx, pageCount, onPageChange, filte
                     <StayPreview
                         stay={stay}
                         filterBy={filterBy}
-                        effectiveFilterBy={effectiveFilterBy} />
+                        filterWithDefaultDates={filterWithDefaultDates} />
                 </li>)
             }
         </ul>
@@ -55,8 +55,9 @@ StayList.propTypes = {
     pageIdx: PropTypes.number.isRequired,
     pageCount: PropTypes.number.isRequired,
     onPageChange: PropTypes.func.isRequired,
+    isMapView: PropTypes.bool.isRequired,
     filterBy: PropTypes.shape({ destination: PropTypes.string.isRequired }).isRequired,
-    effectiveFilterBy: PropTypes.shape({
+    filterWithDefaultDates: PropTypes.shape({
         checkIn: PropTypes.string.isRequired,
         checkOut: PropTypes.string.isRequired,
     }).isRequired,

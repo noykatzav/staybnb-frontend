@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { useNavigationType } from 'react-router'
 import { NavLink, useLocation, useMatch, useNavigate } from 'react-router-dom'
 
 import { getFilterFromSearchParams } from '../../services/stay/stay-search.service'
@@ -14,6 +15,7 @@ const DESKTOP_QUERY = '(min-width: 750px)'
 export function StayHeader() {
     const { pathname, search } = useLocation()
     const navigate = useNavigate()
+    const navigationType = useNavigationType()
 
     const isStayList = !!useMatch('/stay')
     const isStayDetails = !!useMatch('/stay/:stayId')
@@ -77,6 +79,7 @@ export function StayHeader() {
                                 filterBy={filterBy}
                                 onSearch={onSearch}
                                 isMobile={isMobile}
+                                navigationType={navigationType}
                             />
                             <StayCategories isMobile={isMobile} />
                             {showFilters && <StayFilters filterBy={filterBy} onApply={onSearch} />}

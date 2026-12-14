@@ -8,7 +8,7 @@ import { StayDestinationField } from './StayDestinationField'
 import { StayGuestField } from './StayGuestField'
 import { StayMobileSearch } from './StayMobileSearch'
 
-export function StaySearch({ filterBy, onSearch, isMobile = false }) {
+export function StaySearch({ filterBy, onSearch, isMobile = false, navigationType}) {
     const [filterToEdit, setFilterToEdit] = useState(() => structuredClone(filterBy))
     const [activeField, setActiveField] = useState(null)
     const [isMobileSearchOpen, setIsMobileSearchOpen] = useState(false)
@@ -20,22 +20,24 @@ export function StaySearch({ filterBy, onSearch, isMobile = false }) {
     const restoreFocusFieldRef = useRef('')
     const { searchFormRef, pillRef, popoverRef, onOpenFromCompact } = useStaySearchAnimation(activeField, isMobile, popoverTarget)
 
-    const { destination, checkIn, checkOut, adults, children, infants, pets } = filterToEdit
+    const { destination, bounds, checkIn, checkOut, adults, children, infants, pets } = filterToEdit
     const compactLabels = getStaySearchLabels(filterToEdit)
 
     const hasGuestFilter = adults + children + infants + pets > 0
     const hasSearchFilter = Boolean(destination || checkIn || hasGuestFilter)
     const compactFields = [
-        { field: 'destination', label: 'Where', value: compactLabels.destination },
+        { field: 'destination', label: 'Where', value: bounds ? 'Map area' : compactLabels.destination },
         { field: 'dates', label: 'When', value: compactLabels.dates },
         { field: 'guests', label: 'Who', value: compactLabels.guests },
     ]
 
     useEffect(() => {
         setFilterToEdit(structuredClone(filterBy))
-        setActiveField(null)
-        setIsMobileSearchOpen(false)
-    }, [filterBy])
+        if (navigationType === 'POP') {
+            setActiveField(null)
+            setIsMobileSearchOpen(false)
+        }
+    }, [filterBy, navigationType])
 
     useEffect(() => {
         if (!isMobileSearchOpen) return
@@ -148,7 +150,11 @@ export function StaySearch({ filterBy, onSearch, isMobile = false }) {
         isMobile={isMobile}
         popoverTarget={popoverTarget}
         destination={destination}
-        setDestination={destination => onChangeFilter({ destination })}
+        bounds={bounds}
+        setDestination={destination => onChangeFilter({
+            destination,
+            bounds: null,
+        })}
         isDestinationOpen={activeField === 'destination'}
         onOpenDestination={() => onOpenField('destination')}
         onCloseDestination={() => onCloseField('destination')}
