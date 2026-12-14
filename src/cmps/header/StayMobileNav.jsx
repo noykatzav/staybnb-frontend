@@ -7,15 +7,19 @@ export function StayMobileNav() {
     return (
         <nav className="stay-mobile-nav" aria-label="Mobile navigation">
             <NavLink to="/stay" end>
-                <img src="/icons/explore-active.svg" alt="" />
+                <span className="icon explore" aria-hidden="true" />
                 <span>Explore</span>
             </NavLink>
             <button type="button" disabled aria-label="Wishlists unavailable">
-                <img src="/icons/heart-outline.svg" alt="" />
+                <span className="icon wishlists" aria-hidden="true" />
                 <span>Wishlists</span>
             </button>
+            <NavLink to="/trips">
+                <span className="icon trips" aria-hidden="true" />
+                <span>Trips</span>
+            </NavLink>
             <NavLink to={user ? `/user/${user._id}` : '/auth/login'}>
-                <img src="/icons/user-circle-mobile.svg" alt="" />
+                <span className="icon profile" aria-hidden="true" />
                 <span>{user ? 'Profile' : 'Log in'}</span>
             </NavLink>
         </nav>

@@ -289,7 +289,7 @@
     .stay-header {
         z-index: 30;
 
-        &.detail-page {
+        &.hidden {
             display: none;
         }
 

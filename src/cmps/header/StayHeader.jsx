@@ -8,7 +8,6 @@ import { StayFilters } from './StayFilters'
 import { StayCategories } from './StayCategories'
 import { StayProfile } from './StayProfile'
 import { StaySearch } from './StaySearch'
-import { StayMobileNav } from './StayMobileNav'
 
 const DESKTOP_QUERY = '(min-width: 750px)'
 
@@ -21,6 +20,7 @@ export function StayHeader() {
     const isStayDetails = !!useMatch('/stay/:stayId')
     const isStayPage = isStayList || isStayDetails
     const isHosting = pathname.startsWith('/hosting')
+    const isMobileHeaderHidden = !isStayList && !isHosting
 
     const [isMobile, setIsMobile] = useState(() =>
         !window.matchMedia(DESKTOP_QUERY).matches
@@ -66,7 +66,7 @@ export function StayHeader() {
 
     return (
         <>
-            <header className={`stay-header full-main${isStayPage ? headerClasses : ''}${isHosting ? ' hosting' : ''}`}>
+            <header className={`stay-header full-main${isStayPage ? headerClasses : ''}${isHosting ? ' hosting' : ''}${isMobileHeaderHidden ? ' hidden' : ''}`}>
                 <div className="header-content">
                     <NavLink to="/stay" className="logo" aria-label="Stays homepage">
                         <img src="/icons/airbnb-mark.svg" alt="" />
@@ -95,8 +95,6 @@ export function StayHeader() {
 
                     <StayProfile />
                 </div>
-
-                {isStayList && <StayMobileNav />}
             </header>
 
             {isStayPage && (

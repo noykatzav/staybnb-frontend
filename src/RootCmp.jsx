@@ -9,6 +9,7 @@ import { StayDetails } from './pages/StayDetails.jsx'
 import { UserDetails } from './pages/UserDetails'
 
 import { StayHeader } from './cmps/header/StayHeader'
+import { StayMobileNav } from './cmps/header/StayMobileNav'
 import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
@@ -51,6 +52,7 @@ export function RootCmp() {
                     </Route>
                 </Routes>
             </main>
+            <StayMobileNav />
             <AppFooter />
         </div>
     )
