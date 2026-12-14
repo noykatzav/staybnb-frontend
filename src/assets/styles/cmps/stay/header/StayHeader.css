@@ -289,10 +289,6 @@
     .stay-header {
         z-index: 30;
 
-        &.search {
-            border-block-end: 0;
-        }
-
         &.detail-page {
             display: none;
         }
