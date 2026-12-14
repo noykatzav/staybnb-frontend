@@ -116,6 +116,7 @@ export function StayIndex() {
                 total={pageInfo.total}
                 pageIdx={pageIdx}
                 pageCount={pageInfo.pageCount}
+                isMapView={showMap}
                 onPageChange={onPageChange}
                 filterBy={filterBy}
                 filterWithDefaultDates={filterWithDefaultDates} />}

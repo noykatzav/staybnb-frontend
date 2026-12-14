@@ -145,3 +145,13 @@
         }
     }
 }
+
+.stay-index.with-map .stay-list-container .stay-pagination {
+    gap: 6px;
+
+    & button {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+    }
+}
