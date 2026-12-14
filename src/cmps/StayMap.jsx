@@ -25,6 +25,10 @@ function StayMapContent({ stays, destination, mapView, onBoundsChange }) {
             isUserInteraction.current = true
         })
 
+        const zoomListener = map.addListener('zoom_changed', () => {
+            isUserInteraction.current = true
+        })
+
         const idleListener = map.addListener('idle', () => {
             if (isProgrammaticFit.current) {
                 isProgrammaticFit.current = false
@@ -63,6 +67,7 @@ function StayMapContent({ stays, destination, mapView, onBoundsChange }) {
         return () => {
             dragListener.remove()
             idleListener.remove()
+            zoomListener.remove()
         }
     }, [map, onBoundsChange])
 
