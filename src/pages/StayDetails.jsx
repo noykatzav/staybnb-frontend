@@ -99,6 +99,16 @@ export function StayDetails() {
         return () => observer.disconnect()
     }, [stay?._id, stayId])
 
+    useEffect(() => {
+        if (Number(searchParams.get('adults')) >= 1) return
+
+        setSearchParams(currentParams => {
+            const nextParams = new URLSearchParams(currentParams)
+            nextParams.set('adults', '1')
+            return nextParams
+        }, { replace: true, preventScrollReset: true })
+    }, [searchParams, setSearchParams])
+
     function onUpdateDateRange(nextDateRange) {
         setSearchParams(currentParams => {
             const nextParams = new URLSearchParams(currentParams)
