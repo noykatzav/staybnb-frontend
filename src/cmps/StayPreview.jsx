@@ -5,20 +5,20 @@ import { Link, useLocation } from 'react-router-dom'
 import { getStayDateLabel } from '../services/stay/util.service'
 import { getStayDuration } from '../services/stay/util.service'
 
-export function StayPreview({ stay, filterBy, effectiveFilterBy }) {
+export function StayPreview({ stay, filterBy, filterWithDefaultDates }) {
     const { search } = useLocation()
     const detailsParams = new URLSearchParams(search)
 
-    if (effectiveFilterBy.checkIn && effectiveFilterBy.checkOut) {
-        detailsParams.set('checkIn', effectiveFilterBy.checkIn)
-        detailsParams.set('checkOut', effectiveFilterBy.checkOut)
+    if (filterWithDefaultDates.checkIn && filterWithDefaultDates.checkOut) {
+        detailsParams.set('checkIn', filterWithDefaultDates.checkIn)
+        detailsParams.set('checkOut', filterWithDefaultDates.checkOut)
     }
 
     const detailsSearch = detailsParams.toString()
 
-    const defaultCheckIn = filterBy.checkIn ? null : effectiveFilterBy.checkIn
-    const defaultCheckOut = filterBy.checkOut ? null : effectiveFilterBy.checkOut
-    const stayDuration = getStayDuration(effectiveFilterBy)
+    const defaultCheckIn = filterBy.checkIn ? null : filterWithDefaultDates.checkIn
+    const defaultCheckOut = filterBy.checkOut ? null : filterWithDefaultDates.checkOut
+    const stayDuration = getStayDuration(filterWithDefaultDates)
 
     const reviewsCnt = stay.reviews?.length || 0
     const avgRating = stay.reviews?.length
@@ -46,7 +46,7 @@ export function StayPreview({ stay, filterBy, effectiveFilterBy }) {
         </p>
         {defaultCheckIn && defaultCheckOut && (
             <p className="stay-preview-dates">
-                {getStayDateLabel(effectiveFilterBy)}
+                {getStayDateLabel(filterWithDefaultDates)}
             </p>
         )}
         <p className="stay-preview-price">
@@ -78,7 +78,7 @@ StayPreview.propTypes = {
         checkIn: PropTypes.string.isRequired,
         checkOut: PropTypes.string.isRequired,
     }).isRequired,
-    effectiveFilterBy: PropTypes.shape({
+    filterWithDefaultDates: PropTypes.shape({
         checkIn: PropTypes.string.isRequired,
         checkOut: PropTypes.string.isRequired,
     }).isRequired,

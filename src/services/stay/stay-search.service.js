@@ -15,6 +15,15 @@ export function getNightlyPriceBounds(filterBy, duration) {
     return { minPrice: filterBy.minPrice / divisor, maxPrice: filterBy.maxPrice / divisor }
 }
 
+export function getFilterWithDefaultDates(filterBy, today = new Date()) {
+    if (filterBy.checkIn || filterBy.checkOut) return filterBy
+    return {
+        ...filterBy,
+        checkIn: dateService.getDateKey(dateService.addDays(today, 1)),
+        checkOut: dateService.getDateKey(dateService.addDays(today, 3)),
+    }
+}
+
 export function getAdvancedFilterDefaults() {
     return { minPrice: 0, maxPrice: 0, priceMode: 'nightly', bedrooms: 0, beds: 0, bathrooms: 0, amenities: [], label: '', type: '' }
 }

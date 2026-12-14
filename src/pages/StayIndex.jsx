@@ -5,8 +5,7 @@ import { useLocation, useNavigate } from 'react-router-dom'
 import { loadStays } from '../store/actions/stay.actions'
 
 import { showErrorMsg } from '../services/event-bus.service'
-import { getFilterFromSearchParams, getNightlyPriceBounds } from '../services/stay/stay-search.service'
-import { dateService } from '../services/date.service'
+import { getFilterWithDefaultDates, getFilterFromSearchParams, getNightlyPriceBounds } from '../services/stay/stay-search.service'
 import { getStayDuration } from '../services/stay/util.service'
 
 import { StayList } from '../cmps/StayList'
@@ -21,24 +20,14 @@ export function StayIndex() {
     const [pageInfo, setPageInfo] = useState({ total: 0, pageCount: 0 })
     const [isLoading, setIsLoading] = useState(true)
     const [hasError, setHasError] = useState(false)
-    const effectiveFilterBy = useMemo(() => {
-        if (filterBy.checkIn || filterBy.checkOut) return filterBy
-
-        const today = new Date()
-
-        return {
-            ...filterBy,
-            checkIn: dateService.getDateKey(dateService.addDays(today, 1)),
-            checkOut: dateService.getDateKey(dateService.addDays(today, 3)),
-        }
-    }, [filterBy])
+    const filterWithDefaultDates = useMemo(() => getFilterWithDefaultDates(filterBy), [filterBy])
 
     useEffect(() => {
         let isCurrentRequest = true
         setIsLoading(true)
         setHasError(false)
 
-        loadStays({ ...effectiveFilterBy, ...getNightlyPriceBounds(filterBy, getStayDuration(effectiveFilterBy)), pageIdx }).then(pageInfo => {
+        loadStays({ ...filterWithDefaultDates, ...getNightlyPriceBounds(filterBy, getStayDuration(filterWithDefaultDates)), pageIdx }).then(pageInfo => {
             if (!isCurrentRequest || pageInfo === null) return
 
             const lastPageIdx = Math.max(0, pageInfo.pageCount - 1)
@@ -61,7 +50,7 @@ export function StayIndex() {
         })
 
         return () => { isCurrentRequest = false }
-    }, [effectiveFilterBy, filterBy, pageIdx, navigate, queryString])
+    }, [filterWithDefaultDates, filterBy, pageIdx, navigate, queryString])
 
     function onPageChange(nextPageIdx) {
         if (nextPageIdx === pageIdx) return
@@ -83,7 +72,7 @@ export function StayIndex() {
                 pageCount={pageInfo.pageCount}
                 onPageChange={onPageChange}
                 filterBy={filterBy}
-                effectiveFilterBy={effectiveFilterBy} />}
+                filterWithDefaultDates={filterWithDefaultDates} />}
         </section>
     )
 }

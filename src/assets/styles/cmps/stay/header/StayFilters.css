@@ -184,9 +184,19 @@
     position: absolute;
     top: 15px;
     left: 0;
-    right: 0;
+    width: 100%;
     height: 2px;
-    background: #e51d5a;
+    overflow: visible;
+}
+
+.price-track .available {
+    stroke: #ddd;
+    stroke-width: 2;
+}
+
+.price-track .selected {
+    stroke: #e51d5a;
+    stroke-width: 2;
 }
 
 .price-range input {
@@ -223,6 +233,16 @@
     cursor: grab;
 }
 
+.stay-filters-modal .price-status {
+    margin-block: 1rem 0;
+    color: #6a6a6a;
+}
+
+.stay-filters-modal .price-range input:disabled::-webkit-slider-thumb {
+    cursor: default;
+    opacity: .4;
+}
+
 .price-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -230,33 +250,27 @@
     margin-top: 20px;
 }
 
-.price-fields label {
+.price-field {
     display: grid;
+    justify-items: start;
     gap: 8px;
     color: #6a6a6a;
     font-size: 14px;
 }
 
-.price-fields label span {
-    display: grid;
-    grid-template-columns: max-content minmax(0, 1fr);
-    align-items: center;
-    gap: 4px;
-    min-height: 48px;
-    padding-inline: 16px;
-    border: 1px solid #ddd;
-    border-radius: 12px;
-    color: #222;
+.price-field:last-child {
+    justify-items: end;
 }
 
-.price-fields input {
-    min-width: 0;
-    width: 100%;
-    border: 0;
-    outline: 0;
-    background: transparent;
-    font: inherit;
-    color: inherit;
+.price-field output {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-inline: 18px;
+    border: 1px solid #ddd;
+    border-radius: 24px;
+    color: #222;
+    font-size: 16px;
 }
 
 .room-stepper {
@@ -339,6 +353,11 @@
     background: #222;
     color: #fff;
     font-weight: 500;
+}
+
+.stay-filters-modal>footer button:last-child:disabled {
+    opacity: .45;
+    cursor: default;
 }
 
 .stay-filters-modal :focus-visible,

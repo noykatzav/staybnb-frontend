@@ -9,6 +9,7 @@ const PAGE_SIZE = 20
 
 export const stayService = {
     query,
+    getPriceRange,
     getById,
     save,
     remove,
@@ -17,18 +18,22 @@ export const stayService = {
 
 const seedStaysPromise = _createStays()
 
+async function getPriceRange(filterBy = {}) {
+    await seedStaysPromise
+    const stays = _filterStays(await storageService.query(STORAGE_KEY), { ...filterBy, minPrice: 0, maxPrice: 0 })
+    const prices = stays.map(stay => stay.price).filter(price => Number.isFinite(price))
+    return prices.length
+        ? { minPrice: Math.min(...prices), maxPrice: Math.max(...prices) }
+        : { minPrice: null, maxPrice: null }
+}
+
 
 async function query(filterBy = {}) {
     await seedStaysPromise
     var stays = await storageService.query(STORAGE_KEY)
-    const { txt, maxPrice, sortField, sortDir } = filterBy
+    const { maxPrice, sortField, sortDir } = filterBy
 
     stays = _filterStays(stays, filterBy)
-
-    if (txt) {
-        const regex = new RegExp(filterBy.txt, 'i')
-        stays = stays.filter(stay => regex.test(stay.name) || regex.test(stay.summary))
-    }
 
     if (maxPrice) {
         stays = stays.filter(stay => stay.price <= maxPrice)
@@ -57,8 +62,10 @@ async function query(filterBy = {}) {
 function _filterStays(stays, filterBy) {
     const destination = filterBy.destination?.trim().toLocaleLowerCase() || ''
     const guestCount = (filterBy.adults || 0) + (filterBy.children || 0)
+    const txtRegex = filterBy.txt ? new RegExp(filterBy.txt, 'i') : null
 
     return stays.filter(stay => {
+        if (txtRegex && !txtRegex.test(stay.name) && !txtRegex.test(stay.summary)) return false
         if (filterBy.minPrice && stay.price < filterBy.minPrice) return false
         if (filterBy.maxPrice && stay.price > filterBy.maxPrice) return false
         for (const key of ['bedrooms', 'beds', 'bathrooms']) {
