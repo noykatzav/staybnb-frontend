@@ -13,6 +13,7 @@ import { StayDetailsNav } from '../cmps/StayDetailsNav'
 import { ReviewsModal } from '../cmps/ReviewsModal'
 import { useStay } from '../customHooks/useStay'
 import { useScrollToTop } from '../customHooks/useScrollToTop'
+import { StayDetailsMap } from '../cmps/StayDetailsMap'
 
 export function StayDetails() {
     const { stayId } = useParams()
@@ -327,6 +328,7 @@ export function StayDetails() {
                             )}
                         </section>
                     )}
+                    <StayDetailsMap stay={stay} />
                 </div>}
             </section>
 
