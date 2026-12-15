@@ -14,6 +14,7 @@ export function StayOrder({
   bookingButtonRef,
   isSaving = false,
   onUpdateGuests,
+  blockedDates = [],
 }) {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
   const [activeDateField, setActiveDateField] = useState('checkIn')
@@ -233,6 +234,7 @@ export function StayOrder({
                 onSelectDateRange={onSelectDateRange}
                 onCloseCalendar={onCloseCalendar}
                 activeDateField={activeDateField}
+                blockedDates={blockedDates}
               />
 
               <div className="calendar-actions">
@@ -273,4 +275,10 @@ StayOrder.propTypes = {
   isSaving: PropTypes.bool,
   bookingButtonRef: PropTypes.object.isRequired,
   onUpdateGuests: PropTypes.func.isRequired,
+  blockedDates: PropTypes.arrayOf(
+    PropTypes.shape({
+      checkIn: PropTypes.string.isRequired,
+      checkOut: PropTypes.string.isRequired,
+    })
+  ),
 }

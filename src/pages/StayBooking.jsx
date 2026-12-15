@@ -102,7 +102,11 @@ export function StayBooking() {
 
             setSavedOrder(order)
         } catch (err) {
-            showErrorMsg(err.message || 'Cannot create order')
+            showErrorMsg(
+                err.response?.data?.err ||
+                err.message ||
+                'Cannot create order'
+            )
         } finally {
             setIsSavingOrder(false)
         }

@@ -296,6 +296,7 @@ export function StayDetails() {
                             onUpdateGuests={onUpdateGuests}
                             onReserve={onReserve}
                             bookingButtonRef={bookingButtonRef}
+                            blockedDates={stay.blockedDates || []}
                         />
                     </div>
 

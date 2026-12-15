@@ -85,3 +85,10 @@ export function getNightCount({ checkIn, checkOut }) {
         ? nightCount
         : 0
 }
+
+export function hasBlockedDates(checkIn, checkOut, blockedDates = []) {
+    return blockedDates.some(range =>
+        range.checkIn < checkOut &&
+        range.checkOut > checkIn
+    )
+}

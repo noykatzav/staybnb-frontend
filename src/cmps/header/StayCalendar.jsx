@@ -2,8 +2,9 @@ import PropTypes from 'prop-types'
 import { useEffect, useRef, useState } from 'react'
 import { dateService } from '../../services/date.service'
 import { StayCalendarMonth } from './StayCalendarMonth'
+import { hasBlockedDates } from '../../services/stay/util.service'
 
-export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, activeDateField, isActive = true }) {
+export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, activeDateField, isActive = true, blockedDates = [], }) {
     const { getDateKey, getDate, addDays, addMonths, getMonthStart } = dateService
     const todayKey = getDateKey(new Date())
     const initialDate = dateRange.checkIn && dateRange.checkIn >= todayKey ? dateRange.checkIn : todayKey
@@ -52,14 +53,47 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
         }
     }, [isCompact, month, monthCount, focusedDate, firstMonthKey, todayKey, getDate, getMonthStart, addMonths])
 
+    function isDateUnavailable(key) {
+        const isChoosingCheckOut = dateRange.checkIn && (
+            activeDateField === 'checkOut' ||
+            (!activeDateField && !dateRange.checkOut)
+        )
+
+        if (
+            isChoosingCheckOut &&
+            key > dateRange.checkIn &&
+            !hasBlockedDates(dateRange.checkIn, key, blockedDates)
+        ) {
+            return false
+        }
+
+        return blockedDates.some(range =>
+            key >= range.checkIn && key < range.checkOut
+        )
+    }
+
     function onSelectDate(key) {
+        if (key < todayKey || isDateUnavailable(key)) return
         setPreviewDate('')
 
         if (activeDateField === 'checkIn') {
             onSelectDateRange({
                 checkIn: key,
-                checkOut: dateRange.checkOut > key ? dateRange.checkOut : '',
+                checkOut:
+                    dateRange.checkOut > key &&
+                        !hasBlockedDates(key, dateRange.checkOut, blockedDates)
+                        ? dateRange.checkOut
+                        : '',
             })
+            return
+        }
+
+        if (
+            dateRange.checkIn &&
+            key > dateRange.checkIn &&
+            hasBlockedDates(dateRange.checkIn, key, blockedDates)
+        ) {
+            onSelectDateRange({ checkIn: key, checkOut: '' })
             return
         }
 
@@ -81,6 +115,25 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
 
     function onFocusDate(key) {
         setFocusedDate(key)
+        onPreviewDate(key)
+    }
+
+    function onPreviewDate(key) {
+        const crossesBlockedDates =
+            dateRange.checkIn &&
+            key > dateRange.checkIn &&
+            hasBlockedDates(dateRange.checkIn, key, blockedDates)
+
+        if (
+            !key ||
+            key < todayKey ||
+            isDateUnavailable(key) ||
+            crossesBlockedDates
+        ) {
+            setPreviewDate('')
+            return
+        }
+
         setPreviewDate(key)
     }
 
@@ -174,9 +227,10 @@ export function StayCalendar({ dateRange, onSelectDateRange, onCloseCalendar, ac
                             previewDate={previewDate}
                             focusedDate={focusedDate}
                             onFocusDate={onFocusDate}
-                            onPreviewDate={setPreviewDate}
+                            onPreviewDate={onPreviewDate}
                             onSelectDate={onSelectDate}
                             onNavigateDate={onNavigateDate}
+                            isDateUnavailable={isDateUnavailable}
                         />
                     })}
                 </div>
@@ -193,4 +247,10 @@ StayCalendar.propTypes = {
     onCloseCalendar: PropTypes.func.isRequired,
     activeDateField: PropTypes.oneOf(['checkIn', 'checkOut']),
     isActive: PropTypes.bool,
+    blockedDates: PropTypes.arrayOf(
+        PropTypes.shape({
+            checkIn: PropTypes.string.isRequired,
+            checkOut: PropTypes.string.isRequired,
+        })
+    ),
 }

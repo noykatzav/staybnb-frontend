@@ -4,7 +4,7 @@ import { dateService } from '../../services/date.service'
 
 const weekdays = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 
-export function StayCalendarMonth({ month, todayKey, dateRange, previewDate, focusedDate, onFocusDate, onPreviewDate, onSelectDate, onNavigateDate }) {
+export function StayCalendarMonth({ month, todayKey, dateRange, previewDate, focusedDate, onFocusDate, onPreviewDate, onSelectDate, onNavigateDate, isDateUnavailable, }) {
     const headingId = useId()
     const { getDateKey } = dateService
     const monthLabel = month.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })
@@ -33,6 +33,7 @@ export function StayCalendarMonth({ month, todayKey, dateRange, previewDate, foc
                                     return <td key={column} className={isInRange && fade ? `range ${fade}` : ''} />
                                 }
                                 const isDisabled = key < todayKey
+                                const isUnavailable = isDisabled || isDateUnavailable(key)
                                 const isSelected = key === dateRange.checkIn || key === dateRange.checkOut || (!dateRange.checkOut && isInRange && key === previewDate)
                                 const classes = [
                                     isSelected ? 'selected' : '',
@@ -47,6 +48,7 @@ export function StayCalendarMonth({ month, todayKey, dateRange, previewDate, foc
                                             type="button"
                                             data-date={key}
                                             disabled={isDisabled}
+                                            aria-disabled={isUnavailable || undefined}
                                             tabIndex={key === focusedDate ? 0 : -1}
                                             aria-label={`${date.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}${key === dateRange.checkIn ? ', check-in' : key === dateRange.checkOut ? ', check-out' : ''}`}
                                             aria-current={key === todayKey ? 'date' : undefined}
@@ -76,4 +78,5 @@ StayCalendarMonth.propTypes = {
     onPreviewDate: PropTypes.func.isRequired,
     onSelectDate: PropTypes.func.isRequired,
     onNavigateDate: PropTypes.func.isRequired,
+    isDateUnavailable: PropTypes.func.isRequired,
 }
