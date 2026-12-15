@@ -140,6 +140,7 @@
 }
 
 #stay-amenities,
-#stay-reviews {
+#stay-reviews
+#stay-location {
     scroll-margin-block-start: 5rem;
 }

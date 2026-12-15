@@ -16,7 +16,7 @@ export function StayDetailsMap({ stay }) {
             <p>{stay.loc?.city}, {stay.loc?.country}</p>
 
             {hasLocation ? (
-                <div className="stay-details-map-frame">
+                <div className="stay-details-map-frame" id="stay-location">
                     <StayMap
                         stays={[stay]}
                         mapView={{

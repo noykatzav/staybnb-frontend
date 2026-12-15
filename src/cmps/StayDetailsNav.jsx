@@ -29,6 +29,7 @@ export function StayDetailsNav({
                     <a href="#stay-photos" onClick={onNavigateToSection}>Photos</a>
                     <a href="#stay-amenities" onClick={onNavigateToSection}>Amenities</a>
                     {hasReviews && <a href="#stay-reviews" onClick={onNavigateToSection}>Reviews</a>}
+                    <a href="#stay-location" onClick={onNavigateToSection}>Location</a>
                 </nav>
 
                 {showBooking && (
