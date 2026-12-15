@@ -1,4 +1,7 @@
 import { Routes, Route, Navigate, useMatch } from 'react-router'
+import { useEffect, useState } from 'react'
+import { useSelector } from 'react-redux'
+import { useNavigate } from 'react-router-dom'
 
 import { AboutUs, AboutTeam, AboutVision } from './pages/AboutUs'
 import { StayIndex } from './pages/StayIndex.jsx'
@@ -12,6 +15,10 @@ import { StayHeader } from './cmps/header/StayHeader'
 import { StayMobileNav } from './cmps/header/StayMobileNav'
 import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
+import { Modal } from './cmps/Modal'
+import { socketService, SOCKET_EVENT_NEW_ORDER_CREATED } from './services/socket.service'
+import { showErrorMsg } from './services/event-bus.service'
+import { loadOrders } from './store/actions/order.actions'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 import { HostIndex } from './pages/HostIndex'
 import { StayBooking } from './pages/StayBooking'
@@ -22,7 +29,44 @@ import { ProfilePage } from './pages/ProfilePage'
 
 
 export function RootCmp() {
+    const userId = useSelector(storeState => storeState.userModule.user?._id)
+    const navigate = useNavigate()
     const isStayDetails = !!useMatch('/stay/:stayId')
+    const isHostReservations = !!useMatch('/hosting/reservations')
+    const [newOrder, setNewOrder] = useState(null)
+
+    useEffect(() => {
+        setNewOrder(null)
+    }, [userId])
+
+    useEffect(() => {
+        if (!userId) return
+
+        async function onNewOrderCreated(order) {
+            if ((order?.hostId || order?.host?._id) !== userId) return
+
+            setNewOrder(order)
+
+            if (!isHostReservations) return
+
+            try {
+                await loadOrders({ hostId: userId })
+            } catch (err) {
+                showErrorMsg('Cannot refresh reservations')
+            }
+        }
+
+        socketService.on(SOCKET_EVENT_NEW_ORDER_CREATED, onNewOrderCreated)
+
+        return () => {
+            socketService.off(SOCKET_EVENT_NEW_ORDER_CREATED, onNewOrderCreated)
+        }
+    }, [userId, isHostReservations])
+
+    function onViewReservations() {
+        setNewOrder(null)
+        navigate('/hosting/reservations')
+    }
 
     return (
         <div className="main-container">
@@ -56,6 +100,21 @@ export function RootCmp() {
             </main>
             <StayMobileNav />
             <AppFooter />
+            {newOrder &&
+                (newOrder.hostId || newOrder.host?._id) === userId && (
+                    <Modal
+                        title="New reservation request"
+                        onClose={() => setNewOrder(null)}
+                    >
+                        <p>
+                            {newOrder.buyer?.fullname || 'A guest'} requested to book{' '}
+                            {newOrder.stay?.name || 'your listing'}.
+                        </p>
+                        <button type="button" onClick={onViewReservations}>
+                            View reservations
+                        </button>
+                    </Modal>
+                )}
         </div>
     )
 }
