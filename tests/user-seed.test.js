@@ -28,7 +28,8 @@ async function loadLocalUserService(initialUsers) {
 
 test('seeds demo users and checks credentials without exposing passwords', async () => {
     const { userService, values, session, vite } = await loadLocalUserService()
-    const hostUsername = demoUsers.find(user => user._id === 'u103').username
+    const host = demoUsers.find(user => user._id === 'u103')
+    const hostUsername = host.username
     try {
         assert.equal(demoUsers.length, 7)
         assert.equal(new Set(demoUsers.map(user => user._id)).size, demoUsers.length)
@@ -41,7 +42,7 @@ test('seeds demo users and checks credentials without exposing passwords', async
         await assert.rejects(userService.login({ username: hostUsername, password: 'wrong' }), /Invalid username or password/)
         assert.equal(session.has('loggedinUser'), false)
 
-        const loggedinUser = await userService.login({ username: hostUsername, password: '123456' })
+        const loggedinUser = await userService.login({ username: hostUsername, password: host.password })
         assert.equal(loggedinUser._id, 'u103')
         assert.equal(loggedinUser.isHost, true)
         assert.ok(!('password' in loggedinUser))
@@ -51,6 +52,9 @@ test('seeds demo users and checks credentials without exposing passwords', async
         const signedUpUser = await userService.signup({ username: 'newguest', password: 'new-password', fullname: 'New Guest' })
         assert.equal(signedUpUser.isHost, false)
         assert.ok(!('password' in signedUpUser))
+
+        await userService.logout()
+        assert.equal(userService.getLoggedinUser(), null)
     } finally {
         await vite.close()
     }

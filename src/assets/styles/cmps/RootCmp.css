@@ -2,3 +2,9 @@
     min-width: 0;
     min-height: calc(100vh - 9rem);
 }
+
+@media (width < 750px) {
+    .main-container {
+        padding-block-end: calc(5rem + env(safe-area-inset-bottom));
+    }
+}

@@ -109,17 +109,19 @@ export function StayIndex() {
 
     return (
         <section className={`stay-index ${showMap ? 'with-map' : ''}`}>
-            {isLoading && <p className="stay-list-status" role="status">Loading stays...</p>}
-            {hasError && <p className="stay-list-status">Stays could not be loaded.</p>}
-            {!isLoading && !hasError && <StayList
-                stays={stays}
-                total={pageInfo.total}
-                pageIdx={pageIdx}
-                pageCount={pageInfo.pageCount}
-                isMapView={showMap}
-                onPageChange={onPageChange}
-                filterBy={filterBy}
-                filterWithDefaultDates={filterWithDefaultDates} />}
+            { isLoading && !stays.length && <p className="stay-list-status" role="status">Loading stays...</p> }
+            { hasError && !stays.length && <p className="stay-list-status">Stays could not be loaded.</p> }
+            { !hasError && (!isLoading || stays.length > 0) && (
+                <StayList
+                    stays={stays}
+                    total={pageInfo.total}
+                    pageIdx={pageIdx}
+                    pageCount={pageInfo.pageCount}
+                    isMapView={showMap}
+                    onPageChange={onPageChange}
+                    filterBy={filterBy}
+                    filterWithDefaultDates={filterWithDefaultDates} />
+            )}
 
             {showMap && (
                 <StayIndexMap

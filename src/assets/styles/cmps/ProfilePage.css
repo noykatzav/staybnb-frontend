@@ -1,0 +1,89 @@
+.profile-page {
+    inline-size: min(100%, 34rem);
+    margin-inline: auto;
+    padding-block: 2rem 4rem;
+
+    color: var(--clr-text);
+
+    & h1 {
+        margin-block: 0 2rem;
+
+        font-size: 2rem;
+    }
+
+    & p {
+        margin-block: 0 2rem;
+
+        color: var(--clr-text-secondary);
+    }
+
+    & .user-info {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+
+        padding-block-end: 2rem;
+        border-block-end: 1px solid var(--clr-border);
+
+        font-size: 1.125rem;
+        font-weight: 600;
+
+        & img {
+            inline-size: 3.5rem;
+            block-size: 3.5rem;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    }
+
+    & .actions {
+        display: grid;
+        gap: 1rem;
+
+        padding-block-start: 2rem;
+
+        & a,
+        & button {
+            display: grid;
+            place-items: center;
+
+            min-block-size: 3rem;
+            padding-inline: 1rem;
+            border-radius: .75rem;
+
+            font: inherit;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        & .btn-host,
+        & .btn-login {
+            border: 1px solid var(--clr-text);
+            background: var(--clr-text);
+
+            color: var(--clr-bg);
+        }
+
+        & .btn-signup {
+            border: 1px solid var(--clr-text);
+            background: var(--clr-bg);
+
+            color: var(--clr-text);
+        }
+
+        & .btn-logout {
+            justify-content: start;
+
+            margin-block-start: .5rem;
+            padding-block-start: 1.5rem;
+            padding-inline: 0;
+            border: 0;
+            border-block-start: 1px solid var(--clr-border);
+            border-radius: 0;
+            background: transparent;
+
+            color: var(--clr-text);
+        }
+    }
+}

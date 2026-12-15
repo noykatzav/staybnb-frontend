@@ -1,11 +1,11 @@
 import PropTypes from 'prop-types'
 
 const CATEGORIES = [
-    { label: 'All', image: 'navigation-all-poster.avif' },
+    // { label: 'All', image: 'navigation-all-poster.avif' },
     { label: 'Homes', image: 'navigation-homes-poster.avif' },
-    { label: 'Hotels', image: 'navigation-hotels-poster.avif' },
-    { label: 'Experiences', image: 'navigation-experiences-poster.avif' },
-    { label: 'Services', image: 'navigation-services-poster.avif' },
+    // { label: 'Hotels', image: 'navigation-hotels-poster.avif' },
+    // { label: 'Experiences', image: 'navigation-experiences-poster.avif' },
+    // { label: 'Services', image: 'navigation-services-poster.avif' },
 ]
 
 export function StayCategories({ isMobile = false, isDialog = false }) {

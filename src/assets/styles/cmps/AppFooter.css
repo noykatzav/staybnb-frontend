@@ -14,4 +14,10 @@
 
         margin: 0;
     }
+
+    @media (width < 750px) {
+        .main-container > & {
+            display: none;
+        }
+    }
 }

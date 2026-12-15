@@ -3,6 +3,8 @@
     grid-auto-flow: column;
     grid-auto-columns: max-content;
     align-items: center;
+    justify-self: center;
+    justify-content: center;
     column-gap: 2rem;
 
     & button {
@@ -84,13 +86,12 @@
 /* Below 750px */
 @media (width < 750px) {
     .stay-categories {
-        justify-self: stretch;
-        justify-content: start;
+        justify-self: center;
+        justify-content: center;
         column-gap: .5rem;
 
         width: 100%;
         min-width: 0;
-        overflow-x: auto;
         padding-block-end: .25rem;
         scrollbar-width: none;
 
