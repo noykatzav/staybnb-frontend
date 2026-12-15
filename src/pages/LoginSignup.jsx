@@ -75,7 +75,7 @@ export function Login() {
         if (!credentials.username || !credentials.password) return
         try {
             await login(credentials)
-            navigate(location.state?.returnTo || '/', { replace: true })
+            navigate(location.state?.returnTo || location.state?.backgroundLocation?.pathname || '/', { replace: true })
         } catch (err) {
             showErrorMsg('Invalid username or password')
         }
@@ -143,7 +143,7 @@ export function Signup() {
         try {
             await signup(credentials)
             clearState()
-            navigate(location.state?.returnTo || '/', { replace: true })
+            navigate(location.state?.returnTo || location.state?.backgroundLocation?.pathname || '/', { replace: true })
         } catch (err) {
             showErrorMsg(err.message === 'Username already exists' ? err.message : 'Cannot sign up')
         }
