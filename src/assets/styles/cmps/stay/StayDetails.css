@@ -168,3 +168,17 @@
         min-inline-size: 0;
     }
 }
+
+@media (width <= 743px) {
+    .stay-details {
+        & .stay-details-content {
+            display: block;
+        }
+
+        & .stay-details-info {
+            inline-size: 100%;
+            max-inline-size: none;
+            min-inline-size: 0;
+        }
+    }
+}
