@@ -16,7 +16,11 @@ import { StayMobileNav } from './cmps/header/StayMobileNav'
 import { AppFooter } from './cmps/AppFooter'
 import { UserMsg } from './cmps/UserMsg.jsx'
 import { Modal } from './cmps/Modal'
-import { socketService, SOCKET_EVENT_NEW_ORDER_CREATED } from './services/socket.service'
+import {
+    socketService,
+    SOCKET_EVENT_NEW_ORDER_CREATED,
+    SOCKET_EVENT_ORDER_APPROVED,
+} from './services/socket.service'
 import { showErrorMsg } from './services/event-bus.service'
 import { loadOrders } from './store/actions/order.actions'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
@@ -33,10 +37,11 @@ export function RootCmp() {
     const navigate = useNavigate()
     const isStayDetails = !!useMatch('/stay/:stayId')
     const isHostReservations = !!useMatch('/hosting/reservations')
-    const [newOrder, setNewOrder] = useState(null)
+    const isTrips = !!useMatch('/trips')
+    const [orderNotification, setOrderNotification] = useState(null)
 
     useEffect(() => {
-        setNewOrder(null)
+        setOrderNotification(null)
     }, [userId])
 
     useEffect(() => {
@@ -45,7 +50,7 @@ export function RootCmp() {
         async function onNewOrderCreated(order) {
             if ((order?.hostId || order?.host?._id) !== userId) return
 
-            setNewOrder(order)
+            setOrderNotification({ type: 'new', order })
 
             if (!isHostReservations) return
 
@@ -56,17 +61,42 @@ export function RootCmp() {
             }
         }
 
+        async function onOrderApproved(order) {
+            if (order?.buyer?._id !== userId || order.status !== 'approved') return
+
+            setOrderNotification({ type: 'approved', order })
+
+            if (!isTrips) return
+
+            try {
+                await loadOrders({ buyerId: userId })
+            } catch (err) {
+                showErrorMsg('Cannot refresh trips')
+            }
+        }
+
         socketService.on(SOCKET_EVENT_NEW_ORDER_CREATED, onNewOrderCreated)
+        socketService.on(SOCKET_EVENT_ORDER_APPROVED, onOrderApproved)
 
         return () => {
             socketService.off(SOCKET_EVENT_NEW_ORDER_CREATED, onNewOrderCreated)
+            socketService.off(SOCKET_EVENT_ORDER_APPROVED, onOrderApproved)
         }
-    }, [userId, isHostReservations])
+    }, [userId, isHostReservations, isTrips])
 
-    function onViewReservations() {
-        setNewOrder(null)
-        navigate('/hosting/reservations')
+    function onViewOrders() {
+        const destination = orderNotification.type === 'approved'
+            ? '/trips'
+            : '/hosting/reservations'
+
+        setOrderNotification(null)
+        navigate(destination)
     }
+
+    const isApprovalNotification = orderNotification?.type === 'approved'
+    const isVisibleNotification = isApprovalNotification
+        ? orderNotification.order.buyer?._id === userId
+        : (orderNotification?.order.hostId || orderNotification?.order.host?._id) === userId
 
     return (
         <div className="main-container">
@@ -100,21 +130,23 @@ export function RootCmp() {
             </main>
             <StayMobileNav />
             <AppFooter />
-            {newOrder &&
-                (newOrder.hostId || newOrder.host?._id) === userId && (
-                    <Modal
-                        title="New reservation request"
-                        onClose={() => setNewOrder(null)}
-                    >
-                        <p>
-                            {newOrder.buyer?.fullname || 'A guest'} requested to book{' '}
-                            {newOrder.stay?.name || 'your listing'}.
-                        </p>
-                        <button type="button" onClick={onViewReservations}>
-                            View reservations
-                        </button>
-                    </Modal>
-                )}
+            {orderNotification && isVisibleNotification && (
+                <Modal
+                    title={isApprovalNotification
+                        ? 'Reservation approved'
+                        : 'New reservation request'}
+                    onClose={() => setOrderNotification(null)}
+                >
+                    <p>
+                        {isApprovalNotification
+                            ? `Your reservation for ${orderNotification.order.stay?.name || 'your stay'} was approved.`
+                            : `${orderNotification.order.buyer?.fullname || 'A guest'} requested to book ${orderNotification.order.stay?.name || 'your listing'}.`}
+                    </p>
+                    <button type="button" onClick={onViewOrders}>
+                        {isApprovalNotification ? 'Go to my trips' : 'View reservations'}
+                    </button>
+                </Modal>
+            )}
         </div>
     )
 }
