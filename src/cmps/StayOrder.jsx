@@ -15,6 +15,7 @@ export function StayOrder({
   isSaving = false,
   onUpdateGuests,
   blockedDates = [],
+  avgRating = null,
 }) {
   const [isCalendarOpen, setIsCalendarOpen] = useState(false)
   const [activeDateField, setActiveDateField] = useState('checkIn')
@@ -131,6 +132,15 @@ export function StayOrder({
     setIsGuestsOpen(false)
   }
 
+  function formatShortDate(key) {
+    if (!key) return ''
+
+    return dateService.getDate(key).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+    })
+  }
+
   function formatDate(key) {
     if (!key) return 'Add date'
 
@@ -167,6 +177,13 @@ export function StayOrder({
             : 'Add dates for prices'}
         </h2>
 
+        {!hasDates && Number.isFinite(avgRating) && (
+          <p className="mobile-order-rating">
+            <img src="/icons/star.svg" alt="Rating" />
+            <span>{avgRating}</span>
+          </p>
+        )}
+
         <div className={`calendar-anchor${isCalendarOpen ? ' open' : ''}`}>
           <div className="stay-order-fields">
             <div className="stay-order-dates">
@@ -179,6 +196,11 @@ export function StayOrder({
                 onClick={ev => onOpenCalendar(ev, 'checkIn')}
                 ref={checkInRef}
               >
+                <span className="mobile-date-summary">
+                  {hasDates
+                    ? `${formatShortDate(dateRange.checkIn)} – ${formatShortDate(dateRange.checkOut)}`
+                    : 'Add dates'}
+                </span>
                 <span className="stay-order-label">CHECK-IN</span>
                 <span
                   className={`stay-order-value${displayedRange.checkIn
@@ -281,4 +303,5 @@ StayOrder.propTypes = {
       checkOut: PropTypes.string.isRequired,
     })
   ),
+  avgRating: PropTypes.number,
 }

@@ -297,6 +297,7 @@ export function StayDetails() {
                             onReserve={onReserve}
                             bookingButtonRef={bookingButtonRef}
                             blockedDates={stay.blockedDates || []}
+                            avgRating={stay.avgRating}
                         />
                     </div>
 

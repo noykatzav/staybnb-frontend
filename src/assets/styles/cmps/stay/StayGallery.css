@@ -11,7 +11,11 @@
     border-radius: 12px;
     overflow: hidden;
 
-    & > img {
+    & .stay-gallery-images {
+        display: contents;
+    }
+
+    & .stay-gallery-images>img {
         display: block;
         inline-size: 100%;
         block-size: 100%;
@@ -28,8 +32,35 @@
         display: none;
     }
 
-    /* Below 750px */
-    @media (width < 750px) {
+    @media (width <=743px) {
+        display: block;
+        inline-size: 100vi;
+        max-inline-size: none;
+        margin-inline: calc(50% - 50vi);
+        aspect-ratio: 743 / 706;
+        border-radius: 0;
+        margin-block-end: 1.5rem;
+
+        & .stay-gallery-images {
+            display: flex;
+            inline-size: 100%;
+            block-size: 100%;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            overscroll-behavior-x: contain;
+            scrollbar-width: none;
+
+            &::-webkit-scrollbar {
+                display: none;
+            }
+
+            &>img {
+                flex: 0 0 100%;
+                scroll-snap-align: start;
+                scroll-snap-stop: always;
+            }
+        }
+
         & .back-link {
             position: absolute;
             inset-block-start: 1rem;

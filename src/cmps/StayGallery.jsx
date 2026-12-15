@@ -7,13 +7,15 @@ export function StayGallery({ imgUrls, stayName, backTo }) {
             <Link to={backTo} className="back-link" aria-label="Back to stays">
                 <img src="/icons/arrow-left.svg" alt="" />
             </Link>
-            {imgUrls.slice(0, 5).map((url, idx) => (
-                <img
-                    key={url}
-                    src={url}
-                    alt={`${stayName} - photo ${idx + 1}`}
-                />
-            ))}
+            <div className="stay-gallery-images">
+                {imgUrls.slice(0, 5).map((url, idx) => (
+                    <img
+                        key={url}
+                        src={url}
+                        alt={`${stayName} - photo ${idx + 1}`}
+                    />
+                ))}
+            </div>
         </section>
     )
 }

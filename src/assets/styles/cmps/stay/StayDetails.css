@@ -144,3 +144,27 @@
 .stay-reviews .btn-show-reviews:hover {
     background: var(--clr-bg--3);
 }
+
+@media (width <= 743px) {
+    .stay-details {
+        padding-block-start: 0;
+        padding-block-end: calc(8rem + env(safe-area-inset-bottom));
+    }
+
+    .stay-details > div {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stay-details .stay-gallery {
+        order: -1;
+    }
+
+    .stay-details-content {
+        display: block;
+    }
+
+    .stay-details-info {
+        min-inline-size: 0;
+    }
+}
