@@ -76,6 +76,12 @@
         }
     }
 
+    & .demo-login {
+        background: transparent;
+        color: var(--clr-text);
+        border: 1px solid var(--clr-border);
+    }
+
     .img-uploader {
         width: 100%;
         margin: 12px 0;

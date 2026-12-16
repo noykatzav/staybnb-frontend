@@ -44,6 +44,20 @@ export async function login(credentials) {
     }
 }
 
+export async function loginDemo() {
+    const user = await userService.loginDemo()
+    store.dispatch({ type: SET_USER, user })
+    socketService.login(user._id)
+    return user
+}
+
+export async function loadSession() {
+    const user = await userService.getSession()
+    store.dispatch({ type: SET_USER, user })
+    if (user) socketService.login(user._id)
+    return user
+}
+
 export async function signup(credentials) {
     try {
         const user = await userService.signup(credentials)

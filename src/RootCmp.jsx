@@ -23,6 +23,7 @@ import {
 } from './services/socket.service'
 import { showErrorMsg } from './services/event-bus.service'
 import { loadOrders } from './store/actions/order.actions'
+import { loadSession } from './store/actions/user.actions'
 import { LoginSignup, Login, Signup } from './pages/LoginSignup.jsx'
 import { HostIndex } from './pages/HostIndex'
 import { StayBooking } from './pages/StayBooking'
@@ -39,6 +40,10 @@ export function RootCmp() {
     const isHostReservations = !!useMatch('/hosting/reservations')
     const isTrips = !!useMatch('/trips')
     const [orderNotification, setOrderNotification] = useState(null)
+
+    useEffect(() => {
+        loadSession().catch(() => showErrorMsg('Could not restore your session'))
+    }, [])
 
     useEffect(() => {
         setOrderNotification(null)

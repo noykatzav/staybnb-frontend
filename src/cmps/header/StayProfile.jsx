@@ -1,12 +1,26 @@
 import { useEffect, useRef } from 'react'
 import { useSelector } from 'react-redux'
-import { NavLink, useLocation, useMatch } from 'react-router-dom'
+import { NavLink, useLocation, useMatch, useNavigate } from 'react-router-dom'
+
+import { showErrorMsg } from '../../services/event-bus.service'
+import { loginDemo } from '../../store/actions/user.actions'
 
 export function StayProfile() {
     const menuRef = useRef(null)
     const location = useLocation()
+    const navigate = useNavigate()
     const user = useSelector(storeState => storeState.userModule.user)
     const isHosting = Boolean(useMatch('/hosting/*'))
+
+    async function onLoginDemo() {
+        try {
+            await loginDemo()
+            menuRef.current.open = false
+            navigate('/stay')
+        } catch (err) {
+            showErrorMsg('Demo login is unavailable')
+        }
+    }
 
     useEffect(() => {
         menuRef.current.open = false
@@ -68,6 +82,7 @@ export function StayProfile() {
                     <NavLink to="/auth/login" onClick={() => menuRef.current.open = false}>
                         {user ? 'Log out' : 'Log in or sign up'}
                     </NavLink>
+                    {!user && <button type="button" className="demo-login" onClick={onLoginDemo}>Log in as demo user</button>}
                 </div>
             </details>
         </nav>

@@ -1,5 +1,6 @@
 import { storageService } from '../async-storage.service'
 import { saveToStorage } from '../util.service'
+import { httpService } from '../http.service'
 import demoUsers from '../../data/demo-users.json'
 
 const STORAGE_KEY = 'user'
@@ -7,6 +8,7 @@ const STORAGE_KEY_LOGGEDIN_USER = 'loggedinUser'
 
 export const userService = {
     login,
+    loginDemo,
     logout,
     signup,
     getUsers,
@@ -14,7 +16,7 @@ export const userService = {
     remove,
     update,
     getLoggedinUser,
-    saveLoggedinUser,
+    getSession,
 }
 
 let seedUsersPromise
@@ -58,6 +60,11 @@ async function login(userCred) {
     return saveLoggedinUser(user)
 }
 
+async function loginDemo() {
+    const user = await httpService.post('auth/demo-login')
+    return saveLoggedinUser(user)
+}
+
 async function signup(userCred) {
     await _ensureUsers()
     const users = await storageService.query(STORAGE_KEY)
@@ -77,6 +84,10 @@ async function logout() {
 
 function getLoggedinUser() {
     return JSON.parse(sessionStorage.getItem(STORAGE_KEY_LOGGEDIN_USER))
+}
+
+async function getSession() {
+    return getLoggedinUser()
 }
 
 function saveLoggedinUser(user) {

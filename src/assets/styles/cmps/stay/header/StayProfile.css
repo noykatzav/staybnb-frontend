@@ -100,6 +100,11 @@
                     font-size: .75rem;
                 }
             }
+
+            &>.demo-login {
+                display: block;
+                text-align: start;
+            }
         }
     }
 
@@ -108,6 +113,12 @@
         height: 32px;
         border-radius: 50%;
         object-fit: cover;
+    }
+}
+
+@media (max-width: 46.8125rem) {
+    .stay-profile .navigation-menu .menu-content > .demo-login {
+        display: none;
     }
 }
 

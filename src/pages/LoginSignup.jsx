@@ -7,7 +7,7 @@ import { useSelector } from 'react-redux'
 
 import { userService } from '../services/user'
 import { showErrorMsg } from '../services/event-bus.service'
-import { login, signup, logout } from '../store/actions/user.actions'
+import { login, loginDemo, signup, logout } from '../store/actions/user.actions'
 
 import { ImgUploader } from '../cmps/ImgUploader'
 import { Modal } from '../cmps/Modal'
@@ -81,6 +81,15 @@ export function Login() {
         }
     }
 
+    async function onLoginDemo() {
+        try {
+            await loginDemo()
+            navigate(location.state?.returnTo || location.state?.backgroundLocation?.pathname || '/', { replace: true })
+        } catch (err) {
+            showErrorMsg('Demo login is unavailable')
+        }
+    }
+
     function handleChange(ev) {
         const field = ev.target.name
         const value = ev.target.value
@@ -117,6 +126,7 @@ export function Login() {
                 <label>Password</label>
             </div>
             <button type="submit">Login</button>
+            <button type="button" className="demo-login" onClick={onLoginDemo}>Log in as demo user</button>
         </form>
     )
 }

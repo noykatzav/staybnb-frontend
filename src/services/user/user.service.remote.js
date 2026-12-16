@@ -1,17 +1,15 @@
 import { httpService } from '../http.service'
 
-const STORAGE_KEY_LOGGEDIN_USER = 'loggedinUser'
-
 export const userService = {
 	login,
+	loginDemo,
 	logout,
 	signup,
 	getUsers,
 	getById,
 	remove,
 	update,
-    getLoggedinUser,
-    saveLoggedinUser,
+    getSession,
 }
 
 function getUsers() {
@@ -29,17 +27,17 @@ function remove(userId) {
 
 async function update({ _id, score }) {
 	const user = await httpService.put(`user/${_id}`, { _id, score })
-
-	// When admin updates other user's details, do not update loggedinUser
-    const loggedinUser = getLoggedinUser() // Might not work because its defined in the main service???
-    if (loggedinUser._id === user._id) saveLoggedinUser(user)
-
 	return user
 }
 
 async function login(userCred) {
 	const user = await httpService.post('auth/login', userCred)
-	if (user) return saveLoggedinUser(user)
+	if (user) return toClientUser(user)
+}
+
+async function loginDemo() {
+    const user = await httpService.post('auth/demo-login')
+    return toClientUser(user)
 }
 
 async function signup(userCred) {
@@ -47,20 +45,15 @@ async function signup(userCred) {
 	userCred.score = 10000
 
     const user = await httpService.post('auth/signup', userCred)
-	return saveLoggedinUser(user)
+	return toClientUser(user)
 }
 
 async function logout() {
     await httpService.post('auth/logout')
-    sessionStorage.removeItem(STORAGE_KEY_LOGGEDIN_USER)
 }
 
-function getLoggedinUser() {
-    return JSON.parse(sessionStorage.getItem(STORAGE_KEY_LOGGEDIN_USER))
-}
-
-function saveLoggedinUser(user) {
-	user = { 
+function toClientUser(user) {
+    return {
         _id: user._id, 
         fullname: user.fullname, 
         imgUrl: user.imgUrl, 
@@ -68,6 +61,15 @@ function saveLoggedinUser(user) {
         isAdmin: user.isAdmin,
         isHost: user.isHost
     }
-	sessionStorage.setItem(STORAGE_KEY_LOGGEDIN_USER, JSON.stringify(user))
-	return user
+}
+
+async function getSession() {
+    sessionStorage.removeItem('loggedinUser')
+    try {
+        const user = await httpService.get('auth/me')
+        return toClientUser(user)
+    } catch (err) {
+        if (err.response?.status === 401) return null
+        throw err
+    }
 }
