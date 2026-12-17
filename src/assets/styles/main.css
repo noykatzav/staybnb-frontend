@@ -49,6 +49,7 @@
 @import "cmps/ProfilePage";
 @import url('./cmps/ConfirmBookingModal.css');
 @import url('./cmps/stay/StayDetailsMap.css');
+@import './cmps/HostStatusMenu.css';
 
 /* Shared components */
 @import "cmps/ImgUploader";

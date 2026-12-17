@@ -204,6 +204,21 @@
         }
     }
 
+    & .host-orders-grid .host-status[data-status] {
+        display: inline-flex;
+        align-items: center;
+        box-sizing: border-box;
+
+        min-block-size: 2rem;
+        padding-inline: calc(.75rem + 1px);
+
+        color: var(--clr-text);
+        font-size: .875rem;
+        font-weight: 450;
+        line-height: 1.25rem;
+        text-transform: capitalize;
+    }
+
     & .host-stats {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -316,7 +331,7 @@
                 padding-inline-start: 0.5rem;
 
                 &[role="columnheader"] {
-                    padding-inline-start: 0;
+                    padding-inline-start: calc(1.25rem + 1px);
                 }
             }
 

@@ -6,6 +6,7 @@ import { loadOrders, updateOrderStatus } from '../store/actions/order.actions'
 import { getStayGuestLabel } from '../services/stay/stay-search.service'
 import { showErrorMsg } from '../services/event-bus.service'
 import { ConfirmBookingModal } from '../cmps/ConfirmBookingModal'
+import { HostStatusMenu } from '../cmps/HostStatusMenu'
 
 const STATUS_FILTERS = ['all', 'pending', 'approved', 'declined']
 
@@ -369,6 +370,7 @@ function HostReservationGallery({
     )
 }
 
+
 function HostReservationRows({
     orders,
     isSavingStatus,
@@ -404,28 +406,11 @@ function HostReservationRows({
                         >
                             <div role="cell">
                                 {order.status === 'pending' ? (
-                                    <select
-                                        className="host-status-select"
-                                        aria-label={`Decision for ${order.stay.name}`}
-                                        value="pending"
-                                        disabled={isSavingStatus}
-                                        onChange={ev =>
-                                            onRequestDecision(
-                                                order,
-                                                ev.target.value
-                                            )
-                                        }
-                                    >
-                                        <option value="pending" disabled>
-                                            Pending
-                                        </option>
-                                        <option value="approved">
-                                            Approve
-                                        </option>
-                                        <option value="declined">
-                                            Decline
-                                        </option>
-                                    </select>
+                                    <HostStatusMenu
+                                        order={order}
+                                        isSavingStatus={isSavingStatus}
+                                        onRequestDecision={onRequestDecision}
+                                    />
                                 ) : (
                                     <span
                                         className="host-status"
