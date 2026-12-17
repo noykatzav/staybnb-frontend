@@ -129,7 +129,7 @@ export function Trips() {
             <ul className="trips-list">
                 {displayedOrders.map(order => (
                     <li key={order._id}>
-                        <TripPreview order={order} showStatus={view === 'upcoming'} />
+                        <TripPreview order={order} showStatus={true} />
                     </li>
                 ))}
             </ul>
