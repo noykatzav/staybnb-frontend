@@ -170,6 +170,40 @@
         }
     }
 
+    & .host-reservation-card-status {
+        position: absolute;
+        inset-block-start: 0.75rem;
+        inset-inline-start: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.375rem;
+        padding: 0.25rem 0.625rem;
+        border-radius: 999rem;
+        background: var(--clr-bg);
+        color: var(--clr-text);
+        font-size: 0.875rem;
+        line-height: 1.25rem;
+
+        &>span {
+            inline-size: 0.5rem;
+            block-size: 0.5rem;
+            border-radius: 50%;
+            background: var(--clr-text-secondary);
+        }
+
+        &.pending>span {
+            background: var(--host-status-pending);
+        }
+
+        &.approved>span {
+            background: var(--host-status-approved);
+        }
+
+        &.declined>span {
+            background: var(--host-status-declined);
+        }
+    }
+
     & .host-stats {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));

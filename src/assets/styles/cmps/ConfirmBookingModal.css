@@ -57,4 +57,21 @@
             cursor: wait;
         }
     }
+
+    @media (max-width: 48rem) {
+    & .confirmation-actions {
+        grid-template-columns: 1fr;
+    }
+
+    & button.host-confirm-button {
+        inline-size: 100%;
+    }
+      & button.host-confirm-button.primary {
+        order: 1;
+    }
+
+    & button.host-confirm-button.secondary {
+        order: 2;
+    }
+}
 }
