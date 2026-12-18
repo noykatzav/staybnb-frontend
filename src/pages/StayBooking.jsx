@@ -239,7 +239,26 @@ export function StayBooking() {
                         {activeStep === 2 && (
                             <div className="booking-step-content">
                                 <label className="booking-payment-option">
-                                    <span>Credit or debit card</span>
+                                    <span className="booking-payment-method-label">
+                                        <img
+                                            className="booking-card-icon"
+                                            src="/icons/credit-card.svg"
+                                            alt=""
+                                        />
+
+                                        <span className="booking-card-label">
+                                            <span>Credit or debit card</span>
+
+                                            <span className="booking-card-brands">
+                                                <img src="/icons/visa.svg" alt="Visa" />
+                                                <img src="/icons/master-card.svg" alt="Mastercard" />
+                                                <img
+                                                    src="/icons/american-express.svg"
+                                                    alt="American Express"
+                                                />
+                                            </span>
+                                        </span>
+                                    </span>
 
                                     <input
                                         type="radio"
@@ -271,7 +290,10 @@ export function StayBooking() {
                                 )}
 
                                 <label className="booking-payment-option">
-                                    <span>Google Pay</span>
+                                    <span className="booking-payment-method-label">
+                                        <img src="/icons/google-pay.svg" alt="" />
+                                        <span>Google Pay</span>
+                                    </span>
 
                                     <input
                                         type="radio"
@@ -295,28 +317,28 @@ export function StayBooking() {
                         )}
                     </section>
 
-                    <section className={`booking-step${activeStep === 3 ? ' active' : ''}`}>                       
-                     <div className="booking-step-heading">
-                        <div className="booking-step-description">
-                            <h2>3. Message the host</h2>
+                    <section className={`booking-step${activeStep === 3 ? ' active' : ''}`}>
+                        <div className="booking-step-heading">
+                            <div className="booking-step-description">
+                                <h2>3. Message the host</h2>
+
+                                {activeStep !== 3 && (
+                                    <p className="booking-step-summary booking-message-preview">
+                                        {messageToHost.trim() || 'No message added'}
+                                    </p>
+                                )}
+                            </div>
 
                             {activeStep !== 3 && (
-                                <p className="booking-step-summary booking-message-preview">
-                                    {messageToHost.trim() || 'No message added'}
-                                </p>
+                                <button
+                                    type="button"
+                                    className="booking-change-button"
+                                    onClick={() => setActiveStep(3)}
+                                >
+                                    Change
+                                </button>
                             )}
                         </div>
-
-                        {activeStep !== 3 && (
-                            <button
-                                type="button"
-                                className="booking-change-button"
-                                onClick={() => setActiveStep(3)}
-                            >
-                                Change
-                            </button>
-                        )}
-                    </div>
 
                         {activeStep === 3 && (
                             <div className="booking-step-content">
