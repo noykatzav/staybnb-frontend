@@ -128,6 +128,8 @@ export function StayIndex() {
                     stays={stays}
                     destination={filterBy.destination}
                     mapView={mapView}
+                    filterBy={filterBy}
+                    filterWithDefaultDates={filterWithDefaultDates}
                     onMapBoundsChange={onMapBoundsChange} />
             )}
         </section>
