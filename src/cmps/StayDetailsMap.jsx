@@ -19,6 +19,7 @@ export function StayDetailsMap({ stay }) {
                 <div className="stay-details-map-frame" id="stay-location">
                     <StayMap
                         stays={[stay]}
+                        markerType="home"
                         mapView={{
                             center: {
                                 lat: stay.loc.lat,

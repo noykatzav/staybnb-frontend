@@ -5,7 +5,7 @@ import { useEffect, useRef } from 'react'
 const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY
 const MAP_ID = import.meta.env.VITE_GOOGLE_MAP_ID
 
-function StayMapContent({ stays, destination, mapView, onBoundsChange }) {
+function StayMapContent({ stays, destination, mapView, onBoundsChange, markerType = 'price' }) {
     const map = useMap()
 
     const isProgrammaticFit = useRef(false)
@@ -122,17 +122,23 @@ function StayMapContent({ stays, destination, mapView, onBoundsChange }) {
                         lat: stay.loc.lat,
                         lng: stay.loc.lng
                     }}
-                >                    
-                    <div className="stay-map-marker">
-                        ₪{stay.price}
-                    </div>
+                >
+                    {markerType === 'home' ? (
+                        <div className="stay-map-home-marker">
+                            <img src="/icons/home.svg" alt="Property location" />
+                        </div>
+                    ) : (
+                        <div className="stay-map-marker">
+                            ₪{stay.price}
+                        </div>
+                    )}
                 </AdvancedMarker>
             ))}
         </>
     )
 }
 
-export function StayMap({ stays, destination, mapView, onBoundsChange }) {
+export function StayMap({ stays, destination, mapView, onBoundsChange, markerType = 'price' }) {
     return (
         <APIProvider apiKey={API_KEY}>
             <Map
@@ -142,13 +148,15 @@ export function StayMap({ stays, destination, mapView, onBoundsChange }) {
                 gestureHandling="greedy"
                 style={{ width: '100%', height: '100%' }}
                 disableDefaultUI={true}
+                zoomControl={true}
             >
 
-                <StayMapContent 
-                    stays={stays} 
+                <StayMapContent
+                    stays={stays}
                     destination={destination}
                     mapView={mapView}
-                    onBoundsChange={onBoundsChange} />
+                    onBoundsChange={onBoundsChange}
+                    markerType={markerType} />
             </Map>
         </APIProvider>
     )
