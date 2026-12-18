@@ -26,7 +26,7 @@ export function StayBooking() {
     const [messageToHost, setMessageToHost] = useState('')
     const [isSavingOrder, setIsSavingOrder] = useState(false)
     const [savedOrder, setSavedOrder] = useState(null)
-    const [activeStep, setActiveStep] = useState(3)
+    const [activeStep, setActiveStep] = useState(1)
     const user = useSelector(storeState => storeState.userModule.user)
 
     if (!stay) return <p>Loading...</p>
@@ -202,7 +202,7 @@ export function StayBooking() {
                                     <button
                                         type="button"
                                         className="booking-next-button"
-                                        onClick={() => setActiveStep(null)}
+                                        onClick={() => setActiveStep(2)}
                                     >
                                         Done
                                     </button>
@@ -286,7 +286,7 @@ export function StayBooking() {
                                     <button
                                         type="button"
                                         className="booking-next-button"
-                                        onClick={() => setActiveStep(null)}
+                                        onClick={() => setActiveStep(3)}
                                     >
                                         Done
                                     </button>
@@ -295,7 +295,8 @@ export function StayBooking() {
                         )}
                     </section>
 
-                    <section className={`booking-step${activeStep === 3 ? ' active' : ''}`}>                        <div className="booking-step-heading">
+                    <section className={`booking-step${activeStep === 3 ? ' active' : ''}`}>                       
+                     <div className="booking-step-heading">
                         <div className="booking-step-description">
                             <h2>3. Message the host</h2>
 
