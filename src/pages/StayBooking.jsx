@@ -215,12 +215,23 @@ export function StayBooking() {
                         <div className="booking-step-heading">
                             <div className="booking-step-description">
                                 <h2>2. Add a payment method</h2>
-
                                 {activeStep !== 2 && (
-                                    <p className="booking-step-summary">
-                                        {paymentMethod === 'card'
-                                            ? 'Credit or debit card'
-                                            : 'Google Pay'}
+                                    <p className="booking-step-summary booking-payment-method-label booking-payment-summary">
+                                        <img
+                                            className={paymentMethod === 'card'
+                                                ? 'booking-card-icon'
+                                                : undefined}
+                                            src={paymentMethod === 'card'
+                                                ? '/icons/credit-card.svg'
+                                                : '/icons/google-pay.svg'}
+                                            alt=""
+                                        />
+
+                                        <span>
+                                            {paymentMethod === 'card'
+                                                ? 'Credit or debit card'
+                                                : 'Google Pay'}
+                                        </span>
                                     </p>
                                 )}
                             </div>
