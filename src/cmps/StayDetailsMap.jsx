@@ -1,10 +1,6 @@
 import PropTypes from 'prop-types'
 import { StayMap } from './StayMap'
 
-function onMapBoundsChange() {
-    // Map movement does not update search results on the details page.
-}
-
 export function StayDetailsMap({ stay }) {
     const hasLocation =
         Number.isFinite(stay.loc?.lat) &&
@@ -27,7 +23,6 @@ export function StayDetailsMap({ stay }) {
                             },
                             zoom: 14,
                         }}
-                        onBoundsChange={onMapBoundsChange}
                     />
                 </div>
             ) : (

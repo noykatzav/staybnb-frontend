@@ -53,7 +53,7 @@ function StayMapContent({ stays, destination, mapView, onBoundsChange, markerTyp
             const center = map.getCenter()
             const zoom = map.getZoom()
 
-            onBoundsChange({
+            onBoundsChange?.({
                 north: northEast.lat(),
                 east: northEast.lng(),
                 south: southWest.lat(),
