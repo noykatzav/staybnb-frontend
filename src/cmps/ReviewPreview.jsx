@@ -22,7 +22,7 @@ export function ReviewPreview({ review }) {
                     <img src={by.imgUrl} alt="" />
                 )}
 
-                <h3>{by?.fullname || 'Guest'}</h3>
+                <h3>{by?.fullname?.trim().split(/\s+/)[0] || 'Guest'}</h3>
             </header>
 
 

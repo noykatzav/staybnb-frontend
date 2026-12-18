@@ -42,6 +42,12 @@ export function StayDetails() {
 
     const reviews = stay?.reviews || []
     const reviewCount = reviews.length
+    const sortedReviews = [...reviews].sort((a, b) => {
+        const dateA = new Date(a.createdAt?.$date ?? a.createdAt).getTime() || 0
+        const dateB = new Date(b.createdAt?.$date ?? b.createdAt).getTime() || 0
+
+        return dateB - dateA
+    })
 
     const overviewRef = useRef(null)
     const bookingButtonRef = useRef(null)
@@ -318,7 +324,7 @@ export function StayDetails() {
                                 </span>
                             </h2>
 
-                            <ReviewList reviews={reviews.slice(0, 6)} />
+                            <ReviewList reviews={sortedReviews.slice(0, 6)} />
                             {reviews.length > 6 && (
                                 <button
                                     type="button"
@@ -336,7 +342,7 @@ export function StayDetails() {
 
             {isReviewsOpen && (
                 <ReviewsModal
-                    reviews={reviews}
+                    reviews={sortedReviews}
                     avgRate={avgRate}
                     onClose={() => setIsReviewsOpen(false)}
                 />
