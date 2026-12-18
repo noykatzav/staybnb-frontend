@@ -202,7 +202,7 @@ export function StayBooking() {
                                     <button
                                         type="button"
                                         className="booking-next-button"
-                                        onClick={() => setActiveStep(2)}
+                                        onClick={() => setActiveStep(null)}
                                     >
                                         Done
                                     </button>
@@ -319,7 +319,7 @@ export function StayBooking() {
                                     <button
                                         type="button"
                                         className="booking-next-button"
-                                        onClick={() => setActiveStep(3)}
+                                        onClick={() => setActiveStep(null)}
                                     >
                                         Done
                                     </button>
