@@ -335,7 +335,7 @@ export function StayBooking() {
 
                                 {activeStep !== 3 && (
                                     <p className="booking-step-summary booking-message-preview">
-                                        {messageToHost.trim() || 'No message added'}
+                                        {messageToHost.trim() || 'Optional'}
                                     </p>
                                 )}
                             </div>

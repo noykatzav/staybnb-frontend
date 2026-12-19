@@ -421,5 +421,10 @@
             position: relative;
             inset-block-start: auto;
         }
+
+        & .booking-confirm-button {
+            box-sizing: border-box;
+            inline-size: 100%;
+        }
     }
 }
