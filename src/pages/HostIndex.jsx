@@ -359,7 +359,7 @@ function HostReservationGallery({
                                         onRequestDecision(order, 'declined')
                                     }
                                 >
-                                    Reject
+                                    Decline
                                 </button>
                             </div>
                         )}

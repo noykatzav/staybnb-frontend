@@ -41,8 +41,8 @@
         cursor: pointer;
 
         &.secondary {
-            background: var(--clr-text-secondary);
-            color: var(--clr-bg);
+            background: var(--clr-bg--3);
+            color: var(--clr-text);
         }
 
         &.primary {
@@ -59,19 +59,20 @@
     }
 
     @media (max-width: 48rem) {
-    & .confirmation-actions {
-        grid-template-columns: 1fr;
-    }
+        & .confirmation-actions {
+            grid-template-columns: 1fr;
+        }
 
-    & button.host-confirm-button {
-        inline-size: 100%;
-    }
-      & button.host-confirm-button.primary {
-        order: 1;
-    }
+        & button.host-confirm-button {
+            inline-size: 100%;
+        }
 
-    & button.host-confirm-button.secondary {
-        order: 2;
+        & button.host-confirm-button.primary {
+            order: 1;
+        }
+
+        & button.host-confirm-button.secondary {
+            order: 2;
+        }
     }
-}
 }

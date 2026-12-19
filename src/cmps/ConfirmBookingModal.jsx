@@ -23,7 +23,7 @@ export function ConfirmBookingModal({
 
     return (
         <Modal
-            title={isApproval ? 'Confirm approval' : 'Confirm rejection'}
+            title={isApproval ? 'Confirm approval' : 'Confirm decline'}
             onClose={onClose}
         >
             <div
