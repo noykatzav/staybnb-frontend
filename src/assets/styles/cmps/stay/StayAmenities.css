@@ -1,5 +1,5 @@
 .stay-amenities {
-    padding-block: 32px;
+    padding-block: 3rem 0rem;
 }
 
 .stay-amenities h2 {
@@ -29,4 +29,10 @@
     block-size: 24px;
     flex-shrink: 0;
     fill: currentcolor;
+}
+
+@media (width <= 743px) {
+    .stay-amenities-list {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }

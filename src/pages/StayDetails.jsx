@@ -14,6 +14,8 @@ import { ReviewsModal } from '../cmps/ReviewsModal'
 import { useStay } from '../customHooks/useStay'
 import { useScrollToTop } from '../customHooks/useScrollToTop'
 import { StayDetailsMap } from '../cmps/StayDetailsMap'
+import { Modal } from '../cmps/Modal'
+
 
 export function StayDetails() {
     const { stayId } = useParams()
@@ -41,7 +43,19 @@ export function StayDetails() {
     const hostingDuration = getHostingDuration(stay?.host?.hostingSince)
 
     const reviews = stay?.reviews || []
+
+    const descriptionParagraphs = (stay?.summary || '')
+        .split(/\n\s*\n/)
+        .map(paragraph => paragraph.trim())
+        .filter(Boolean)
+
     const reviewCount = reviews.length
+    const sortedReviews = [...reviews].sort((a, b) => {
+        const dateA = new Date(a.createdAt?.$date ?? a.createdAt).getTime() || 0
+        const dateB = new Date(b.createdAt?.$date ?? b.createdAt).getTime() || 0
+
+        return dateB - dateA
+    })
 
     const overviewRef = useRef(null)
     const bookingButtonRef = useRef(null)
@@ -49,6 +63,7 @@ export function StayDetails() {
     const [isNavBookingVisible, setIsNavBookingVisible] = useState(false)
 
     const [isReviewsOpen, setIsReviewsOpen] = useState(false)
+    const [isDescriptionOpen, setIsDescriptionOpen] = useState(false)
 
     const averageRating = getAverageRating(reviews)
 
@@ -282,7 +297,23 @@ export function StayDetails() {
                             <StayHighlights highlights={stay.highlights} />
 
                             <section className="stay-description" aria-label="About this space">
-                                <p>{stay.summary}</p>
+                                {descriptionParagraphs.slice(0, 2).map((paragraph, index) => (
+                                    <p key={index}>
+                                        {index === 1 && descriptionParagraphs.length > 2
+                                            ? `${paragraph.replace(/[.…]+$/, '')}…`
+                                            : paragraph}
+                                    </p>
+                                ))}
+
+                                {descriptionParagraphs.length > 2 && (
+                                    <button
+                                        type="button"
+                                        className="btn-show-description"
+                                        onClick={() => setIsDescriptionOpen(true)}
+                                    >
+                                        Show more
+                                    </button>
+                                )}
                             </section>
 
                             <StayAmenities amenities={stay.amenities} />
@@ -318,7 +349,7 @@ export function StayDetails() {
                                 </span>
                             </h2>
 
-                            <ReviewList reviews={reviews.slice(0, 6)} />
+                            <ReviewList reviews={sortedReviews.slice(0, 6)} />
                             {reviews.length > 6 && (
                                 <button
                                     type="button"
@@ -336,10 +367,22 @@ export function StayDetails() {
 
             {isReviewsOpen && (
                 <ReviewsModal
-                    reviews={reviews}
+                    reviews={sortedReviews}
                     avgRate={avgRate}
                     onClose={() => setIsReviewsOpen(false)}
                 />
+            )}
+
+            {isDescriptionOpen && (
+                <Modal onClose={() => setIsDescriptionOpen(false)}>
+                    <div className="stay-description-modal">
+                        <h2>About this space</h2>
+
+                        {descriptionParagraphs.map((paragraph, index) => (
+                            <p key={index}>{paragraph}</p>
+                        ))}
+                    </div>
+                </Modal>
             )}
         </>
     )

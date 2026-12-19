@@ -6,7 +6,8 @@ import { useEffect, useRef } from 'react'
 const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY
 const MAP_ID = import.meta.env.VITE_GOOGLE_MAP_ID
 
-function StayMapContent({ stays, destination, mapView, filterBy={}, filterWithDefaultDates={}, onBoundsChange }) {
+function StayMapContent({ stays, destination, mapView, filterBy = {}, filterWithDefaultDates = {}, onBoundsChange, markerType = 'price' }) {
+
     const map = useMap()
 
     const isProgrammaticFit = useRef(false)
@@ -58,7 +59,7 @@ function StayMapContent({ stays, destination, mapView, filterBy={}, filterWithDe
             const center = map.getCenter()
             const zoom = map.getZoom()
 
-            onBoundsChange({
+            onBoundsChange?.({
                 north: northEast.lat(),
                 east: northEast.lng(),
                 south: southWest.lat(),
@@ -120,21 +121,32 @@ function StayMapContent({ stays, destination, mapView, filterBy={}, filterWithDe
                         lat: stay.loc.lat,
                         lng: stay.loc.lng
                     }}
-                >                    
-                    <div className="stay-map-marker">
-                        {
-                            stayDuration > 0
-                                ? (<>₪<span>{(stay.price * stayDuration).toLocaleString()}</span></>)
-                                : (<>₪<span>{stay.price.toLocaleString()}</span></>)
-                        }
-                    </div>
+                >
+                    {markerType === 'home' ? (
+                        <div className="stay-map-home-marker">
+                            <img src="/icons/home.svg" alt="Property location" />
+                        </div>
+                    ) : (
+                        <div className="stay-map-marker">
+                            {stayDuration > 0 ? (
+                                <>
+                                    ₪<span>{(stay.price * stayDuration).toLocaleString()}</span>
+                                </>
+                            ) : (
+                                <>
+                                    ₪<span>{stay.price.toLocaleString()}</span>
+                                </>
+                            )}
+                        </div>
+                    )}
                 </AdvancedMarker>
             ))}
         </>
     )
 }
 
-export function StayMap({ stays, destination, mapView, filterBy, filterWithDefaultDates, onBoundsChange }) {
+export function StayMap({ stays, destination, mapView, filterBy, filterWithDefaultDates, onBoundsChange, markerType = 'price' }) {
+
     return (
         <APIProvider apiKey={API_KEY}>
             <Map
@@ -144,15 +156,18 @@ export function StayMap({ stays, destination, mapView, filterBy, filterWithDefau
                 gestureHandling="greedy"
                 style={{ width: '100%', height: '100%' }}
                 disableDefaultUI={true}
+                zoomControl={true}
             >
 
-                <StayMapContent 
-                    stays={stays} 
+                <StayMapContent
+                    stays={stays}
                     destination={destination}
                     mapView={mapView}
                     filterBy={filterBy}
                     filterWithDefaultDates={filterWithDefaultDates}
-                    onBoundsChange={onBoundsChange} />
+                    onBoundsChange={onBoundsChange}
+                    markerType={markerType}
+                />
             </Map>
         </APIProvider>
     )
