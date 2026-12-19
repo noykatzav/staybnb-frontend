@@ -465,6 +465,7 @@
 
         & .host-reservation-cards {
             grid-template-columns: minmax(0, 21.25rem);
+            justify-content: center;
         }
 
         & .host-orders-row {
