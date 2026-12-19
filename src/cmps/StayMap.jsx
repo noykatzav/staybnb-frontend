@@ -1,11 +1,12 @@
 import { APIProvider, Map, AdvancedMarker, useMap } from '@vis.gl/react-google-maps'
+import { getStayDuration } from '../services/stay/util.service'
 
 import { useEffect, useRef } from 'react'
 
 const API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY
 const MAP_ID = import.meta.env.VITE_GOOGLE_MAP_ID
 
-function StayMapContent({ stays, destination, mapView, onBoundsChange }) {
+function StayMapContent({ stays, destination, mapView, filterBy={}, filterWithDefaultDates={}, onBoundsChange }) {
     const map = useMap()
 
     const isProgrammaticFit = useRef(false)
@@ -16,6 +17,10 @@ function StayMapContent({ stays, destination, mapView, onBoundsChange }) {
         Number.isFinite(stay.loc?.lat) &&
         Number.isFinite(stay.loc?.lng)
     )
+
+    const stayDuration = filterWithDefaultDates
+        ? getStayDuration(filterWithDefaultDates)
+        : 0
 
     // Listen for map movement
     useEffect(() => {
@@ -73,13 +78,6 @@ function StayMapContent({ stays, destination, mapView, onBoundsChange }) {
 
     // Fit map to stays when destination changes
     useEffect(() => {
-        console.log({
-            destination,
-            mapView,
-            staysLength: stays.length,
-            validStaysLength: validStays.length
-        })
-
         if (!map || !destination || mapView || !validStays.length) return
         const bounds = new google.maps.LatLngBounds()
 
@@ -124,7 +122,11 @@ function StayMapContent({ stays, destination, mapView, onBoundsChange }) {
                     }}
                 >                    
                     <div className="stay-map-marker">
-                        ₪{stay.price}
+                        {
+                            stayDuration > 0
+                                ? (<>₪<span>{(stay.price * stayDuration).toLocaleString()}</span></>)
+                                : (<>₪<span>{stay.price.toLocaleString()}</span></>)
+                        }
                     </div>
                 </AdvancedMarker>
             ))}
@@ -132,7 +134,7 @@ function StayMapContent({ stays, destination, mapView, onBoundsChange }) {
     )
 }
 
-export function StayMap({ stays, destination, mapView, onBoundsChange }) {
+export function StayMap({ stays, destination, mapView, filterBy, filterWithDefaultDates, onBoundsChange }) {
     return (
         <APIProvider apiKey={API_KEY}>
             <Map
@@ -148,6 +150,8 @@ export function StayMap({ stays, destination, mapView, onBoundsChange }) {
                     stays={stays} 
                     destination={destination}
                     mapView={mapView}
+                    filterBy={filterBy}
+                    filterWithDefaultDates={filterWithDefaultDates}
                     onBoundsChange={onBoundsChange} />
             </Map>
         </APIProvider>
