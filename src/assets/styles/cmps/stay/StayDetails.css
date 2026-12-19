@@ -202,5 +202,11 @@
             max-inline-size: none;
             min-inline-size: 0;
         }
+
+        & .btn-show-description,
+        & .btn-show-reviews {
+            box-sizing: border-box;
+            inline-size: 100%;
+        }
     }
 }
